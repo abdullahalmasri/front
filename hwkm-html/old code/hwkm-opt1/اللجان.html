@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اللجان</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>شركة النور للتكنولوجيا</h1>
+            <div class="header-actions">
+                <a href="#">الإعدادات</a>
+                <a href="login.html">تسجيل الخروج</a>
+            </div>
+        </div>
+    </header>
+
+    <div style="display: flex;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h4>القائمة الرئيسية</h4>
+            <nav>
+                <a href="الرئيسية.html" class="menu-item">🏠 الرئيسية</a>
+                <a href="#" class="menu-item">⚙️ إعدادات الشركة</a>
+                <a href="الحوكمة.html" class="menu-item">📊 الحوكمة</a>
+                <a href="الجمعية العامة.html" class="menu-item">👥 الجمعية العمومية</a>
+                <a href="مجلس الادارة.html" class="menu-item">🏢 مجلس الإدارة</a>
+                <a href="اللجان.html" class="menu-item active">🧩 اللجان</a>
+                <a href="#" class="menu-item">✅ المراجع الداخلية</a>
+                <a href="#" class="menu-item">⚠️ الالتزام والمخاطر</a>
+                <a href="#" class="menu-item">💼 الاستشارات</a>
+                <a href="#" class="menu-item">📈 الأنشطة</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-container">
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">
+                    <i class="fas fa-users-cog me-2"></i> اللجان
+                </h2>
+
+                <!-- Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card stat-card blue">
+                            <div class="stat-label">عدد اللجان</div>
+                            <div class="stat-value">٤</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card stat-card green">
+                            <div class="stat-label">عدد أعضاء كل لجنة</div>
+                            <div class="stat-value">٤ - ٦</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Committee blocks -->
+                <div class="card committee-card" id="audit-card">
+                    <div class="committee-header">
+                        <h3><i class="fas fa-search-dollar"></i> لجنة المراجعة</h3>
+                        <div class="committee-stats">
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الأعضاء</div>
+                                <div class="value">5</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">رئيس اللجنة</div>
+                                <div class="value" style="font-size:14px;">أحمد محمد السالم</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الاجتماعات</div>
+                                <div class="value">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="committee-body">
+                        <div class="meetings-section">
+                            <div class="meetings-header" onclick="toggleMeetings('audit')">
+                                <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+                                <i class="fas fa-chevron-down" id="audit-meetings-icon"></i>
+                            </div>
+
+                            <div class="meetings-list" id="audit-meetings-list">
+                                <!-- Meeting 1 -->
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('audit-m1')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">١</div>
+                                            <h6>الاجتماع الأول</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="audit-m1-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="audit-m1-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+
+                                        <label style="color: var(--primary-blue); font-weight: bold; display: block; margin-bottom: 8px;">محضر اللجنة</label>
+                                        <div class="file-box">
+                                            <div class="file-info">
+                                                <i class="fas fa-file-pdf file-icon"></i>
+                                                <div class="file-details">
+                                                    <h6>محضر_اجتماع_1.pdf</h6>
+                                                    <p>الحجم: —</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <button class="btn-action btn-download" onclick="downloadFile('محضر_اجتماع_1.pdf')">
+                                                    <i class="fas fa-download"></i> تحميل
+                                                </button>
+                                                <button class="btn-action btn-upload" onclick="uploadFile()">
+                                                    <i class="fas fa-upload"></i> رفع
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Meeting 2 -->
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('audit-m2')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">٢</div>
+                                            <h6>الاجتماع الثاني</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="audit-m2-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="audit-m2-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+
+                                        <label style="color: var(--primary-blue); font-weight: bold; display: block; margin-bottom: 8px;">محضر اللجنة</label>
+                                        <div class="file-box">
+                                            <div class="file-info">
+                                                <i class="fas fa-file-pdf file-icon"></i>
+                                                <div class="file-details">
+                                                    <h6>محضر_اجتماع_2.pdf</h6>
+                                                    <p>الحجم: —</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <button class="btn-action btn-download" onclick="downloadFile('محضر_اجتماع_2.pdf')">
+                                                    <i class="fas fa-download"></i> تحميل
+                                                </button>
+                                                <button class="btn-action btn-upload" onclick="uploadFile()">
+                                                    <i class="fas fa-upload"></i> رفع
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reward Committee -->
+                <div class="card committee-card" id="reward-card">
+                    <div class="committee-header">
+                        <h3><i class="fas fa-award"></i> لجنة المكافآت والترشيحات</h3>
+                        <div class="committee-stats">
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الأعضاء</div>
+                                <div class="value">4</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">رئيس اللجنة</div>
+                                <div class="value" style="font-size:14px;">سارة أحمد الخالدي</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الاجتماعات</div>
+                                <div class="value">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="committee-body">
+                        <div class="meetings-section">
+                            <div class="meetings-header" onclick="toggleMeetings('reward')">
+                                <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+                                <i class="fas fa-chevron-down" id="reward-meetings-icon"></i>
+                            </div>
+
+                            <div class="meetings-list" id="reward-meetings-list">
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('reward-m1')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">١</div>
+                                            <h6>الاجتماع الأول</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="reward-m1-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="reward-m1-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('reward-m2')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">٢</div>
+                                            <h6>الاجتماع الثاني</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="reward-m2-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="reward-m2-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Committee -->
+                <div class="card committee-card" id="invest-card">
+                    <div class="committee-header">
+                        <h3><i class="fas fa-chart-line"></i> لجنة الاستثمار</h3>
+                        <div class="committee-stats">
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الأعضاء</div>
+                                <div class="value">5</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">رئيس اللجنة</div>
+                                <div class="value" style="font-size:14px;">مراد العلي</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الاجتماعات</div>
+                                <div class="value">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="committee-body">
+                        <div class="meetings-section">
+                            <div class="meetings-header" onclick="toggleMeetings('invest')">
+                                <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+                                <i class="fas fa-chevron-down" id="invest-meetings-icon"></i>
+                            </div>
+
+                            <div class="meetings-list" id="invest-meetings-list">
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('invest-m1')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">١</div>
+                                            <h6>الاجتماع الأول</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="invest-m1-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="invest-m1-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('invest-m2')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">٢</div>
+                                            <h6>الاجتماع الثاني</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="invest-m2-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="invest-m2-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Committee -->
+                <div class="card committee-card" id="exec-card">
+                    <div class="committee-header">
+                        <h3><i class="fas fa-briefcase"></i> اللجنة التنفيذية</h3>
+                        <div class="committee-stats">
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الأعضاء</div>
+                                <div class="value">6</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">رئيس اللجنة</div>
+                                <div class="value" style="font-size:14px;">خالد عبدالله النعيمي</div>
+                            </div>
+                            <div class="committee-stat-item">
+                                <div class="label">عدد الاجتماعات</div>
+                                <div class="value">2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="committee-body">
+                        <div class="meetings-section">
+                            <div class="meetings-header" onclick="toggleMeetings('exec')">
+                                <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+                                <i class="fas fa-chevron-down" id="exec-meetings-icon"></i>
+                            </div>
+
+                            <div class="meetings-list" id="exec-meetings-list">
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('exec-m1')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">١</div>
+                                            <h6>الاجتماع الأول</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="exec-m1-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="exec-m1-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="meeting-item">
+                                    <div class="meeting-item-header" onclick="toggleMeetingDetails('exec-m2')">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="meeting-number">٢</div>
+                                            <h6>الاجتماع الثاني</h6>
+                                        </div>
+                                        <i class="fas fa-chevron-down" id="exec-m2-icon"></i>
+                                    </div>
+                                    <div class="meeting-item-body" id="exec-m2-body">
+                                        <div class="info-row">
+                                            <div class="info-box">
+                                                <label>تاريخ الانعقاد</label>
+                                                <input type="date" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>عدد الحضور</label>
+                                                <input type="number" value="">
+                                            </div>
+                                            <div class="info-box">
+                                                <label>مكان الانعقاد</label>
+                                                <input type="text" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 شركة النور للتكنولوجيا. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

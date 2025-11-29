@@ -1,0 +1,175 @@
+<div class="page-container">
+  <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+    <i class="fas fa-building me-2"></i> {{ translation.t('boardOfDirectors') }}
+  </h2>
+
+  <!-- Statistics Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card blue">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="stat-label">{{ translation.t('meetingsCount') }}</div>
+            <div class="stat-value">٨</div>
+          </div>
+          <div class="stat-icon blue">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card green">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="stat-label">{{ translation.t('membersCount') }}</div>
+            <div class="stat-value">٥</div>
+          </div>
+          <div class="stat-icon green">
+            <i class="fas fa-user-tie"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card purple">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="stat-label">{{ translation.t('termStartDate') }}</div>
+            <div class="stat-value" style="font-size: 20px;">٧ أكتوبر ٢٠٢٣</div>
+          </div>
+          <div class="stat-icon purple">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card orange">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <div class="stat-label">{{ translation.t('termEndDate') }}</div>
+            <div class="stat-value">-</div>
+          </div>
+          <div class="stat-icon orange">
+            <i class="fas fa-calendar-times"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meetings Section -->
+  <div class="row g-4">
+    @for (meeting of meetings; track meeting.id) {
+      <div class="col-md-4">
+        <div class="card meeting-card" (click)="openMeetingDetails(meeting)">
+          <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">{{ meeting.title }}</h5>
+          <p>تاريخ الانعقاد: <span class="meeting-date">{{ meeting.date }} {{ formatTime(meeting.time) }}</span></p>
+          <p>مكان الانعقاد: <span class="meeting-location">{{ meeting.location }}</span></p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Meeting Details Modal (Full Screen) -->
+<div class="modal fade" id="meetingDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل الاجتماع</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Meeting Details -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">تفاصيل الاجتماع</h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p><strong>{{ translation.t('meetingDateLabel') }}</strong>: <span>{{ selectedMeeting?.date }} {{ selectedMeeting?.time ? formatTime(selectedMeeting.time) : '' }}</span></p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>{{ translation.t('meetingLocation') }}</strong>: <span>{{ selectedMeeting?.location }}</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting Files Section -->
+        <div class="mb-4">
+          <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">الملفات الداعمة للاجتماع</h6>
+          <div class="row g-4">
+            @for (file of getSupportingFiles(); track file.name) {
+              <div class="col-md-4">
+                <div class="card file-card-with-actions">
+                  <div class="file-card-header">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <span>{{ file.name }}</span>
+                  </div>
+                  <div class="file-actions mt-3">
+                    <button class="btn-action btn-view" (click)="dataService.viewFile(file.name)" [title]="translation.t('view')">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action btn-download" (click)="dataService.downloadFile(file.name)" [title]="translation.t('download')">
+                      <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn-action btn-upload" (click)="dataService.uploadFile('supporting')" [title]="translation.t('upload')">
+                      <i class="fas fa-upload"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Meeting Minutes -->
+        <div class="mb-4">
+          <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">محضر المجلس</h6>
+          <div class="row g-4">
+            @for (minute of getMinutes(); track minute.name) {
+              <div class="col-md-4">
+                <div class="card file-card-with-actions">
+                  <div class="file-card-header">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <span>{{ minute.name }}</span>
+                  </div>
+                  <div class="file-actions mt-3">
+                    <button class="btn-action btn-view" (click)="dataService.viewFile(minute.name, 'board_minutes', 'board_of_directors')" [title]="translation.t('view')">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action btn-download" (click)="dataService.downloadFile(minute.name)" [title]="translation.t('download')">
+                      <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn-action btn-upload" (click)="dataService.uploadFile('minutes')" [title]="translation.t('upload')">
+                      <i class="fas fa-upload"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Decisions Section -->
+        <div class="mb-4">
+          <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">قرارات المجلس</h6>
+          <div>
+            @for (decision of getDecisions(); track decision) {
+              <div class="card mb-2">
+                <div class="card-body">
+                  <p style="margin: 0;">{{ decision }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>

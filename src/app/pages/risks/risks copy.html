@@ -1,0 +1,869 @@
+<div class="page-container">
+  <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+    <i class="fas fa-exclamation-triangle me-2"></i> إدارة المخاطر
+  </h2>
+
+  <!-- Sub Menu -->
+  <div class="governance-submenu">
+    <div class="submenu-item" (click)="toggleSection('dashboard')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon blue">
+          <i class="fas fa-tachometer-alt"></i>
+        </div>
+        <span>لوحة التحكم</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'dashboard'" [class.fa-chevron-down]="activeSection !== 'dashboard'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('services')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon green">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <span>الخدمات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'services'" [class.fa-chevron-down]="activeSection !== 'services'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('risks')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon red">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <span>سجل المخاطر</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'risks'" [class.fa-chevron-down]="activeSection !== 'risks'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('analytics')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon purple">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <span>التحليل والتقارير</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'analytics'" [class.fa-chevron-down]="activeSection !== 'analytics'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('actions')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon orange">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <span>متابعة الإجراءات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'actions'" [class.fa-chevron-down]="activeSection !== 'actions'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('documents')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon cyan">
+          <i class="fas fa-folder-open"></i>
+        </div>
+        <span>الوثائق</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'documents'" [class.fa-chevron-down]="activeSection !== 'documents'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('billing')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon dark">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <span>الفواتير والمدفوعات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'billing'" [class.fa-chevron-down]="activeSection !== 'billing'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('communication')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon blue">
+          <i class="fas fa-comments"></i>
+        </div>
+        <span>التواصل</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'communication'" [class.fa-chevron-down]="activeSection !== 'communication'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('admin')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon dark">
+          <i class="fas fa-cog"></i>
+        </div>
+        <span>منطقة الإدارة</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'admin'" [class.fa-chevron-down]="activeSection !== 'admin'"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Sections -->
+  <div class="governance-content">
+    <!-- Dashboard -->
+    <div class="section-content" [class.show]="activeSection === 'dashboard'">
+      <div class="content-card">
+        <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-tachometer-alt me-2"></i> لوحة التحكم
+        </h3>
+        
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-exclamation-triangle" style="color: var(--danger); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().totalRisks }}</div>
+              <div class="stat-label">إجمالي المخاطر</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-fire" style="color: #dc2626; font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().criticalRisks }}</div>
+              <div class="stat-label">مخاطر حرجة</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().treatedPercentage }}%</div>
+              <div class="stat-label">نسبة المعالجة</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-bell" style="color: var(--warning); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().alertsCount }}</div>
+              <div class="stat-label">تنبيهات جديدة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <button class="btn-action btn-primary" (click)="openRiskAssessmentForm()" style="width: 100%;">
+              <i class="fas fa-plus me-2"></i> إنشاء تقييم جديد
+            </button>
+          </div>
+          <div class="col-md-6">
+            <button class="btn-action btn-success" (click)="toggleSection('actions')" style="width: 100%;">
+              <i class="fas fa-tasks me-2"></i> متابعة خطة المعالجة
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Updates -->
+        <h4 style="color: var(--text-dark); margin: 2rem 0 1rem 0; font-weight: 600;">آخر التحديثات</h4>
+        <div>
+          @for (risk of getRecentUpdates(); track risk.id) {
+            <div class="risk-card {{ risk.level }}" (click)="openRiskDetails(risk.id)" style="cursor: pointer;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                <div style="flex: 1;">
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ risk.description }}</h6>
+                  <p style="margin: 0.25rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">
+                    {{ getCategoryName(risk.category) }} • {{ risk.department }}
+                  </p>
+                </div>
+                <span class="risk-status-badge risk-level-{{ risk.level }}">
+                  {{ getRiskLevelText(risk.level) }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Alerts -->
+        <h4 style="color: var(--text-dark); margin: 2rem 0 1rem 0; font-weight: 600;">التنبيهات</h4>
+        <div>
+          @for (alert of getAlerts(); track alert.id) {
+            <div class="risk-card" style="padding: 1rem; background: #fef3c7; border-color: var(--warning);">
+              <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div style="flex: 1;">
+                  <p style="margin: 0; color: var(--text-dark);">{{ alert.message }}</p>
+                  <p style="margin: 0.5rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">{{ alert.date }}</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="section-content" [class.show]="activeSection === 'services'">
+      <div class="content-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="color: var(--success); margin: 0; font-weight: 700;">
+            <i class="fas fa-briefcase me-2"></i> خدمات تحليل المخاطر
+          </h3>
+          <button class="btn-action btn-primary" (click)="openRiskAssessmentForm()">
+            <i class="fas fa-plus me-2"></i> طلب خدمة جديدة
+          </button>
+        </div>
+        
+        <div class="row g-4">
+          @for (service of riskServices; track service.id) {
+            <div class="col-md-6">
+              <div class="service-card">
+                <div class="service-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white;">
+                  <i [class]="'fas ' + service.icon"></i>
+                </div>
+                <h5 style="color: var(--text-dark); margin-bottom: 0.75rem;">{{ service.name }}</h5>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">{{ service.description }}</p>
+                <div class="service-price">{{ service.price }} ريال</div>
+                <div class="service-duration">
+                  <i class="fas fa-clock me-1"></i> {{ service.duration }}
+                </div>
+                <button class="btn-action btn-primary mt-3" (click)="openRiskAssessmentForm(service.name)" style="width: 100%;">
+                  <i class="fas fa-plus me-2"></i> ابدأ التقييم
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Risks Register -->
+    <div class="section-content" [class.show]="activeSection === 'risks'">
+      <div class="content-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="color: var(--danger); margin: 0; font-weight: 700;">
+            <i class="fas fa-exclamation-triangle me-2"></i> سجل المخاطر
+          </h3>
+          <div style="display: flex; gap: 0.5rem;">
+            <select class="form-select" [(ngModel)]="riskCategoryFilter" (change)="filterRisks()" style="max-width: 200px;">
+              <option value="all">جميع الفئات</option>
+              <option value="strategic">استراتيجية</option>
+              <option value="operational">تشغيلية</option>
+              <option value="financial">مالية</option>
+              <option value="compliance">امتثال/قانونية</option>
+              <option value="safety">سلامة/بيئية</option>
+            </select>
+            <select class="form-select" [(ngModel)]="riskLevelFilter" (change)="filterRisks()" style="max-width: 150px;">
+              <option value="all">جميع المستويات</option>
+              <option value="high">عالية</option>
+              <option value="medium">متوسطة</option>
+              <option value="low">منخفضة</option>
+            </select>
+            <button class="btn-action btn-primary" (click)="openAddRiskModal()">
+              <i class="fas fa-plus me-2"></i> إضافة خطر جديد
+            </button>
+          </div>
+        </div>
+        
+        <div>
+          @for (risk of getFilteredRisks(); track risk.id) {
+            <div class="risk-card {{ risk.level }}" (click)="openRiskDetails(risk.id)" style="cursor: pointer;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                <div style="flex: 1;">
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ risk.description }}</h6>
+                  <div style="margin-top: 0.5rem;">
+                    <span class="risk-category-badge category-{{ risk.category }}">
+                      {{ getCategoryName(risk.category) }}
+                    </span>
+                    <span style="color: var(--text-muted); font-size: 0.85rem; margin-right: 0.5rem;">
+                      {{ risk.department }} • {{ risk.source }}
+                    </span>
+                  </div>
+                </div>
+                <span class="risk-status-badge risk-level-{{ risk.level }}">
+                  {{ getRiskLevelText(risk.level) }}
+                </span>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <div>
+                  <small style="color: var(--text-muted);">الاحتمالية:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ getLikelihoodText(risk.likelihood) }}</div>
+                </div>
+                <div>
+                  <small style="color: var(--text-muted);">التأثير:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ getImpactText(risk.impact) }}</div>
+                </div>
+                <div>
+                  <small style="color: var(--text-muted);">المسؤول:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ risk.owner }}</div>
+                </div>
+              </div>
+              
+              @if (risk.treatment) {
+                <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color);">
+                  <small style="color: var(--text-muted);">خطة المعالجة:</small>
+                  <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--text-dark);">{{ risk.treatment }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics -->
+    <div class="section-content" [class.show]="activeSection === 'analytics'">
+      <div class="content-card">
+        <h3 style="color: var(--accent-purple); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-chart-bar me-2"></i> التحليل والتقارير
+        </h3>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h5 style="margin-bottom: 1rem;">توزيع المخاطر حسب الفئة</h5>
+              <canvas #risksByCategoryChart></canvas>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h5 style="margin-bottom: 1rem;">مقارنة قبل وبعد المعالجة</h5>
+              <canvas #risksComparisonChart></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-12">
+            <div class="chart-container">
+              <h5 style="margin-bottom: 1rem;">اتجاهات المخاطر مع الوقت</h5>
+              <canvas #risksTrendChart></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h5 style="margin-bottom: 1rem;">أعلى 10 مخاطر حرجة</h5>
+              <div>
+                @for (risk of getTopRisks(); track risk.id; let i = $index) {
+                  <div style="padding: 0.75rem; border-bottom: 1px solid var(--border-color);" [style.border-bottom]="i === getTopRisks().length - 1 ? 'none' : '1px solid var(--border-color)'">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                      <div style="flex: 1;">
+                        <strong style="color: var(--text-dark);">{{ i + 1 }}. {{ risk.description }}</strong>
+                        <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                          {{ getCategoryName(risk.category) }} • {{ risk.department }}
+                        </p>
+                      </div>
+                      <span class="risk-status-badge risk-level-{{ risk.level }}">
+                        {{ getRiskLevelText(risk.level) }}
+                      </span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="chart-container">
+              <h5 style="margin-bottom: 1rem;">خريطة الحرارة (Risk Heat Map)</h5>
+              <div>
+                @let heatMap = getHeatMapData();
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <th></th>
+                    @for (impact of heatMap.impactLevels; track $index) {
+                      <th style="padding: 0.5rem; text-align: center;">{{ impact }}</th>
+                    }
+                  </tr>
+                  @for (likelihood of heatMap.likelihoodLevels; track $index; let li = $index) {
+                    <tr>
+                      <td style="padding: 0.5rem; font-weight: 600;">{{ likelihood }}</td>
+                      @for (impact of heatMap.impactLevels; track $index; let ii = $index) {
+                        <td style="padding: 0.5rem; text-align: center;">
+                          @let cellData = getHeatMapCell(li, ii);
+                          <div class="heat-map-cell {{ cellData.heatClass }}" [title]="'عدد المخاطر: ' + cellData.count">
+                            {{ cellData.count }}
+                          </div>
+                        </td>
+                      }
+                    </tr>
+                  }
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="text-align: center;">
+          <button class="btn-action btn-primary" (click)="exportReport('pdf')" style="margin-left: 0.5rem;">
+            <i class="fas fa-file-pdf me-2"></i> تصدير PDF
+          </button>
+          <button class="btn-action btn-success" (click)="exportReport('excel')" style="margin-left: 0.5rem;">
+            <i class="fas fa-file-excel me-2"></i> تصدير Excel
+          </button>
+          <button class="btn-action btn-info" (click)="exportReport('dashboard')" style="margin-left: 0.5rem;">
+            <i class="fas fa-chart-line me-2"></i> Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Tracking -->
+    <div class="section-content" [class.show]="activeSection === 'actions'">
+      <div class="content-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="color: var(--warning); margin: 0; font-weight: 700;">
+            <i class="fas fa-tasks me-2"></i> متابعة الإجراءات
+          </h3>
+          <button class="btn-action btn-primary" (click)="openAddActionModal()">
+            <i class="fas fa-plus me-2"></i> إضافة إجراء جديد
+          </button>
+        </div>
+        
+        <div>
+          @for (action of actionsData; track action.id) {
+            <div class="risk-card" style="border-right: 4px solid var(--primary-blue);">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                <div style="flex: 1;">
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ action.description }}</h6>
+                  <p style="margin: 0.25rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">
+                    {{ getRiskName(action.riskId) }}
+                  </p>
+                </div>
+                <span class="action-status-badge action-{{ action.status }}">
+                  {{ getActionStatusText(action.status) }}
+                </span>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <div>
+                  <small style="color: var(--text-muted);">المسؤول:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ action.owner }}</div>
+                </div>
+                <div>
+                  <small style="color: var(--text-muted);">الموعد النهائي:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ action.targetDate }}</div>
+                </div>
+                <div>
+                  <small style="color: var(--text-muted);">التقدم:</small>
+                  <div style="font-weight: 600; color: var(--text-dark);">{{ action.progress }}%</div>
+                </div>
+              </div>
+              
+              <div class="audit-progress" style="margin-top: 0.75rem;">
+                <div class="audit-progress-bar" [style.width.%]="action.progress"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="section-content" [class.show]="activeSection === 'documents'">
+      <div class="content-card">
+        <h3 style="color: var(--accent-cyan); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-folder-open me-2"></i> إدارة الوثائق
+        </h3>
+        
+        <div class="mb-3">
+          <button class="btn-action btn-upload" (click)="uploadDocument()">
+            <i class="fas fa-upload me-2"></i> رفع وثيقة جديدة
+          </button>
+        </div>
+        
+        <div>
+          @for (doc of documents; track doc.id) {
+            <div class="file-item">
+              <div class="file-info">
+                <i class="fas fa-file-pdf file-icon"></i>
+                <div class="file-details">
+                  <h6>{{ doc.name }}</h6>
+                  <p>الحجم: {{ doc.size }} | التاريخ: {{ doc.date }}</p>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-action btn-view" (click)="viewFile(doc.name)" title="عرض">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn-action btn-download" (click)="downloadFile(doc.name)" title="تحميل">
+                  <i class="fas fa-download"></i>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Billing -->
+    <div class="section-content" [class.show]="activeSection === 'billing'">
+      <div class="content-card">
+        <h3 style="color: var(--text-dark); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-credit-card me-2"></i> الفواتير والمدفوعات
+        </h3>
+        
+        <div>
+          @for (invoice of invoices; track invoice.id) {
+            <div class="risk-card">
+              <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div style="flex: 1;">
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ invoice.service }}</h6>
+                  <p style="margin: 0.25rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">
+                    التاريخ: {{ invoice.date }}
+                  </p>
+                </div>
+                <div style="text-align: left;">
+                  <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary-blue);">
+                    {{ invoice.amount }} ريال
+                  </div>
+                  <span class="action-status-badge {{ invoice.status === 'paid' ? 'action-completed' : 'action-pending' }}" style="margin-top: 0.5rem; display: block;">
+                    {{ invoice.status === 'paid' ? 'مدفوع' : 'معلق' }}
+                  </span>
+                </div>
+              </div>
+              <div style="margin-top: 1rem;">
+                <button class="btn-action btn-primary btn-sm" (click)="payInvoice(invoice.id)" style="margin-left: 0.5rem;">
+                  <i class="fas fa-credit-card me-2"></i> دفع
+                </button>
+                <button class="btn-action btn-download btn-sm" (click)="downloadInvoice(invoice.id)">
+                  <i class="fas fa-download me-2"></i> تحميل الفاتورة
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Communication -->
+    <div class="section-content" [class.show]="activeSection === 'communication'">
+      <div class="content-card">
+        <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-comments me-2"></i> التواصل والدعم
+        </h3>
+        
+        <div class="row">
+          <div class="col-md-4">
+            <div class="list-group">
+              @for (chat of chatData; track chat.id) {
+                <a href="#" class="list-group-item list-group-item-action" (click)="openChat(chat.id); $event.preventDefault()" 
+                   [class.active]="currentChatId === chat.id"
+                   style="border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 0.5rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                      <h6 style="margin: 0; font-size: 0.95rem;">{{ chat.consultant }}</h6>
+                      <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                        {{ chat.topic }}
+                      </p>
+                      <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">
+                        {{ getLastMessage(chat) }}
+                      </p>
+                    </div>
+                    <small style="color: var(--text-muted);">{{ getLastMessageTime(chat) }}</small>
+                  </div>
+                </a>
+              }
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div style="border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; min-height: 500px; display: flex; flex-direction: column;">
+              <div style="flex: 1; overflow-y: auto; margin-bottom: 1rem;">
+                @if (getCurrentChat()) {
+                  @for (msg of getCurrentChat()!.messages; track $index) {
+                    <div class="chat-message {{ msg.type }}">
+                      <div>{{ msg.text }}</div>
+                      <div class="chat-time">{{ msg.time }}</div>
+                    </div>
+                  }
+                } @else {
+                  <p class="text-center text-muted">اختر محادثة لعرض الرسائل</p>
+                }
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" class="form-control" [(ngModel)]="chatMessage" 
+                       (keypress)="handleChatKeyPress($event)" placeholder="اكتب رسالتك...">
+                <button class="btn-action btn-primary" (click)="sendMessage()">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div class="section-content" [class.show]="activeSection === 'admin'">
+      <div class="content-card">
+        <h3 style="color: var(--text-dark); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-cog me-2"></i> منطقة الإدارة
+        </h3>
+        
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">إدارة الطلبات</h5>
+              <div>
+                @for (risk of risksData.slice(0, 5); track risk.id) {
+                  <div class="risk-card" style="padding: 1rem; margin-bottom: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                      <div style="flex: 1;">
+                        <h6 style="margin: 0; font-size: 0.95rem;">{{ risk.description }}</h6>
+                        <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                          {{ getCategoryName(risk.category) }}
+                        </p>
+                      </div>
+                      <span class="risk-status-badge risk-level-{{ risk.level }}">
+                        {{ getRiskLevelText(risk.level) }}
+                      </span>
+                    </div>
+                    <div style="margin-top: 0.75rem;">
+                      <button class="btn-action btn-sm btn-primary" (click)="assignConsultant(risk.id)" style="margin-left: 0.5rem;">
+                        تعيين مستشار
+                      </button>
+                      <button class="btn-action btn-sm btn-view" (click)="openRiskDetails(risk.id)">
+                        التفاصيل
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">تعيين المستشارين</h5>
+              <div class="mb-3">
+                <label class="form-label">المستشار</label>
+                <select class="form-select">
+                  <option>د. محمد المستشار</option>
+                  <option>أ. سارة الخبيرة</option>
+                  <option>د. أحمد المحلل</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">الخطر</label>
+                <select class="form-select">
+                  @for (risk of risksData; track risk.id) {
+                    <option [value]="risk.id">{{ risk.description }}</option>
+                  }
+                </select>
+              </div>
+              <button class="btn-action btn-primary" (click)="assignConsultant()">
+                <i class="fas fa-user-plus me-2"></i> تعيين
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Risk Assessment Request Modal -->
+<div class="modal fade" id="riskAssessmentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">طلب خدمة تقييم المخاطر</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">نوع الخدمة <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="riskAssessmentForm.serviceType" name="serviceType" required>
+                <option value="">اختر نوع الخدمة</option>
+                @for (service of riskServices; track service.id) {
+                  <option [value]="service.id">{{ service.name }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">نطاق التقييم <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="riskAssessmentForm.assessmentScope" name="assessmentScope" required>
+                <option value="">اختر النطاق</option>
+                <option value="department">قسم</option>
+                <option value="process">عملية</option>
+                <option value="project">مشروع</option>
+                <option value="company">الشركة كاملة</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">اسم الشركة <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="riskAssessmentForm.companyName" name="companyName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">القطاع <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="riskAssessmentForm.sector" name="sector" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">نوع المخاطر المطلوب تحليلها</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="risk-strategic" value="strategic">
+                <label class="form-check-label" for="risk-strategic">استراتيجية</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="risk-operational" value="operational">
+                <label class="form-check-label" for="risk-operational">تشغيلية</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="risk-financial" value="financial">
+                <label class="form-check-label" for="risk-financial">مالية</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="risk-compliance" value="compliance">
+                <label class="form-check-label" for="risk-compliance">امتثال/قانونية</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="risk-safety" value="safety">
+                <label class="form-check-label" for="risk-safety">سلامة/بيئية</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">الوثائق المطلوبة</label>
+              <input type="file" class="form-control" multiple accept=".pdf,.doc,.docx">
+              <small class="form-text text-muted">سياسات، تقارير سابقة، خرائط عمليات</small>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">طريقة الدفع</label>
+              <select class="form-select" [(ngModel)]="riskAssessmentForm.paymentMethod" name="paymentMethod">
+                <option value="card">بطاقة ائتمانية</option>
+                <option value="transfer">تحويل بنكي</option>
+                <option value="subscription">اشتراك شهري</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">موعد البدء المطلوب</label>
+              <input type="date" class="form-control" [(ngModel)]="riskAssessmentForm.preferredDate" name="preferredDate">
+            </div>
+            <div class="col-12">
+              <label class="form-label">ملاحظات إضافية</label>
+              <textarea class="form-control" [(ngModel)]="riskAssessmentForm.additionalNotes" name="additionalNotes" rows="3"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button type="button" class="btn btn-primary" (click)="submitRiskAssessment()">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Risk Modal -->
+<div class="modal fade" id="addRiskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">إضافة خطر جديد</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">وصف الخطر <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="addRiskForm.description" name="description" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الفئة <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="addRiskForm.category" name="category" required>
+                <option value="">اختر الفئة</option>
+                <option value="strategic">استراتيجية</option>
+                <option value="operational">تشغيلية</option>
+                <option value="financial">مالية</option>
+                <option value="compliance">امتثال/قانونية</option>
+                <option value="safety">سلامة/بيئية</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">مصدر الخطر</label>
+              <input type="text" class="form-control" [(ngModel)]="addRiskForm.source" name="source">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">القسم/العملية</label>
+              <input type="text" class="form-control" [(ngModel)]="addRiskForm.department" name="department">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">احتمالية الحدوث <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="addRiskForm.likelihood" name="likelihood" required>
+                <option value="">اختر الاحتمالية</option>
+                <option value="high">عالية</option>
+                <option value="medium">متوسطة</option>
+                <option value="low">منخفضة</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">التأثير <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="addRiskForm.impact" name="impact" required>
+                <option value="">اختر التأثير</option>
+                <option value="high">عالٍ</option>
+                <option value="medium">متوسط</option>
+                <option value="low">منخفض</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">خطة المعالجة المقترحة</label>
+              <textarea class="form-control" [(ngModel)]="addRiskForm.treatment" name="treatment" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">المسؤول عن التنفيذ</label>
+              <input type="text" class="form-control" [(ngModel)]="addRiskForm.owner" name="owner">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">التاريخ المستهدف للإغلاق</label>
+              <input type="date" class="form-control" [(ngModel)]="addRiskForm.targetDate" name="targetDate">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button type="button" class="btn btn-primary" (click)="submitAddRisk()">إضافة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Action Modal -->
+<div class="modal fade" id="addActionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">إضافة إجراء جديد</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">الخطر المرتبط <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="addActionForm.riskId" name="riskId" required>
+                <option value="">اختر الخطر</option>
+                @for (risk of risksData; track risk.id) {
+                  <option [value]="risk.id">{{ risk.description }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">وصف الإجراء <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="addActionForm.description" name="description" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">المسؤول <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="addActionForm.owner" name="owner" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الموعد النهائي</label>
+              <input type="date" class="form-control" [(ngModel)]="addActionForm.targetDate" name="targetDate">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button type="button" class="btn btn-primary" (click)="submitAddAction()">إضافة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Risk Details Modal -->
+<div class="modal fade" id="riskDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل الخطر</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-center text-muted">تفاصيل الخطر</p>
+      </div>
+    </div>
+  </div>
+</div>

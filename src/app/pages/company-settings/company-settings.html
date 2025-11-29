@@ -1,0 +1,236 @@
+<div class="page-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color: var(--primary-blue); font-weight: bold; margin: 0;">{{ translation.t('companySettings') }}</h2>
+    <button class="btn btn-primary btn-sm" (click)="openAddCompanyModal()">
+      <i class="fas fa-plus"></i> {{ translation.t('addNewCompany') }}
+    </button>
+  </div>
+
+  <!-- Companies List Section -->
+  <div class="card mb-4">
+    <!-- Search Bar -->
+    <div class="mb-3">
+      <label class="form-label">{{ translation.t('searchCompanies') }}</label>
+      <input type="text" class="form-control" [(ngModel)]="searchTerm" [placeholder]="translation.t('searchCompaniesPlaceholder')">
+    </div>
+
+    <!-- Companies Table -->
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{ translation.t('companyNameAr') }}</th>
+            <th>{{ translation.t('companyNameEn') }}</th>
+            <th>{{ translation.t('commercialRegisterNumber') }}</th>
+            <th>{{ translation.t('capital') }}</th>
+            <th>{{ translation.t('actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (getFilteredCompanies().length === 0) {
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">{{ translation.t('noCompaniesFound') }}</td>
+            </tr>
+          } @else {
+            @for (company of getFilteredCompanies(); track company.crNumber) {
+              <tr>
+                <td>{{ company.nameAr }}</td>
+                <td>{{ company.nameEn }}</td>
+                <td>{{ company.crNumber }}</td>
+                <td>{{ company.capital | number }} ريال</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-2" (click)="editCompany(company)" [title]="translation.t('edit')">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteCompany(company)" [title]="translation.t('delete')">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Company Modal -->
+<div class="modal fade" id="addCompanyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editIndex >= 0 ? 'تعديل شركة' : translation.t('addNewCompany') }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addCompanyForm" #form="ngForm">
+          <h6 class="mb-3" style="color: var(--primary-blue); font-weight: bold;">معلومات الشركة الأساسية</h6>
+          
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('companyNameAr') }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="companyForm.nameAr" name="nameAr" required #nameAr="ngModel" [class.is-invalid]="nameAr.invalid && nameAr.touched">
+              @if (nameAr.invalid && nameAr.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('companyNameEn') }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="companyForm.nameEn" name="nameEn" required #nameEn="ngModel" [class.is-invalid]="nameEn.invalid && nameEn.touched">
+              @if (nameEn.invalid && nameEn.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('commercialRegisterNumber') }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="companyForm.crNumber" name="crNumber" required #crNumber="ngModel" [class.is-invalid]="crNumber.invalid && crNumber.touched">
+              @if (crNumber.invalid && crNumber.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('sharesCount') }} <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" [(ngModel)]="companyForm.sharesCount" name="sharesCount" required min="1" #sharesCount="ngModel" [class.is-invalid]="sharesCount.invalid && sharesCount.touched">
+              @if (sharesCount.invalid && sharesCount.touched) {
+                <div class="invalid-feedback">يجب أن يكون العدد أكبر من صفر</div>
+              }
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('shareholdersCount') }} <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" [(ngModel)]="companyForm.shareholdersCount" name="shareholdersCount" required min="1" #shareholdersCount="ngModel" [class.is-invalid]="shareholdersCount.invalid && shareholdersCount.touched">
+              @if (shareholdersCount.invalid && shareholdersCount.touched) {
+                <div class="invalid-feedback">يجب أن يكون العدد أكبر من صفر</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('capital') }} <span class="text-danger">*</span></label>
+              <input type="number" step="0.01" class="form-control" [(ngModel)]="companyForm.capital" name="capital" required min="0.01" #capital="ngModel" [class.is-invalid]="capital.invalid && capital.touched">
+              @if (capital.invalid && capital.touched) {
+                <div class="invalid-feedback">يجب أن يكون المبلغ أكبر من صفر</div>
+              }
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('nominalShareValue') }} <span class="text-danger">*</span></label>
+              <input type="number" step="0.01" class="form-control" [(ngModel)]="companyForm.nominalShareValue" name="nominalShareValue" required min="0.01" #nominalShareValue="ngModel" [class.is-invalid]="nominalShareValue.invalid && nominalShareValue.touched">
+              @if (nominalShareValue.invalid && nominalShareValue.touched) {
+                <div class="invalid-feedback">يجب أن تكون القيمة أكبر من صفر</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('paidValue') }} <span class="text-danger">*</span></label>
+              <input type="number" step="0.01" class="form-control" [(ngModel)]="companyForm.paidValue" name="paidValue" required min="0.01" #paidValue="ngModel" [class.is-invalid]="paidValue.invalid && paidValue.touched">
+              @if (paidValue.invalid && paidValue.touched) {
+                <div class="invalid-feedback">يجب أن تكون القيمة أكبر من صفر</div>
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">{{ translation.t('companyAddress') }} <span class="text-danger">*</span></label>
+            <textarea class="form-control" [(ngModel)]="companyForm.address" name="address" rows="2" required #address="ngModel" [class.is-invalid]="address.invalid && address.touched"></textarea>
+            @if (address.invalid && address.touched) {
+              <div class="invalid-feedback">هذا الحقل مطلوب</div>
+            }
+          </div>
+
+          <!-- Company Logo and Stamp -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">
+                {{ translation.t('companyLogo') }} <span class="text-muted">({{ translation.t('optional') }})</span>
+              </label>
+              <input type="file" class="form-control" accept="image/*" (change)="onLogoChange($event)" #logoInput id="companyLogoInput">
+              @if (logoPreview) {
+                <div class="mt-2">
+                  <img [src]="logoPreview" alt="Logo Preview" style="max-width: 200px; max-height: 100px; border: 1px solid #ddd; border-radius: 4px; padding: 4px;">
+                </div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">
+                {{ translation.t('companyStamp') }} <span class="text-muted">({{ translation.t('optional') }})</span>
+              </label>
+              <input type="file" class="form-control" accept="image/*" (change)="onStampChange($event)" #stampInput id="companyStampInput">
+              @if (stampPreview) {
+                <div class="mt-2">
+                  <img [src]="stampPreview" alt="Stamp Preview" style="max-width: 200px; max-height: 100px; border: 1px solid #ddd; border-radius: 4px; padding: 4px;">
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Company Administrator -->
+          <h6 class="mb-3 mt-4" style="color: var(--primary-blue); font-weight: bold;">{{ translation.t('companyAdministrator') }}</h6>
+          
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('administratorEmail') }} <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" [(ngModel)]="companyForm.administratorEmail" name="administratorEmail" required #administratorEmail="ngModel" [class.is-invalid]="administratorEmail.invalid && administratorEmail.touched">
+              @if (administratorEmail.invalid && administratorEmail.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب ويجب أن يكون بريد إلكتروني صحيح</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('administratorPhone') }} <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" [(ngModel)]="companyForm.administratorPhone" name="administratorPhone" required #administratorPhone="ngModel" [class.is-invalid]="administratorPhone.invalid && administratorPhone.touched">
+              @if (administratorPhone.invalid && administratorPhone.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('administratorName') }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="companyForm.administratorName" name="administratorName" required #administratorName="ngModel" [class.is-invalid]="administratorName.invalid && administratorName.touched">
+              @if (administratorName.invalid && administratorName.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('administratorId') }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="companyForm.administratorId" name="administratorId" required #administratorId="ngModel" [class.is-invalid]="administratorId.invalid && administratorId.touched">
+              @if (administratorId.invalid && administratorId.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+          </div>
+
+          <!-- Shareholder Relations -->
+          <h6 class="mb-3 mt-4" style="color: var(--primary-blue); font-weight: bold;">{{ translation.t('shareholderRelations') }}</h6>
+          
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('shareholderRelationsPhone') }} <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" [(ngModel)]="companyForm.shareholderRelationsPhone" name="shareholderRelationsPhone" required #shareholderRelationsPhone="ngModel" [class.is-invalid]="shareholderRelationsPhone.invalid && shareholderRelationsPhone.touched">
+              @if (shareholderRelationsPhone.invalid && shareholderRelationsPhone.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب</div>
+              }
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ translation.t('shareholderRelationsEmail') }} <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" [(ngModel)]="companyForm.shareholderRelationsEmail" name="shareholderRelationsEmail" required #shareholderRelationsEmail="ngModel" [class.is-invalid]="shareholderRelationsEmail.invalid && shareholderRelationsEmail.touched">
+              @if (shareholderRelationsEmail.invalid && shareholderRelationsEmail.touched) {
+                <div class="invalid-feedback">هذا الحقل مطلوب ويجب أن يكون بريد إلكتروني صحيح</div>
+              }
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ translation.t('cancel') }}</button>
+        <button type="button" class="btn btn-primary" (click)="submitCompanyForm()" [disabled]="form ? !form.valid : false">{{ editIndex >= 0 ? translation.t('edit') : 'إضافة' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

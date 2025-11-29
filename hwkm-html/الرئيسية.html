@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة أسس الانظمة الجديدة — لوحة المعلومات</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/i18n.js"></script>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div style="display: flex; align-items: center;">
+        <img src="logo1.jpg" alt="Logo" class="header-logo" />
+        <h1>شركة أسس الانظمة الجديدة</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+          <div class="user-details">
+            <p class="user-name">أحمد محمد السالم</p>
+            <p class="user-number">+966 50 123 4567</p>
+          </div>
+        </div>
+        <a href="إعدادات.html" data-i18n="settings">الإعدادات</a>
+        <a href="login.html" data-i18n="logout">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4 data-i18n="mainMenu">القائمة الرئيسية</h4>
+      <nav>
+        <a href="الرئيسية.html" class="menu-item active"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a>
+        <a href="إعدادات الشركة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="companySettings">الشركات</span></a>
+        <a href="المستخدمين.html" class="menu-item"><i class="fas fa-user-friends"></i> <span>المستخدمين</span></a>
+        <a href="الحوكمة.html" class="menu-item"><i class="fas fa-shield-alt"></i> <span data-i18n="governance">الحوكمة</span></a>
+        <a href="الجمعية العامة.html" class="menu-item"><i class="fas fa-users"></i> <span data-i18n="generalAssembly">الجمعية العمومية</span></a>
+        <a href="مجلس الادارة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span></a>
+        <a href="اللجان.html" class="menu-item"><i class="fas fa-layer-group"></i> <span data-i18n="committees">اللجان</span></a>
+        <a href="المراجع الداخلية.html" class="menu-item"><i class="fas fa-check-circle"></i> <span data-i18n="internalAudit">المراجع الداخلية</span></a>
+        <a href="الالتزام والمخاطر.html" class="menu-item"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="complianceRisks">الالتزام والمخاطر</span></a>
+        <a href="الاستشارات.html" class="menu-item"><i class="fas fa-briefcase"></i> <span data-i18n="consultations">الاستشارات</span></a>
+        <a href="إعدادات.html" class="menu-item"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-container">
+        <!-- Header Card -->
+        <section class="card">
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="icon">🏢</div>
+            <div>
+              <h1 id="company-title" style="margin: 0; color: var(--primary-blue); font-size: 22px;">شركة أسس الانظمة الجديدة</h1>
+              <div class="muted">ذات مسؤولية محدودة</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid of Info Cards -->
+        <section class="grid3">
+          <!-- Board -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <strong data-i18n="boardOfDirectors">مجلس الإدارة</strong>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <div class="muted" data-i18n="membersCount">عدد أعضاء المجلس</div>
+                <div class="accent" id="board-members">7</div>
+              </div>
+              <div class="muted" style="margin-top: 8px; font-size: 0.85rem;">
+                <span data-i18n="boardStartDate">بداية دورة المجلس</span>: <span id="board-start-date">2023</span>
+                <br>
+                <span data-i18n="boardEndDate">نهاية دورة المجلس</span>: <span id="board-end-date">2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shareholders -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <strong>المساهمون</strong>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between;">
+                <div class="muted">عدد المساهمين</div>
+                <div class="accent" id="shareholders-count">1,250</div>
+              </div>
+              <div class="muted">نسبة الملكية: <span id="shareholders-percentage">100%</span></div>
+            </div>
+          </div>
+
+          <!-- Capital -->
+          <div class="card">
+            <div style="margin-bottom: 8px;"><strong>رأس المال</strong></div>
+            <div style="margin-bottom: 8px;">
+              <div class="muted">رأس المال المسجل</div>
+              <div class="accent" id="capital-registered">50,000,000 ريال</div>
+            </div>
+            <div style="margin-bottom: 8px;">
+              <div class="muted">عدد الأسهم</div>
+              <div id="capital-shares">5,000,000</div>
+            </div>
+            <div>
+              <div class="muted">القيمة الاسمية للسهم</div>
+              <div id="capital-value">10 ريال</div>
+            </div>
+          </div>
+
+          <!-- Basic Info -->
+          <div class="card">
+            <div style="margin-bottom: 8px;"><strong>بيانات الشركة</strong></div>
+            <div style="margin-bottom: 8px;">
+              <div class="muted">السجل التجاري</div>
+              <div id="cr-number">1010123456</div>
+            </div>
+            <div>
+              <div class="muted">تاريخ التأسيس</div>
+              <div id="est-date">15/01/2020</div>
+            </div>
+          </div>
+
+          <!-- Files -->
+          <div class="card files-card-span-2">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <div style="width: 18px">📄</div>
+              <strong data-i18n="companyFiles">ملفات الشركة</strong>
+            </div>
+            <div class="files-list">
+              <div class="file-item-row">
+                <div class="file-info">
+                  <i class="fas fa-file-pdf file-icon"></i>
+                  <span>السجل التجاري.pdf</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn-action btn-view" onclick="viewFile('السجل التجاري.pdf')" data-i18n-title="view" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-action btn-edit" onclick="editFile('السجل التجاري.pdf')" data-i18n-title="edit" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="file-item-row">
+                <div class="file-info">
+                  <i class="fas fa-file-pdf file-icon"></i>
+                  <span>عقد التأسيس.pdf</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn-action btn-view" onclick="viewFile('عقد التأسيس.pdf')" data-i18n-title="view" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-action btn-edit" onclick="editFile('عقد التأسيس.pdf')" data-i18n-title="edit" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="file-item-row">
+                <div class="file-info">
+                  <i class="fas fa-file-pdf file-icon"></i>
+                  <span>النظام الأساسي.pdf</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn-action btn-view" onclick="viewFile('النظام الأساسي.pdf')" data-i18n-title="view" title="عرض">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-action btn-edit" onclick="editFile('النظام الأساسي.pdf')" data-i18n-title="edit" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="card">
+          <div style="margin-bottom: 8px;"><strong>معلومات التواصل</strong></div>
+          <div class="contact-grid">
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <div>✉️</div>
+              <a href="mailto:info@asas-systems.com" class="accent" id="contact-email">info@asas-systems.com</a>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <div>📞</div>
+              <a href="tel:+966114567890" id="contact-phone">+966 11 4567890</a>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <div>🌐</div>
+              <a href="https://www.asas-systems.com" target="_blank" rel="noopener noreferrer" class="accent" id="contact-web">www.asas-systems.com</a>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <div>📍</div>
+              <span id="contact-address">الرياض، السعودية</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 شركة أسس الانظمة الجديدة. <span data-i18n="copyright">جميع الحقوق محفوظة</span>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Data for dynamic fields
+    const companyData = {
+      basicInfo: {
+        name: "شركة أسس الانظمة الجديدة",
+        entity: "ذات مسؤولية محدودة",
+        crNumber: "1010123456",
+        establishmentDate: "2020-01-15"
+      },
+      board: {
+        membersCount: 7,
+        startDate: "2023-01-15",
+        endDate: "2026-01-14",
+      },
+      shareholders: {
+        count: 1250,
+        percentage: "100%",
+      },
+      capital: {
+        registered: "50,000,000 ريال",
+        sharesCount: 5000000,
+        shareValue: 10,
+        percentage: "100%",
+      },
+      contact: {
+        email: "info@asas-systems.com",
+        phone: "+966 11 4567890",
+        website: "www.asas-systems.com",
+        address: "الرياض، السعودية"
+      },
+    };
+
+    // Format date to dd/mm/yyyy (Arabic locale display)
+    function formatDateISO(iso){
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('ar-SA');
+    }
+
+    // Fill dynamic fields
+    document.getElementById('company-title').textContent = companyData.basicInfo.name;
+    document.getElementById('board-members').textContent = companyData.board.membersCount;
+    try{
+      const startY = new Date(companyData.board.startDate).getFullYear();
+      const endY = new Date(companyData.board.endDate).getFullYear();
+      document.getElementById('board-years').textContent = startY + ' - ' + endY;
+      document.getElementById('board-start-date').textContent = startY;
+      document.getElementById('board-end-date').textContent = endY;
+    }catch(e){}
+    document.getElementById('shareholders-count').textContent = companyData.shareholders.count.toLocaleString('ar-SA');
+    document.getElementById('shareholders-percentage').textContent = companyData.shareholders.percentage;
+    document.getElementById('capital-registered').textContent = companyData.capital.registered;
+    document.getElementById('capital-shares').textContent = companyData.capital.sharesCount.toLocaleString('ar-SA');
+    document.getElementById('capital-value').textContent = companyData.capital.shareValue + ' ريال';
+    document.getElementById('cr-number').textContent = companyData.basicInfo.crNumber;
+    document.getElementById('est-date').textContent = formatDateISO(companyData.basicInfo.establishmentDate);
+    document.getElementById('contact-email').textContent = companyData.contact.email;
+    document.getElementById('contact-email').href = 'mailto:' + companyData.contact.email;
+    document.getElementById('contact-phone').textContent = companyData.contact.phone;
+    document.getElementById('contact-phone').href = 'tel:' + companyData.contact.phone.replace(/\s+/g,'');
+    document.getElementById('contact-web').textContent = companyData.contact.website;
+    document.getElementById('contact-web').href = 'https://' + companyData.contact.website.replace(/^https?:\/\//,'');
+    document.getElementById('contact-address').textContent = companyData.contact.address;
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

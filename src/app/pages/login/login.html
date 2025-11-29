@@ -1,0 +1,63 @@
+<div class="login-container">
+  <div class="login-box">
+    <h3 class="mb-4">
+      <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+    </h3>
+    <p class="text-center mb-4 text-muted">اختر نوع المستخدم</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">اختر نوع المستخدم</label>
+        <select 
+          class="form-select" 
+          formControlName="userType"
+          [class.is-invalid]="f['userType'].invalid && f['userType'].touched">
+          <option value="">-- اختر --</option>
+          <option value="msahim">مساهم</option>
+          <option value="mwazaf">موظف</option>
+        </select>
+        @if (f['userType'].invalid && f['userType'].touched) {
+          <div class="invalid-feedback">يرجى اختيار نوع المستخدم</div>
+        }
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label">اسم المستخدم</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="ادخل اسم المستخدم" 
+          formControlName="username"
+          [class.is-invalid]="f['username'].invalid && f['username'].touched" />
+        @if (f['username'].invalid && f['username'].touched) {
+          <div class="invalid-feedback">يرجى إدخال اسم المستخدم</div>
+        }
+      </div>
+      
+      <div class="mb-4">
+        <label class="form-label">كلمة المرور</label>
+        <input 
+          type="password" 
+          class="form-control" 
+          placeholder="•••••••" 
+          formControlName="password"
+          [class.is-invalid]="f['password'].invalid && f['password'].touched" />
+        @if (f['password'].invalid && f['password'].touched) {
+          <div class="invalid-feedback">يرجى إدخال كلمة المرور</div>
+        }
+      </div>
+      
+      @if (errorMessage) {
+        <div class="alert alert-danger mb-3" role="alert">
+          <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+        </div>
+      }
+      
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid">
+          <i class="fas fa-sign-in-alt me-2"></i>دخول
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلس الإدارة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <script src="js/i18n.js"></script>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center;">
+                <img src="logo1.jpg" alt="Logo" class="header-logo" />
+                <h1>شركة أسس الانظمة الجديدة</h1>
+            </div>
+            <div class="header-actions">
+                <div class="user-info">
+                    <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+                    <div class="user-details">
+                        <p class="user-name">أحمد محمد السالم</p>
+                        <p class="user-number">+966 50 123 4567</p>
+                    </div>
+                </div>
+                <a href="إعدادات.html" data-i18n="settings">الإعدادات</a>
+                <a href="login.html" data-i18n="logout">تسجيل الخروج</a>
+            </div>
+        </div>
+    </header>
+
+    <div style="display: flex;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h4 data-i18n="mainMenu">القائمة الرئيسية</h4>
+            <nav>
+                <a href="الرئيسية.html" class="menu-item"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a>
+                <a href="إعدادات الشركة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="companySettings">الشركات</span></a>
+                <a href="المستخدمين.html" class="menu-item"><i class="fas fa-user-friends"></i> <span>المستخدمين</span></a>
+                <a href="الحوكمة.html" class="menu-item"><i class="fas fa-shield-alt"></i> <span data-i18n="governance">الحوكمة</span></a>
+                <a href="الجمعية العامة.html" class="menu-item"><i class="fas fa-users"></i> <span data-i18n="generalAssembly">الجمعية العمومية</span></a>
+                <a href="مجلس الادارة.html" class="menu-item active"><i class="fas fa-building"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span></a>
+                <a href="اللجان.html" class="menu-item"><i class="fas fa-layer-group"></i> <span data-i18n="committees">اللجان</span></a>
+                <a href="المراجع الداخلية.html" class="menu-item"><i class="fas fa-check-circle"></i> <span data-i18n="internalAudit">المراجع الداخلية</span></a>
+                <a href="الالتزام والمخاطر.html" class="menu-item"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="complianceRisks">الالتزام والمخاطر</span></a>
+                <a href="الاستشارات.html" class="menu-item"><i class="fas fa-briefcase"></i> <span data-i18n="consultations">الاستشارات</span></a>
+                <a href="إعدادات.html" class="menu-item"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-container">
+                <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+                    <i class="fas fa-users me-2"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span>
+                </h2>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card blue">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label" data-i18n="meetingsCount">عدد الاجتماعات</div>
+                                    <div class="stat-value">٨</div>
+                                </div>
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card green">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label" data-i18n="membersCount">عدد أعضاء المجلس</div>
+                                    <div class="stat-value">٥</div>
+                                </div>
+                                <div class="stat-icon green">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card purple">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label" data-i18n="termStartDate">تاريخ بداية الدورة</div>
+                                    <div class="stat-value" style="font-size: 20px;">٧ أكتوبر ٢٠٢٣</div>
+                                </div>
+                                <div class="stat-icon purple">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card orange">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="stat-label" data-i18n="termEndDate">تاريخ نهاية الدورة</div>
+                                    <div class="stat-value">-</div>
+                                </div>
+                                <div class="stat-icon orange">
+                                    <i class="fas fa-calendar-times"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meetings Section -->
+                <div class="row g-4" id="meetingsCards">
+                    <!-- Meeting 1 -->
+                    <div class="col-md-4 meeting-card-wrapper">
+                        <div class="card meeting-card" data-meeting-id="meeting1" data-meeting-time="10:00">
+                            <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">الاجتماع الأول</h5>
+                            <p>تاريخ الانعقاد: <span class="meeting-date">2023-10-15 10:00 صباحاً</span></p>
+                            <p>مكان الانعقاد: <span class="meeting-location">قاعة الاجتماعات الرئيسية</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Meeting 2 -->
+                    <div class="col-md-4 meeting-card-wrapper">
+                        <div class="card meeting-card" data-meeting-id="meeting2" data-meeting-time="14:30">
+                            <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">الاجتماع الثاني</h5>
+                            <p>تاريخ الانعقاد: <span class="meeting-date">2023-11-20 02:30 مساءً</span></p>
+                            <p>مكان الانعقاد: <span class="meeting-location">قاعة الاجتماعات الرئيسية</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Meeting 3 -->
+                    <div class="col-md-4 meeting-card-wrapper">
+                        <div class="card meeting-card" data-meeting-id="meeting3" data-meeting-time="09:00">
+                            <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">الاجتماع الثالث</h5>
+                            <p>تاريخ الانعقاد: <span class="meeting-date">2024-01-15 09:00 صباحاً</span></p>
+                            <p>مكان الانعقاد: <span class="meeting-location">قاعة المؤتمرات - الفرع الرئيسي</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Meeting Details Modal (Full Screen) -->
+    <div class="modal fade" id="meetingDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل الاجتماع</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Meeting Details -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">تفاصيل الاجتماع</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <p><strong data-i18n="meetingDateLabel">تاريخ الانعقاد</strong>: <span id="mDate">-</span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong data-i18n="meetingLocation">مكان الانعقاد</strong>: <span id="mLocation">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supporting Files Section -->
+                    <div class="mb-4">
+                        <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">الملفات الداعمة للاجتماع</h6>
+                        <div class="row g-4" id="mSupportingFilesCards">
+                            <!-- Supporting files cards will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Meeting Minutes -->
+                    <div class="mb-4">
+                        <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;" data-i18n="meetingMinutes">محضر المجلس</h6>
+                        <div class="row g-4" id="mMinutesCards">
+                            <!-- Minutes cards will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Decisions Section -->
+                    <div class="mb-4">
+                        <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;" data-i18n="boardDecisions">قرارات المجلس</h6>
+                        <div id="mDecisionsList">
+                            <!-- Decisions will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 شركة أسس الانظمة الجديدة. <span data-i18n="copyright">جميع الحقوق محفوظة</span>.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Meeting data
+        const meetingsData = {
+            meeting1: {
+                title: 'الاجتماع الأول',
+                date: '2023-10-15',
+                time: '10:00',
+                location: 'قاعة الاجتماعات الرئيسية',
+                supportingFiles: [
+                    { name: 'مسودة الميزانية السنوية 2024.pdf', size: '2.3 MB' },
+                    { name: 'تقرير لجنة الاستثمار - الربع الثالث.pdf', size: '1.5 MB' },
+                    { name: 'تقرير اللجنة التنفيذية - أكتوبر 2023.pdf', size: '1.8 MB' }
+                ],
+                minutes: [
+                    {
+                        name: 'محضر_الاجتماع_الاول.pdf',
+                        size: '1.2 MB'
+                    }
+                ],
+                decisions: [
+                    'الموافقة على الميزانية السنوية للعام ٢٠٢٤',
+                    'تعيين مدقق حسابات خارجي',
+                    'الموافقة على تشكيل لجنة المراجعة'
+                ]
+            },
+            meeting2: {
+                title: 'الاجتماع الثاني',
+                date: '2023-11-20',
+                time: '14:30',
+                location: 'قاعة الاجتماعات الرئيسية',
+                supportingFiles: [
+                    { name: 'خطة التوسع الاستراتيجية.pdf', size: '3.2 MB' },
+                    { name: 'تقرير الأداء المالي - الربع الرابع.pdf', size: '2.1 MB' }
+                ],
+                minutes: [
+                    {
+                        name: 'محضر_الاجتماع_الثاني.pdf',
+                        size: '1.5 MB'
+                    }
+                ],
+                decisions: [
+                    'الموافقة على خطة التوسع الاستراتيجية',
+                    'تعديل اللائحة الداخلية للمجلس'
+                ]
+            },
+            meeting3: {
+                title: 'الاجتماع الثالث',
+                date: '2024-01-15',
+                time: '09:00',
+                location: 'قاعة المؤتمرات - الفرع الرئيسي',
+                supportingFiles: [
+                    { name: 'تقرير لجنة الاستثمار - قرارات الاستثمار.pdf', size: '2.5 MB' },
+                    { name: 'تقرير اللجنة التنفيذية - برنامج التحول الرقمي.pdf', size: '3.1 MB' },
+                    { name: 'سياسة الاستدامة البيئية - مسودة.pdf', size: '1.9 MB' }
+                ],
+                minutes: [
+                    {
+                        name: 'محضر_الاجتماع_الثالث.pdf',
+                        size: '1.8 MB'
+                    }
+                ],
+                decisions: [
+                    'الموافقة على تعيين المدير التنفيذي الجديد',
+                    'اعتماد برنامج التحول الرقمي',
+                    'الموافقة على سياسة الاستدامة البيئية'
+                ]
+            }
+        };
+
+        // Handle click on meeting cards - Open full screen modal
+        document.querySelectorAll('.meeting-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const meetingId = card.getAttribute('data-meeting-id');
+                const meeting = meetingsData[meetingId];
+                
+                if (!meeting) return;
+
+                // Update modal content
+                let meetingDateTime = meeting.date || '-';
+                if (meeting.time) {
+                    const formattedTime = formatTimeWithPeriod(meeting.time);
+                    meetingDateTime = meeting.date + ' ' + formattedTime;
+                }
+                document.getElementById('mDate').innerText = meetingDateTime;
+                document.getElementById('mLocation').innerText = meeting.location || '-';
+
+                // Load supporting files as cards
+                const supportingFilesCards = document.getElementById('mSupportingFilesCards');
+                if (meeting.supportingFiles && meeting.supportingFiles.length > 0) {
+                    supportingFilesCards.innerHTML = meeting.supportingFiles.map((file, index) => `
+                        <div class="col-md-4">
+                            <div class="card file-card-with-actions">
+                                <div class="file-card-header">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <span>${file.name}</span>
+                                </div>
+                                <div class="file-actions mt-3">
+                                    <button class="btn-action btn-view" onclick="viewFile('${file.name}', 'supporting_file', 'board_of_directors')" data-i18n-title="view" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action btn-download" onclick="downloadFile('${file.name}')" data-i18n-title="download" title="تحميل">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-upload" onclick="uploadFile()" data-i18n-title="upload" title="رفع">
+                                        <i class="fas fa-upload"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    supportingFilesCards.innerHTML = '<div class="col-12"><p class="text-muted">لا توجد ملفات داعمة</p></div>';
+                }
+
+                // Load minutes as cards
+                const minutesCards = document.getElementById('mMinutesCards');
+                if (meeting.minutes && meeting.minutes.length > 0) {
+                    minutesCards.innerHTML = meeting.minutes.map((minute, index) => `
+                        <div class="col-md-4">
+                            <div class="card file-card-with-actions">
+                                <div class="file-card-header">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <span>${minute.name}</span>
+                                </div>
+                                <div class="file-actions mt-3">
+                                    <button class="btn-action btn-view" onclick="viewFile('${minute.name}', 'board_minutes', 'board_of_directors')" data-i18n-title="view" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action btn-download" onclick="downloadFile('${minute.name}')" data-i18n-title="download" title="تحميل">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-upload" onclick="uploadFile()" data-i18n-title="upload" title="رفع">
+                                        <i class="fas fa-upload"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    minutesCards.innerHTML = '<div class="col-12"><p class="text-muted">لا توجد محاضر</p></div>';
+                }
+
+                // Load decisions
+                const decisionsList = document.getElementById('mDecisionsList');
+                if (meeting.decisions && meeting.decisions.length > 0) {
+                    decisionsList.innerHTML = meeting.decisions.map((decision, index) => `
+                        <div class="decision-item mb-3">
+                            <i class="fas fa-check-circle decision-icon"></i>
+                            <div class="decision-content">
+                                <h6>القرار رقم ${index + 1}</h6>
+                                <p>${decision}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    decisionsList.innerHTML = '<p class="text-muted">لا توجد قرارات</p>';
+                }
+
+                // Open modal
+                const modal = new bootstrap.Modal(document.getElementById('meetingDetailsModal'));
+                modal.show();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<aside class="sidebar">
+  <h4>{{ translation.t('mainMenu') }}</h4>
+  <nav>
+    @for (item of menuItems; track item.route) {
+      <a 
+        [routerLink]="[item.route]" 
+        class="menu-item" 
+        [class.active]="isActive(item.route)">
+        <i [class]="'fas ' + item.icon"></i> 
+        <span>{{ item.text || translation.t(item.key) }}</span>
+      </a>
+    }
+  </nav>
+</aside>

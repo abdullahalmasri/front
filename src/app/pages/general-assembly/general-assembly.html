@@ -1,0 +1,209 @@
+<div class="page-container">
+  <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">{{ translation.t('generalAssembly') }}</h2>
+
+  <!-- Search & Filters -->
+  <div class="card mb-4">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">{{ translation.t('searchByName') }}</label>
+        <input type="text" class="form-control" [(ngModel)]="searchTerm" [placeholder]="translation.t('searchPlaceholder')" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">{{ translation.t('meetingDate') }}</label>
+        <input type="date" class="form-control" [(ngModel)]="dateFilter" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">{{ translation.t('assemblyType') }}</label>
+        <select class="form-select" [(ngModel)]="typeFilter">
+          <option value="">{{ translation.t('selectType') }}</option>
+          <option value="عادية">{{ translation.t('normal') }}</option>
+          <option value="غير عادية">{{ translation.t('extraordinary') }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Associations Boxes -->
+  <div class="row g-4">
+    @for (assembly of getFilteredAssemblies(); track assembly.name) {
+      <div class="col-md-4" [attr.data-type]="assembly.type" [attr.data-status]="assembly.status" [attr.data-date]="assembly.date">
+        <div class="card association-card" 
+             [attr.data-date]="assembly.date" 
+             [attr.data-meeting-time]="assembly.time"
+             [attr.data-vote-start]="assembly.voteStart"
+             [attr.data-vote-end]="assembly.voteEnd"
+             (click)="openAssemblyDetails(assembly)">
+          <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">{{ assembly.name }}</h5>
+          <p>نوع الجمعية: <span class="association-type">{{ assembly.type }}</span></p>
+          <p>تاريخ الانعقاد: {{ assembly.date }} <strong>{{ formatTime(assembly.time) }}</strong></p>
+          <p>بداية التصويت: {{ getDateFromISO(assembly.voteStart) }} <strong>{{ getTimeFromISO(assembly.voteStart) }}</strong></p>
+          <p>نهاية التصويت: {{ getDateFromISO(assembly.voteEnd) }} <strong>{{ getTimeFromISO(assembly.voteEnd) }}</strong></p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Assembly Details Modal (Full Screen) -->
+<div class="modal fade" id="assemblyDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ translation.t('assemblyDetails') }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Assembly Details -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">{{ translation.t('assemblyDetails') }}</h6>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <p><strong>{{ translation.t('meetingDate') }}</strong>: <span id="dDate">{{ selectedAssembly?.date }} {{ selectedAssembly?.time ? formatTime(selectedAssembly.time) : '' }}</span></p>
+              </div>
+              <div class="col-md-3">
+                <p><strong>تاريخ ووقت بداية التصويت</strong>: <span id="dVoteStart">{{ getDateFromISO(selectedAssembly?.voteStart) }} {{ getTimeFromISO(selectedAssembly?.voteStart) }}</span></p>
+              </div>
+              <div class="col-md-3">
+                <p><strong>تاريخ ووقت انتهاء التصويت</strong>: <span id="dVoteEnd">{{ getDateFromISO(selectedAssembly?.voteEnd) }} {{ getTimeFromISO(selectedAssembly?.voteEnd) }}</span></p>
+              </div>
+              <div class="col-md-3">
+                <p><strong>{{ translation.t('attendees') }}</strong>: <span id="dMembers">120</span></p>
+              </div>
+              <div class="col-md-3">
+                <p><strong>{{ translation.t('attendanceRate') }}</strong>: <span id="dPercent">78%</span></p>
+              </div>
+              <div class="col-md-3">
+                <p><strong>{{ translation.t('sharesPresent') }}</strong>: <span id="dShares">4,500,000</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting Files Section -->
+        <h4 style="color: var(--primary-blue); margin-bottom: 20px;">الملفات الداعمة للاجتماع</h4>
+        <div class="row g-4 mb-4" id="assemblySupportingFilesCards">
+          @for (file of getSupportingFiles(); track file.name) {
+            <div class="col-md-4">
+              <div class="card file-card-with-actions">
+                <div class="file-card-header">
+                  <i class="fas fa-file-pdf file-icon"></i>
+                  <span>{{ file.name }}</span>
+                </div>
+                <div class="file-actions mt-3">
+                  <button class="btn-action btn-view" (click)="dataService.viewFile(file.name, 'supporting_file', 'general_assembly')" [title]="translation.t('view')">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-action btn-download" (click)="dataService.downloadFile(file.name)" [title]="translation.t('download')">
+                    <i class="fas fa-download"></i>
+                  </button>
+                  <button class="btn-action btn-upload" (click)="dataService.uploadFile('supporting')" [title]="translation.t('upload')">
+                    <i class="fas fa-upload"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Files Section -->
+        <h4 style="color: var(--primary-blue); margin-bottom: 20px;">{{ translation.t('assemblyFiles') }}</h4>
+        <div class="files-grid-5 mt-2">
+          <!-- دعوة الجمعية -->
+          <div class="card file-card-with-actions">
+            <div class="file-card-header">
+              <i class="fas fa-file-pdf file-icon"></i>
+              <span>{{ translation.t('invitation') }}</span>
+            </div>
+            <div class="file-actions mt-3">
+              <button class="btn-action btn-view" (click)="dataService.viewFile('دعوة_الجمعية.pdf')" [title]="translation.t('view')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-download" (click)="dataService.downloadFile('دعوة_الجمعية.pdf')" [title]="translation.t('download')">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn-action btn-upload" (click)="dataService.uploadFile('invite')" [title]="translation.t('upload')">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+          </div>
+          <!-- محضر فرز الأصوات -->
+          <div class="card file-card-with-actions">
+            <div class="file-card-header">
+              <i class="fas fa-file-pdf file-icon"></i>
+              <span>{{ translation.t('voteCount') }}</span>
+            </div>
+            <div class="file-actions mt-3">
+              <button class="btn-action btn-view" (click)="dataService.viewFile('محضر_فرز_الأصوات.pdf')" [title]="translation.t('view')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-download" (click)="dataService.downloadFile('محضر_فرز_الأصوات.pdf')" [title]="translation.t('download')">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn-action btn-upload" (click)="dataService.uploadFile('count')" [title]="translation.t('upload')">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+          </div>
+          <!-- كشف الحضور -->
+          <div class="card file-card-with-actions">
+            <div class="file-card-header">
+              <i class="fas fa-file-pdf file-icon"></i>
+              <span>{{ translation.t('attendance') }}</span>
+            </div>
+            <div class="file-actions mt-3">
+              <button class="btn-action btn-view" (click)="dataService.viewFile('كشف_الحضور.pdf')" [title]="translation.t('view')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-download" (click)="dataService.downloadFile('كشف_الحضور.pdf')" [title]="translation.t('download')">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn-action btn-upload" (click)="dataService.uploadFile('attendance')" [title]="translation.t('upload')">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+          </div>
+          <!-- بطاقات التصويت -->
+          <div class="card file-card-with-actions">
+            <div class="file-card-header">
+              <i class="fas fa-file-pdf file-icon"></i>
+              <span>{{ translation.t('votes') }}</span>
+            </div>
+            <div class="file-actions mt-3">
+              <button class="btn-action btn-view" (click)="dataService.viewFile('بطاقات_التصويت.pdf', 'voting_card', 'general_assembly')" [title]="translation.t('view')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-download" (click)="dataService.downloadFile('بطاقات_التصويت.pdf')" [title]="translation.t('download')">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn-action btn-upload" (click)="dataService.uploadFile('votes')" [title]="translation.t('upload')">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+          </div>
+          <!-- محضر الجمعية -->
+          <div class="card file-card-with-actions">
+            <div class="file-card-header">
+              <i class="fas fa-file-pdf file-icon"></i>
+              <span>{{ translation.t('assemblyMinutes') }}</span>
+            </div>
+            <div class="file-actions mt-3">
+              <button class="btn-action btn-view" (click)="dataService.viewFile('محضر_الجمعية.pdf')" [title]="translation.t('view')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-download" (click)="dataService.downloadFile('محضر_الجمعية.pdf')" [title]="translation.t('download')">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="btn-action btn-upload" (click)="dataService.uploadFile('minutes')" [title]="translation.t('upload')">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ translation.t('cancel') }}</button>
+      </div>
+    </div>
+  </div>
+</div>

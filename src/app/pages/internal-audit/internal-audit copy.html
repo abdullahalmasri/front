@@ -1,0 +1,624 @@
+<div class="page-container">
+  <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+    <i class="fas fa-check-circle me-2"></i> {{ translation.t('internalAudit') }}
+  </h2>
+
+  <!-- Sub Menu -->
+  <div class="governance-submenu">
+    <div class="submenu-item" (click)="toggleSection('dashboard')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon blue">
+          <i class="fas fa-tachometer-alt"></i>
+        </div>
+        <span>لوحة التحكم</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'dashboard'" [class.fa-chevron-down]="activeSection !== 'dashboard'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('services')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon green">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <span>الخدمات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'services'" [class.fa-chevron-down]="activeSection !== 'services'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('tracking')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon purple">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <span>متابعة المراجعات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'tracking'" [class.fa-chevron-down]="activeSection !== 'tracking'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('documents')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon orange">
+          <i class="fas fa-folder-open"></i>
+        </div>
+        <span>الملفات والتقارير</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'documents'" [class.fa-chevron-down]="activeSection !== 'documents'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('communication')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon cyan">
+          <i class="fas fa-comments"></i>
+        </div>
+        <span>التواصل</span>
+        @if (getUnreadNotificationsCount() > 0) {
+          <span class="notification-badge">{{ getUnreadNotificationsCount() }}</span>
+        }
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'communication'" [class.fa-chevron-down]="activeSection !== 'communication'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('insights')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon red">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <span>الأداء والتوصيات</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'insights'" [class.fa-chevron-down]="activeSection !== 'insights'"></i>
+      </div>
+    </div>
+    <div class="submenu-item" (click)="toggleSection('admin')">
+      <div class="submenu-item-header">
+        <div class="submenu-icon dark">
+          <i class="fas fa-cog"></i>
+        </div>
+        <span>منطقة الإدارة</span>
+        <i class="fas submenu-arrow" [class.fa-chevron-up]="activeSection === 'admin'" [class.fa-chevron-down]="activeSection !== 'admin'"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Sections -->
+  <div class="governance-content">
+    <!-- Dashboard -->
+    <div class="section-content" [class.show]="activeSection === 'dashboard'">
+      <div class="content-card">
+        <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-tachometer-alt me-2"></i> لوحة التحكم
+        </h3>
+        
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-spinner" style="color: var(--primary-blue); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().inProgress }}</div>
+              <div class="stat-label">جارية</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-clock" style="color: var(--warning); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().pending }}</div>
+              <div class="stat-label">بانتظار مستندات</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().completed }}</div>
+              <div class="stat-label">تمت</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card-mini">
+              <i class="fas fa-lock" style="color: var(--text-muted); font-size: 1.5rem;"></i>
+              <div class="stat-value">{{ getStats().closed }}</div>
+              <div class="stat-label">مغلقة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Audits -->
+        <h4 style="color: var(--text-dark); margin: 2rem 0 1rem 0; font-weight: 600;">المراجعات الأخيرة</h4>
+        <div>
+          @for (audit of getRecentAudits(); track audit.id) {
+            <div class="audit-card" (click)="openAuditDetails(audit.id)" style="cursor: pointer;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                <div>
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ audit.serviceName }}</h6>
+                  <p style="margin: 0.25rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">{{ audit.company }}</p>
+                </div>
+                <span class="audit-status-badge status-{{ audit.status }}">
+                  {{ getStatusText(audit.status) }}
+                </span>
+              </div>
+              <div class="audit-progress">
+                <div class="audit-progress-bar" [style.width.%]="audit.progress"></div>
+              </div>
+              <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                {{ audit.currentStage }} • المراجع: {{ audit.auditor }}
+              </p>
+            </div>
+          }
+        </div>
+
+        <!-- Notifications -->
+        <h4 style="color: var(--text-dark); margin: 2rem 0 1rem 0; font-weight: 600;">الإشعارات الأخيرة</h4>
+        <div>
+          @for (notif of getRecentNotifications(); track notif.id) {
+            <div class="audit-card" [style.background]="!notif.read ? '#f0f9ff' : 'white'" [style.border-color]="!notif.read ? 'var(--primary-blue)' : 'var(--border-color)'">
+              <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div style="flex: 1;">
+                  <p style="margin: 0; color: var(--text-dark);">{{ notif.message }}</p>
+                  <p style="margin: 0.5rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">{{ notif.date }}</p>
+                </div>
+                @if (!notif.read) {
+                  <span style="width: 10px; height: 10px; background: var(--primary-blue); border-radius: 50%; margin-top: 0.5rem;"></span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="section-content" [class.show]="activeSection === 'services'">
+      <div class="content-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="color: var(--success); margin: 0; font-weight: 700;">
+            <i class="fas fa-briefcase me-2"></i> خدمات المراجعة
+          </h3>
+          <button class="btn-action btn-primary" (click)="openRequestForm()">
+            <i class="fas fa-plus me-2"></i> طلب خدمة جديدة
+          </button>
+        </div>
+        
+        <div class="row g-4">
+          @for (service of auditServices; track service.id) {
+            <div class="col-md-6">
+              <div class="service-card">
+                <div class="service-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white;">
+                  <i [class]="'fas ' + service.icon"></i>
+                </div>
+                <h5 style="color: var(--text-dark); margin-bottom: 0.75rem;">{{ service.name }}</h5>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">{{ service.description }}</p>
+                <div class="service-price">{{ service.price }} ريال</div>
+                <div class="service-duration">
+                  <i class="fas fa-clock me-1"></i> {{ service.duration }}
+                </div>
+                <button class="btn-action btn-primary mt-3" (click)="openRequestForm(service.name)" style="width: 100%;">
+                  <i class="fas fa-plus me-2"></i> ابدأ المراجعة
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking -->
+    <div class="section-content" [class.show]="activeSection === 'tracking'">
+      <div class="content-card">
+        <h3 style="color: var(--accent-purple); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-tasks me-2"></i> متابعة المراجعات
+        </h3>
+        
+        <div>
+          @for (audit of auditsData; track audit.id) {
+            <div class="audit-card" (click)="openAuditDetails(audit.id)" style="cursor: pointer;">
+              <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div style="flex: 1;">
+                  <h6 style="margin: 0; color: var(--text-dark);">{{ audit.serviceName }}</h6>
+                  <p style="margin: 0.25rem 0 0 0; color: var(--text-muted); font-size: 0.9rem;">{{ audit.company }}</p>
+                </div>
+                <span class="audit-status-badge status-{{ audit.status }}">
+                  {{ getStatusText(audit.status) }}
+                </span>
+              </div>
+              
+              <div style="margin: 1.5rem 0;">
+                @for (stage of timelineStages; track stage.id; let i = $index) {
+                  <div class="timeline-item" 
+                       [class.completed]="i < getCurrentStageIndex(audit)"
+                       [class.active]="i === getCurrentStageIndex(audit)">
+                    <div class="timeline-dot"></div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <i [class]="'fas ' + stage.icon" style="color: var(--primary-blue);"></i>
+                      <span [style.font-weight]="i === getCurrentStageIndex(audit) ? '700' : '400'">
+                        {{ stage.name }}
+                      </span>
+                    </div>
+                  </div>
+                }
+              </div>
+              
+              <div class="audit-progress">
+                <div class="audit-progress-bar" [style.width.%]="audit.progress"></div>
+              </div>
+              <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+                {{ audit.progress }}% مكتمل
+              </p>
+              
+              <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <div>
+                  <small style="color: var(--text-muted);">المراجع:</small>
+                  <strong style="color: var(--text-dark); margin-right: 0.5rem;">{{ audit.auditor }}</strong>
+                </div>
+                <div>
+                  <small style="color: var(--text-muted);">الملاحظات:</small>
+                  <strong style="color: var(--text-dark); margin-right: 0.5rem;">{{ audit.findings }}</strong>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="section-content" [class.show]="activeSection === 'documents'">
+      <div class="content-card">
+        <h3 style="color: var(--warning); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-folder-open me-2"></i> الملفات والتقارير
+        </h3>
+        
+        <div class="mb-3">
+          <select class="form-select" [(ngModel)]="documentFilter" (change)="documentFilter = $any($event.target).value" style="max-width: 300px;">
+            <option value="all">جميع المراجعات</option>
+            @for (audit of auditsData; track audit.id) {
+              <option [value]="audit.id">{{ audit.serviceName }} - {{ audit.company }}</option>
+            }
+          </select>
+        </div>
+        
+        <div>
+          @for (doc of getFilteredDocuments(); track doc.id) {
+            <div class="file-item">
+              <div class="file-info">
+                <i class="fas fa-file-pdf file-icon"></i>
+                <div class="file-details">
+                  <h6>{{ doc.name }}</h6>
+                  <p>{{ getAuditName(doc.auditId) }} | الحجم: {{ doc.size }} | التاريخ: {{ doc.date }}</p>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn-action btn-view" (click)="viewFile(doc.name)" title="عرض">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn-action btn-download" (click)="downloadFile(doc.name)" title="تحميل">
+                  <i class="fas fa-download"></i>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Communication -->
+    <div class="section-content" [class.show]="activeSection === 'communication'">
+      <div class="content-card">
+        <h3 style="color: var(--accent-cyan); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-comments me-2"></i> التواصل والدردشة
+        </h3>
+        
+        <div class="row">
+          <div class="col-md-4">
+            <div class="list-group">
+              @for (chat of chatData; track chat.id) {
+                <a href="#" class="list-group-item list-group-item-action" (click)="openChat(chat.id); $event.preventDefault()" 
+                   [class.active]="currentChatId === chat.id"
+                   style="border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 0.5rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                      <h6 style="margin: 0; font-size: 0.95rem;">{{ chat.auditor }}</h6>
+                      <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">
+                        {{ getAuditName(chat.auditId) }}
+                      </p>
+                      <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">
+                        {{ getLastMessage(chat) }}
+                      </p>
+                    </div>
+                    <small style="color: var(--text-muted);">{{ getLastMessageTime(chat) }}</small>
+                  </div>
+                </a>
+              }
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div style="border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; min-height: 500px; display: flex; flex-direction: column;">
+              <div style="flex: 1; overflow-y: auto; margin-bottom: 1rem;">
+                @if (getCurrentChat()) {
+                  @for (msg of getCurrentChat()!.messages; track $index) {
+                    <div class="chat-message {{ msg.type }}">
+                      <div>{{ msg.text }}</div>
+                      <div class="chat-time">{{ msg.time }}</div>
+                    </div>
+                  }
+                } @else {
+                  <p class="text-center text-muted">اختر محادثة لعرض الرسائل</p>
+                }
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" class="form-control" [(ngModel)]="chatMessage" 
+                       (keypress)="handleChatKeyPress($event)" placeholder="اكتب رسالتك...">
+                <button class="btn-action btn-primary" (click)="sendMessage()">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="section-content" [class.show]="activeSection === 'insights'">
+      <div class="content-card">
+        <h3 style="color: var(--danger); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-chart-line me-2"></i> الأداء والتوصيات
+        </h3>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">نقاط القوة</h5>
+              <ul>
+                @for (strength of getStrengths(); track $index) {
+                  <li style="margin-bottom: 0.5rem;">{{ strength }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">نقاط التحسين</h5>
+              <ul>
+                @for (improvement of getImprovements(); track $index) {
+                  <li style="margin-bottom: 0.5rem;">{{ improvement }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+          <h5 style="margin-bottom: 1rem;">خدمات مقترحة</h5>
+          <div class="row g-3">
+            @for (service of getSuggestedServices(); track $index) {
+              <div class="col-md-6">
+                <div style="border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+                  <h6 style="margin: 0 0 0.5rem 0;">{{ service.title }}</h6>
+                  <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+                    {{ service.description }}
+                  </p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div class="section-content" [class.show]="activeSection === 'admin'">
+      <div class="content-card">
+        <h3 style="color: var(--text-dark); margin-bottom: 1.5rem; font-weight: 700;">
+          <i class="fas fa-cog me-2"></i> منطقة الإدارة
+        </h3>
+        
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">إدارة الطلبات</h5>
+              <div>
+                @for (audit of auditsData.slice(0, 5); track audit.id) {
+                  <div class="audit-card" style="padding: 1rem; margin-bottom: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                      <div style="flex: 1;">
+                        <h6 style="margin: 0; font-size: 0.95rem;">{{ audit.serviceName }}</h6>
+                        <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-muted);">{{ audit.company }}</p>
+                      </div>
+                      <span class="audit-status-badge status-{{ audit.status }}">
+                        {{ getStatusText(audit.status) }}
+                      </span>
+                    </div>
+                    <div style="margin-top: 0.75rem;">
+                      <button class="btn-action btn-sm btn-primary" (click)="assignAuditor(audit.id)" style="margin-left: 0.5rem;">
+                        تعيين مراجع
+                      </button>
+                      <button class="btn-action btn-sm btn-view" (click)="openAuditDetails(audit.id)">
+                        التفاصيل
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h5 style="margin-bottom: 1rem;">تعيين المراجعين</h5>
+              <div class="mb-3">
+                <label class="form-label">المراجع</label>
+                <select class="form-select">
+                  <option>أحمد العلي</option>
+                  <option>سارة محمد</option>
+                  <option>محمد الخالد</option>
+                  <option>فاطمة السعيد</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">المراجعة</label>
+                <select class="form-select">
+                  @for (audit of auditsData; track audit.id) {
+                    <option [value]="audit.id">{{ audit.serviceName }} - {{ audit.company }}</option>
+                  }
+                </select>
+              </div>
+              <button class="btn-action btn-primary" (click)="assignAuditor()">
+                <i class="fas fa-user-plus me-2"></i> تعيين
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Request Service Modal -->
+<div class="modal fade" id="requestServiceModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">طلب خدمة مراجعة جديدة</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">نوع الخدمة <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="requestForm.serviceType" name="serviceType" required>
+                <option value="">اختر نوع الخدمة</option>
+                @for (service of auditServices; track service.id) {
+                  <option [value]="service.id">{{ service.name }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">نطاق المراجعة <span class="text-danger">*</span></label>
+              <select class="form-select" [(ngModel)]="requestForm.auditScope" name="auditScope" required>
+                <option value="">اختر النطاق</option>
+                <option value="management">الإدارة</option>
+                <option value="process">العملية</option>
+                <option value="system">النظام</option>
+                <option value="compliance">الامتثال</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">اسم الشركة <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="requestForm.companyName" name="companyName" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">القطاع <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [(ngModel)]="requestForm.sector" name="sector" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">حجم المؤسسة</label>
+              <select class="form-select" [(ngModel)]="requestForm.companySize" name="companySize">
+                <option value="small">صغيرة (أقل من 50 موظف)</option>
+                <option value="medium">متوسطة (50-200 موظف)</option>
+                <option value="large">كبيرة (أكثر من 200 موظف)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الفترة المطلوبة</label>
+              <input type="date" class="form-control" [(ngModel)]="requestForm.preferredDate" name="preferredDate">
+            </div>
+            <div class="col-12">
+              <label class="form-label">الملفات المطلوبة</label>
+              <input type="file" class="form-control" multiple accept=".pdf,.doc,.docx">
+              <small class="form-text text-muted">يمكن رفع إجراءات، تقارير سابقة، وثائق نظام الجودة</small>
+            </div>
+            <div class="col-12">
+              <label class="form-label">طريقة الدفع</label>
+              <select class="form-select" [(ngModel)]="requestForm.paymentMethod" name="paymentMethod">
+                <option value="card">بطاقة ائتمانية</option>
+                <option value="transfer">تحويل بنكي</option>
+                <option value="invoice">فاتورة</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">ملاحظات إضافية</label>
+              <textarea class="form-control" [(ngModel)]="requestForm.additionalNotes" name="additionalNotes" rows="3"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button type="button" class="btn btn-primary" (click)="submitServiceRequest()">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Audit Details Modal -->
+<div class="modal fade" id="auditDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل المراجعة</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        @if (currentAuditId && getAuditDetails(currentAuditId); as audit) {
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h6>معلومات المراجعة</h6>
+              <table class="table table-bordered table-sm">
+                <tbody>
+                  <tr>
+                    <td style="width: 40%;"><strong>نوع الخدمة:</strong></td>
+                    <td>{{ audit.serviceName }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الشركة:</strong></td>
+                    <td>{{ audit.company }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الحالة:</strong></td>
+                    <td><span class="audit-status-badge status-{{ audit.status }}">{{ getStatusText(audit.status) }}</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>المراجع:</strong></td>
+                    <td>{{ audit.auditor }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>تاريخ البدء:</strong></td>
+                    <td>{{ audit.startDate }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>تاريخ الانتهاء المتوقع:</strong></td>
+                    <td>{{ audit.expectedEndDate || audit.endDate || 'غير محدد' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="col-md-6">
+              <h6>التقدم</h6>
+              <div class="audit-progress" style="height: 30px; margin-bottom: 1rem;">
+                <div class="audit-progress-bar" [style.width.%]="audit.progress"></div>
+              </div>
+              <p style="text-align: center; font-weight: 700; color: var(--primary-blue);">{{ audit.progress }}%</p>
+              
+              <h6 style="margin-top: 1.5rem;">الملاحظات</h6>
+              <p>عدد الملاحظات: <strong>{{ audit.findings }}</strong></p>
+              <p>عدد التعليقات: <strong>{{ audit.comments }}</strong></p>
+            </div>
+          </div>
+          
+          <div style="margin-top: 2rem;">
+            <h6>المراحل</h6>
+            <div style="margin-top: 1rem;">
+              @for (stage of timelineStages; track stage.id; let i = $index) {
+                <div class="timeline-item" 
+                     [class.completed]="i < getCurrentStageIndex(audit)"
+                     [class.active]="i === getCurrentStageIndex(audit)">
+                  <div class="timeline-dot"></div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i [class]="'fas ' + stage.icon" style="color: var(--primary-blue);"></i>
+                    <span [style.font-weight]="i === getCurrentStageIndex(audit) ? '700' : '400'">
+                      {{ stage.name }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <p class="text-center text-muted">لا توجد معلومات للعرض</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="header-content">
+    <div style="display: flex; align-items: center;">
+      <img src="assets/logo1.jpg" alt="Logo" class="header-logo" />
+      <h1>شركة أسس الانظمة الجديدة</h1>
+    </div>
+    <div class="header-actions">
+      <div class="user-info">
+        <img src="assets/pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+        <div class="user-details">
+          <p class="user-name">أحمد محمد السالم</p>
+          <p class="user-number">+966 50 123 4567</p>
+        </div>
+      </div>
+      <a [routerLink]="['/settings']">{{ translation.t('settings') }}</a>
+      <a (click)="logout()" style="cursor: pointer;">{{ translation.t('logout') }}</a>
+    </div>
+  </div>
+</header>

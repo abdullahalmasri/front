@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المستخدمين</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/i18n.js"></script>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div style="display: flex; align-items: center;">
+        <img src="logo1.jpg" alt="Logo" class="header-logo" />
+        <h1>شركة أسس الانظمة الجديدة</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+          <div class="user-details">
+            <p class="user-name">أحمد محمد السالم</p>
+            <p class="user-number">+966 50 123 4567</p>
+          </div>
+        </div>
+        <a href="إعدادات.html" data-i18n="settings">الإعدادات</a>
+        <a href="login.html" data-i18n="logout">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4 data-i18n="mainMenu">القائمة الرئيسية</h4>
+      <nav>
+        <a href="الرئيسية.html" class="menu-item"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a>
+        <a href="إعدادات الشركة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="companySettings">الشركات</span></a>
+        <a href="المستخدمين.html" class="menu-item active"><i class="fas fa-users"></i> <span>المستخدمين</span></a>
+        <a href="الحوكمة.html" class="menu-item"><i class="fas fa-shield-alt"></i> <span data-i18n="governance">الحوكمة</span></a>
+        <a href="الجمعية العامة.html" class="menu-item"><i class="fas fa-users"></i> <span data-i18n="generalAssembly">الجمعية العمومية</span></a>
+        <a href="مجلس الادارة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span></a>
+        <a href="اللجان.html" class="menu-item"><i class="fas fa-layer-group"></i> <span data-i18n="committees">اللجان</span></a>
+        <a href="المراجع الداخلية.html" class="menu-item"><i class="fas fa-check-circle"></i> <span data-i18n="internalAudit">المراجع الداخلية</span></a>
+        <a href="الالتزام والمخاطر.html" class="menu-item"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="complianceRisks">الالتزام والمخاطر</span></a>
+        <a href="الاستشارات.html" class="menu-item"><i class="fas fa-briefcase"></i> <span data-i18n="consultations">الاستشارات</span></a>
+        <a href="إعدادات.html" class="menu-item"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 style="color: var(--primary-blue); font-weight: bold; margin: 0;">المستخدمين</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddUserModal()">
+            <i class="fas fa-plus"></i> إضافة مستخدم
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">البحث</label>
+          <input type="text" class="form-control" id="userSearchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني..." onkeyup="filterUsers()">
+        </div>
+
+        <!-- Users Table -->
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>البريد الإلكتروني</th>
+                  <th>الدور</th>
+                  <th>عدد الحصص</th>
+                  <th>النسبة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Users will be populated here -->
+              </tbody>
+            </table>
+            <div id="noUsersMessage" class="text-center text-muted py-4" style="display: none;">لا يوجد مستخدمين</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">إضافة مستخدم جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addUserForm">
+            <!-- Tabs Navigation -->
+            <ul class="nav nav-tabs mb-4" id="userFormTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="user-info-tab" data-bs-toggle="tab" data-bs-target="#user-info" type="button" role="tab" aria-controls="user-info" aria-selected="true">
+                  <i class="fas fa-user me-2"></i> معلومات المستخدم
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="permissions-tab" data-bs-toggle="tab" data-bs-target="#permissions" type="button" role="tab" aria-controls="permissions" aria-selected="false">
+                  <i class="fas fa-key me-2"></i> الصلاحيات
+                </button>
+              </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="userFormTabContent">
+              <!-- User Information Tab -->
+              <div class="tab-pane fade show active" id="user-info" role="tabpanel" aria-labelledby="user-info-tab">
+            <div class="mb-3">
+              <label class="form-label">
+                الاسم الكامل <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="userFullName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">
+                البريد الإلكتروني <span class="text-danger">*</span>
+              </label>
+              <input type="email" class="form-control" id="userEmail" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">
+                رقم الهاتف <span class="text-danger">*</span>
+              </label>
+              <input type="tel" class="form-control" id="userPhone" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">
+                الدور <span class="text-danger">*</span>
+              </label>
+                  <select class="form-select" id="userRole" required onchange="updatePermissionsBasedOnRole()">
+                <option value="">-- اختر الدور --</option>
+                    <option value="board_chairman">رئيس مجلس الإدارة</option>
+                    <option value="ceo">رئيس تنفيذي</option>
+                <option value="board_member">عضو مجلس إدارة</option>
+                    <option value="committee_member">عضو لجنة</option>
+                <option value="shareholder">مساهم</option>
+                    <option value="admin">أدمن</option>
+              </select>
+            </div>
+                <div class="mb-3">
+              <label class="form-label">
+                عدد الحصص <span class="text-danger">*</span>
+              </label>
+              <input type="number" class="form-control" id="userShares" required min="0">
+            </div>
+                <div class="mb-3" id="committeeSelectionDiv" style="display: none;">
+                  <label class="form-label">
+                    اللجنة <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-select" id="userCommittee">
+                    <option value="">-- اختر اللجنة --</option>
+                    <option value="audit">لجنة المراجعة</option>
+                    <option value="reward">لجنة المكافآت والترشيحات</option>
+                    <option value="invest">لجنة الاستثمار</option>
+                    <option value="exec">اللجنة التنفيذية</option>
+                  </select>
+                </div>
+                <div class="mb-3" id="isBoardMemberDiv" style="display: none;">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="isBoardMember">
+                    <label class="form-check-label" for="isBoardMember">
+                      عضو مجلس إدارة أيضاً
+                    </label>
+                </div>
+              </div>
+            </div>
+
+              <!-- Permissions Tab -->
+              <div class="tab-pane fade" id="permissions" role="tabpanel" aria-labelledby="permissions-tab">
+                <div id="permissionsContent">
+                  <!-- Permissions will be loaded based on role -->
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="width: 120px;">إلغاء</button>
+          <button type="button" class="btn btn-primary" onclick="submitUserForm()" style="width: 120px;" id="submitUserBtn">إضافة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 شركة أسس الانظمة الجديدة. <span data-i18n="copyright">جميع الحقوق محفوظة</span>.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Users data (stored in localStorage)
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    
+    // Initialize with sample data if empty
+    if (users.length === 0) {
+      users = [
+        {
+          fullName: 'أحمد محمد السالم',
+          email: 'ahmed.salem@example.com',
+          phone: '+966501234567',
+          role: 'admin',
+          shares: 500000,
+          permissions: {
+            assembly: { create: true, viewMinutes: true, edit: true, delete: true },
+            board: { createMeeting: true, viewMinutes: true, edit: true, delete: true },
+            committee: { createMeeting: true, viewMinutes: true, edit: true, delete: true },
+            users: { create: true, edit: true, delete: true, view: true }
+          }
+        },
+        {
+          fullName: 'سارة أحمد الخالدي',
+          email: 'sara.khaldi@example.com',
+          phone: '+966502345678',
+          role: 'board_member',
+          shares: 300000,
+          permissions: {
+            assembly: { create: false, viewMinutes: true, edit: false, delete: false },
+            board: { createMeeting: true, viewMinutes: true, edit: true, delete: false },
+            committee: { createMeeting: true, viewMinutes: true, edit: true, delete: false },
+            users: { create: false, edit: false, delete: false, view: true }
+          }
+        },
+        {
+          fullName: 'خالد عبدالله النعيمي',
+          email: 'khalid.naimi@example.com',
+          phone: '+966503456789',
+          role: 'shareholder',
+          shares: 200000,
+          permissions: {
+            assembly: { create: false, viewMinutes: true, edit: false, delete: false },
+            board: { createMeeting: false, viewMinutes: true, edit: false, delete: false },
+            committee: { createMeeting: false, viewMinutes: true, edit: false, delete: false },
+            users: { create: false, edit: false, delete: false, view: false }
+          }
+        },
+        {
+          fullName: 'مراد العلي',
+          email: 'murad.ali@example.com',
+          phone: '+966504567890',
+          role: 'committee_member',
+          shares: 150000,
+          permissions: {
+            assembly: { create: false, viewMinutes: true, edit: false, delete: false },
+            board: { createMeeting: false, viewMinutes: true, edit: false, delete: false },
+            committee: { createMeeting: true, viewMinutes: true, edit: true, delete: false },
+            users: { create: false, edit: false, delete: false, view: false }
+          }
+        },
+        {
+          fullName: 'فاطمة حسن',
+          email: 'fatima.hassan@example.com',
+          phone: '+966505678901',
+          role: 'viewer',
+          shares: 50000,
+          permissions: {
+            assembly: { create: false, viewMinutes: true, edit: false, delete: false },
+            board: { createMeeting: false, viewMinutes: true, edit: false, delete: false },
+            committee: { createMeeting: false, viewMinutes: true, edit: false, delete: false },
+            users: { create: false, edit: false, delete: false, view: true }
+          }
+        }
+      ];
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    
+    // Total shares for percentage calculation
+    const totalShares = 5000000; // This should come from company data
+
+    // Load and display users
+    function loadUsers() {
+      const tbody = document.getElementById('usersTableBody');
+      const noUsersMsg = document.getElementById('noUsersMessage');
+      
+      if (users.length === 0) {
+        tbody.innerHTML = '';
+        noUsersMsg.style.display = 'block';
+        return;
+      }
+
+      noUsersMsg.style.display = 'none';
+      tbody.innerHTML = users.map((user, index) => {
+        const percentage = totalShares > 0 ? ((user.shares / totalShares) * 100).toFixed(2) : '0.00';
+        const roleNames = {
+          'admin': 'مدير',
+          'board_member': 'عضو مجلس إدارة',
+          'shareholder': 'مساهم',
+          'committee_member': 'عضو لجنة',
+          'viewer': 'مشاهد'
+        };
+        
+        return `
+          <tr>
+            <td>${user.fullName}</td>
+            <td>${user.email}</td>
+            <td>${roleNames[user.role] || user.role}</td>
+            <td>${user.shares.toLocaleString()}</td>
+            <td>${percentage}%</td>
+            <td>
+              <button class="btn btn-sm btn-primary me-2" onclick="editUser(${index})" title="تعديل">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteUser(${index})" title="حذف">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Filter users
+    function filterUsers() {
+      const searchTerm = document.getElementById('userSearchInput').value.toLowerCase();
+      const tbody = document.getElementById('usersTableBody');
+      const noUsersMsg = document.getElementById('noUsersMessage');
+      
+      const filtered = users.filter(user => 
+        user.fullName.toLowerCase().includes(searchTerm) ||
+        user.email.toLowerCase().includes(searchTerm)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        noUsersMsg.style.display = 'block';
+        return;
+      }
+
+      noUsersMsg.style.display = 'none';
+      tbody.innerHTML = filtered.map((user, index) => {
+        const originalIndex = users.findIndex(u => u.email === user.email);
+        const percentage = totalShares > 0 ? ((user.shares / totalShares) * 100).toFixed(2) : '0.00';
+        const roleNames = {
+          'admin': 'مدير',
+          'board_member': 'عضو مجلس إدارة',
+          'shareholder': 'مساهم',
+          'committee_member': 'عضو لجنة',
+          'viewer': 'مشاهد'
+        };
+        
+        return `
+          <tr>
+            <td>${user.fullName}</td>
+            <td>${user.email}</td>
+            <td>${roleNames[user.role] || user.role}</td>
+            <td>${user.shares.toLocaleString()}</td>
+            <td>${percentage}%</td>
+            <td>
+              <button class="btn btn-sm btn-primary me-2" onclick="editUser(${originalIndex})" title="تعديل">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteUser(${originalIndex})" title="حذف">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Update permissions based on role
+    function updatePermissionsBasedOnRole() {
+      const role = document.getElementById('userRole').value;
+      const committeeDiv = document.getElementById('committeeSelectionDiv');
+      const isBoardMemberDiv = document.getElementById('isBoardMemberDiv');
+      
+      // Show/hide committee selection
+      if (role === 'committee_member') {
+        committeeDiv.style.display = 'block';
+        isBoardMemberDiv.style.display = 'block';
+      } else {
+        committeeDiv.style.display = 'none';
+        isBoardMemberDiv.style.display = 'none';
+      }
+      
+      // Load permissions based on role
+      loadPermissionsForRole(role);
+    }
+
+    // Get default permissions for a role
+    function getDefaultPermissionsForRole(role, committee, isBoardMember) {
+      const defaultPerms = {};
+      
+      // Get all permission IDs
+      const allPermIds = allSystemPermissions.map(p => p.id);
+      
+      switch(role) {
+        case 'board_chairman':
+          // رئيس مجلس الإدارة: جميع الصلاحيات
+          allPermIds.forEach(permId => {
+            defaultPerms[permId] = true;
+          });
+          break;
+          
+        case 'ceo':
+          // رئيس تنفيذي: الاطلاع على كافة الصفحات والملفات
+          defaultPerms['view-assembly'] = true;
+          defaultPerms['view-invitation'] = true;
+          defaultPerms['view-assembly-files'] = true;
+          defaultPerms['view-board'] = true;
+          defaultPerms['view-board-minutes'] = true;
+          defaultPerms['view-board-supporting-files'] = true;
+          defaultPerms['view-committees'] = true;
+          defaultPerms['view-committee-audit'] = true;
+          defaultPerms['view-committee-reward'] = true;
+          defaultPerms['view-committee-invest'] = true;
+          defaultPerms['view-committee-exec'] = true;
+          defaultPerms['view-committee-minutes'] = true;
+          defaultPerms['view-committee-supporting-files'] = true;
+          defaultPerms['view-governance'] = true;
+          defaultPerms['view-organizational-structure'] = true;
+          defaultPerms['view-policies'] = true;
+          defaultPerms['view-board-report'] = true;
+          defaultPerms['view-permissions-matrix'] = true;
+          defaultPerms['view-reports'] = true;
+          defaultPerms['view-internal-audit'] = true;
+          defaultPerms['view-risk-management'] = true;
+          defaultPerms['view-users'] = true;
+          break;
+          
+        case 'board_member':
+          // عضو مجلس إدارة: الحوكمة، مجلس الإدارة، اللجان، التقارير
+          defaultPerms['view-governance'] = true;
+          defaultPerms['view-organizational-structure'] = true;
+          defaultPerms['view-policies'] = true;
+          defaultPerms['view-board-report'] = true;
+          defaultPerms['view-permissions-matrix'] = true;
+          defaultPerms['view-board'] = true;
+          defaultPerms['view-board-minutes'] = true;
+          defaultPerms['view-board-supporting-files'] = true;
+          defaultPerms['view-committees'] = true;
+          defaultPerms['view-committee-audit'] = true;
+          defaultPerms['view-committee-reward'] = true;
+          defaultPerms['view-committee-invest'] = true;
+          defaultPerms['view-committee-exec'] = true;
+          defaultPerms['view-committee-minutes'] = true;
+          defaultPerms['view-committee-supporting-files'] = true;
+          defaultPerms['view-reports'] = true;
+          defaultPerms['sign-board-files'] = true;
+          break;
+          
+        case 'committee_member':
+          if (isBoardMember) {
+            // عضو لجنة وعضو مجلس إدارة: نفس صلاحيات عضو مجلس الإدارة
+            defaultPerms['view-governance'] = true;
+            defaultPerms['view-organizational-structure'] = true;
+            defaultPerms['view-policies'] = true;
+            defaultPerms['view-board-report'] = true;
+            defaultPerms['view-permissions-matrix'] = true;
+            defaultPerms['view-board'] = true;
+            defaultPerms['view-board-minutes'] = true;
+            defaultPerms['view-board-supporting-files'] = true;
+            defaultPerms['view-committees'] = true;
+            defaultPerms['view-committee-audit'] = true;
+            defaultPerms['view-committee-reward'] = true;
+            defaultPerms['view-committee-invest'] = true;
+            defaultPerms['view-committee-exec'] = true;
+            defaultPerms['view-committee-minutes'] = true;
+            defaultPerms['view-committee-supporting-files'] = true;
+            defaultPerms['view-reports'] = true;
+            defaultPerms['sign-board-files'] = true;
+          } else {
+            // عضو لجنة فقط: لجنته فقط
+            const committeePerms = {
+              'audit': 'view-committee-audit',
+              'reward': 'view-committee-reward',
+              'invest': 'view-committee-invest',
+              'exec': 'view-committee-exec'
+            };
+            if (committee && committeePerms[committee]) {
+              defaultPerms[committeePerms[committee]] = true;
+              defaultPerms['view-committee-minutes'] = true;
+              defaultPerms['view-committee-supporting-files'] = true;
+            }
+            // لجنة المراجعة: المراجعة الداخلية وإدارة المخاطر
+            if (committee === 'audit') {
+              defaultPerms['view-internal-audit'] = true;
+              defaultPerms['view-risk-management'] = true;
+            }
+          }
+          break;
+          
+        case 'shareholder':
+          // مساهم: الجمعية العمومية فقط
+          defaultPerms['view-assembly'] = true;
+          defaultPerms['view-invitation'] = true;
+          defaultPerms['view-assembly-files'] = true;
+          defaultPerms['view-voting-card'] = true;
+          break;
+          
+        case 'admin':
+          // أدمن: جميع الصلاحيات (مثل رئيس مجلس الإدارة)
+          allPermIds.forEach(permId => {
+            defaultPerms[permId] = true;
+          });
+          break;
+      }
+      
+      return defaultPerms;
+    }
+
+    // All system permissions
+    const allSystemPermissions = [
+      // General Assembly
+      { id: 'view-assembly', label: 'الاطلاع على الجمعية العمومية', category: 'الجمعية العمومية' },
+      { id: 'create-assembly', label: 'إنشاء جمعية', category: 'الجمعية العمومية' },
+      { id: 'edit-assembly', label: 'تعديل الجمعية', category: 'الجمعية العمومية' },
+      { id: 'delete-assembly', label: 'حذف الجمعية', category: 'الجمعية العمومية' },
+      { id: 'view-invitation', label: 'الاطلاع على دعوة الجمعية', category: 'الجمعية العمومية' },
+      { id: 'view-assembly-files', label: 'الاطلاع على ملفات الجمعية', category: 'الجمعية العمومية' },
+      { id: 'view-voting-card', label: 'الاطلاع على بطاقة التصويت', category: 'الجمعية العمومية' },
+      { id: 'sign-assembly-files', label: 'التوقيع على ملفات الجمعية', category: 'الجمعية العمومية' },
+      
+      // Board of Directors
+      { id: 'view-board', label: 'الاطلاع على مجلس الإدارة', category: 'مجلس الإدارة' },
+      { id: 'create-board-meeting', label: 'إنشاء اجتماع مجلس إدارة', category: 'مجلس الإدارة' },
+      { id: 'edit-board-meeting', label: 'تعديل اجتماع مجلس إدارة', category: 'مجلس الإدارة' },
+      { id: 'delete-board-meeting', label: 'حذف اجتماع مجلس إدارة', category: 'مجلس الإدارة' },
+      { id: 'view-board-minutes', label: 'الاطلاع على محضر مجلس الإدارة', category: 'مجلس الإدارة' },
+      { id: 'view-board-supporting-files', label: 'الاطلاع على الملفات الداعمة لمجلس الإدارة', category: 'مجلس الإدارة' },
+      { id: 'sign-board-files', label: 'التوقيع على ملفات مجلس الإدارة', category: 'مجلس الإدارة' },
+      
+      // Committees
+      { id: 'view-committees', label: 'الاطلاع على اللجان', category: 'اللجان' },
+      { id: 'view-committee-audit', label: 'الاطلاع على لجنة المراجعة', category: 'اللجان' },
+      { id: 'view-committee-reward', label: 'الاطلاع على لجنة المكافآت والترشيحات', category: 'اللجان' },
+      { id: 'view-committee-invest', label: 'الاطلاع على لجنة الاستثمار', category: 'اللجان' },
+      { id: 'view-committee-exec', label: 'الاطلاع على اللجنة التنفيذية', category: 'اللجان' },
+      { id: 'create-committee-meeting', label: 'إنشاء اجتماع لجنة', category: 'اللجان' },
+      { id: 'edit-committee-meeting', label: 'تعديل اجتماع لجنة', category: 'اللجان' },
+      { id: 'delete-committee-meeting', label: 'حذف اجتماع لجنة', category: 'اللجان' },
+      { id: 'view-committee-minutes', label: 'الاطلاع على محضر اللجنة', category: 'اللجان' },
+      { id: 'view-committee-supporting-files', label: 'الاطلاع على الملفات الداعمة للجنة', category: 'اللجان' },
+      
+      // Governance
+      { id: 'view-governance', label: 'الاطلاع على الحوكمة', category: 'الحوكمة' },
+      { id: 'view-organizational-structure', label: 'الاطلاع على الهيكل التنظيمي', category: 'الحوكمة' },
+      { id: 'view-policies', label: 'الاطلاع على السياسات واللوائح', category: 'الحوكمة' },
+      { id: 'view-board-report', label: 'الاطلاع على تقرير المجلس', category: 'الحوكمة' },
+      { id: 'view-permissions-matrix', label: 'الاطلاع على مصفوفة الصلاحيات', category: 'الحوكمة' },
+      { id: 'edit-policies', label: 'تعديل السياسات واللوائح', category: 'الحوكمة' },
+      
+      // Reports
+      { id: 'view-reports', label: 'الاطلاع على التقارير', category: 'التقارير' },
+      { id: 'create-report', label: 'إنشاء تقرير', category: 'التقارير' },
+      { id: 'edit-report', label: 'تعديل تقرير', category: 'التقارير' },
+      { id: 'delete-report', label: 'حذف تقرير', category: 'التقارير' },
+      
+      // Internal Audit
+      { id: 'view-internal-audit', label: 'الاطلاع على المراجعة الداخلية', category: 'المراجعة الداخلية' },
+      { id: 'create-internal-audit', label: 'إنشاء مراجعة داخلية', category: 'المراجعة الداخلية' },
+      { id: 'edit-internal-audit', label: 'تعديل مراجعة داخلية', category: 'المراجعة الداخلية' },
+      
+      // Risk Management
+      { id: 'view-risk-management', label: 'الاطلاع على إدارة المخاطر', category: 'إدارة المخاطر' },
+      { id: 'create-risk-management', label: 'إنشاء إدارة مخاطر', category: 'إدارة المخاطر' },
+      { id: 'edit-risk-management', label: 'تعديل إدارة مخاطر', category: 'إدارة المخاطر' },
+      
+      // Users Management
+      { id: 'view-users', label: 'عرض المستخدمين', category: 'إدارة المستخدمين' },
+      { id: 'create-user', label: 'إضافة مستخدم', category: 'إدارة المستخدمين' },
+      { id: 'edit-user', label: 'تعديل مستخدم', category: 'إدارة المستخدمين' },
+      { id: 'delete-user', label: 'حذف مستخدم', category: 'إدارة المستخدمين' }
+    ];
+
+    // Load permissions content based on role
+    function loadPermissionsForRole(role) {
+      const permissionsContent = document.getElementById('permissionsContent');
+      let html = '';
+      
+      if (!role) {
+        html = '<p class="text-muted text-center py-4">يرجى اختيار الدور أولاً</p>';
+        permissionsContent.innerHTML = html;
+        return;
+      }
+
+      const committee = document.getElementById('userCommittee')?.value || '';
+      const isBoardMember = document.getElementById('isBoardMember')?.checked || false;
+      const defaultPerms = getDefaultPermissionsForRole(role, committee, isBoardMember);
+      
+      // Get existing permissions if editing
+      const editIndex = document.getElementById('addUserForm').dataset.editIndex;
+      let existingPerms = {};
+      if (editIndex !== '') {
+        const user = users[parseInt(editIndex)];
+        if (user && user.permissions && user.permissions.custom) {
+          existingPerms = user.permissions.custom;
+        }
+      }
+
+      // Group permissions by category
+      const permissionsByCategory = {};
+      allSystemPermissions.forEach(perm => {
+        if (!permissionsByCategory[perm.category]) {
+          permissionsByCategory[perm.category] = [];
+        }
+        permissionsByCategory[perm.category].push(perm);
+      });
+
+      // Build HTML
+      html = '<div class="permissions-container">';
+      
+      // Show role info
+      const roleNames = {
+        'board_chairman': 'رئيس مجلس الإدارة',
+        'ceo': 'رئيس تنفيذي',
+        'board_member': 'عضو مجلس إدارة',
+        'committee_member': 'عضو لجنة',
+        'shareholder': 'مساهم',
+        'admin': 'أدمن'
+      };
+      
+      html += `
+        <div class="alert alert-info mb-3">
+          <i class="fas fa-info-circle me-2"></i>
+          <strong>الدور:</strong> ${roleNames[role] || role}
+          <br><small>الصلاحيات الافتراضية للدور معلمة ومقفلة. يمكنك إضافة صلاحيات إضافية من القائمة أدناه.</small>
+        </div>
+      `;
+
+      // Render permissions by category
+      Object.keys(permissionsByCategory).forEach(category => {
+        html += `
+          <div class="permission-section mb-4">
+            <h6 class="mb-3" style="color: var(--primary-blue); font-weight: bold; font-size: 0.95rem;">
+              <i class="fas fa-folder me-2"></i> ${category}
+            </h6>
+            <div class="row g-3">
+        `;
+        
+        permissionsByCategory[category].forEach(perm => {
+          const isDefault = defaultPerms[perm.id] || false;
+          const isChecked = isDefault || existingPerms[perm.id] || false;
+          const isDisabled = isDefault;
+          
+          html += `
+            <div class="col-md-6">
+              <div class="form-check">
+                <input 
+                  class="form-check-input" 
+                  type="checkbox" 
+                  id="perm-${perm.id}" 
+                  ${isChecked ? 'checked' : ''} 
+                  ${isDisabled ? 'disabled' : ''}
+                  data-perm-id="${perm.id}"
+                >
+                <label class="form-check-label ${isDisabled ? 'text-muted' : ''}" for="perm-${perm.id}">
+                  ${perm.label}
+                  ${isDisabled ? '<span class="badge bg-secondary ms-2" style="font-size: 0.7rem;">افتراضي</span>' : ''}
+                </label>
+              </div>
+            </div>
+          `;
+        });
+        
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      permissionsContent.innerHTML = html;
+    }
+
+    // Open add user modal
+    function openAddUserModal() {
+      document.getElementById('addUserForm').reset();
+      document.getElementById('addUserForm').dataset.editIndex = '';
+      document.getElementById('committeeSelectionDiv').style.display = 'none';
+      document.getElementById('isBoardMemberDiv').style.display = 'none';
+      document.getElementById('permissionsContent').innerHTML = '<p class="text-muted text-center py-4">يرجى اختيار الدور أولاً</p>';
+      document.querySelector('#addUserModal .modal-title').textContent = 'إضافة مستخدم جديد';
+      document.getElementById('submitUserBtn').textContent = 'إضافة';
+      // Switch to first tab
+      const firstTab = new bootstrap.Tab(document.getElementById('user-info-tab'));
+      firstTab.show();
+      new bootstrap.Modal(document.getElementById('addUserModal')).show();
+    }
+
+    // Submit user form
+    function submitUserForm() {
+      const form = document.getElementById('addUserForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const role = document.getElementById('userRole').value;
+      const committee = document.getElementById('userCommittee')?.value || '';
+      const isBoardMember = document.getElementById('isBoardMember')?.checked || false;
+
+      // Get default permissions for role
+      const defaultPerms = getDefaultPermissionsForRole(role, committee, isBoardMember);
+      
+      // Get custom (additional) permissions
+      const customPerms = {};
+      allSystemPermissions.forEach(perm => {
+        const checkbox = document.getElementById(`perm-${perm.id}`);
+        if (checkbox && !checkbox.disabled && checkbox.checked) {
+          customPerms[perm.id] = true;
+        }
+      });
+
+      // Store permissions
+      const permissions = {
+        role: role,
+        committee: role === 'committee_member' ? committee : null,
+        isBoardMember: isBoardMember,
+        default: defaultPerms,
+        custom: customPerms
+      };
+
+      const userData = {
+        fullName: document.getElementById('userFullName').value,
+        email: document.getElementById('userEmail').value,
+        phone: document.getElementById('userPhone').value,
+        role: role,
+        shares: parseInt(document.getElementById('userShares').value),
+        committee: role === 'committee_member' ? committee : null,
+        isBoardMember: isBoardMember,
+        permissions: permissions
+      };
+
+      const editIndex = form.dataset.editIndex;
+      const submitBtn = document.getElementById('submitUserBtn');
+      if (editIndex !== '') {
+        users[parseInt(editIndex)] = userData;
+        alert('تم تحديث المستخدم بنجاح');
+      } else {
+        users.push(userData);
+        alert('تم إضافة المستخدم بنجاح');
+      }
+
+      localStorage.setItem('users', JSON.stringify(users));
+      loadUsers();
+      bootstrap.Modal.getInstance(document.getElementById('addUserModal')).hide();
+    }
+
+    // Edit user
+    function editUser(index) {
+      const user = users[index];
+      document.getElementById('userFullName').value = user.fullName;
+      document.getElementById('userEmail').value = user.email;
+      document.getElementById('userPhone').value = user.phone;
+      document.getElementById('userRole').value = user.role || '';
+      document.getElementById('userShares').value = user.shares;
+      
+      // Load committee if exists
+      if (user.committee) {
+        document.getElementById('userCommittee').value = user.committee;
+        document.getElementById('committeeSelectionDiv').style.display = 'block';
+      }
+      
+      // Load isBoardMember if exists
+      if (user.isBoardMember) {
+        document.getElementById('isBoardMember').checked = true;
+        document.getElementById('isBoardMemberDiv').style.display = 'block';
+      }
+      
+      // Load permissions based on role (this will also load custom permissions)
+      updatePermissionsBasedOnRole();
+      
+      // After permissions are loaded, restore custom permissions
+      setTimeout(() => {
+        if (user.permissions && user.permissions.custom) {
+          Object.keys(user.permissions.custom).forEach(permId => {
+            const checkbox = document.getElementById(`perm-${permId}`);
+            if (checkbox && !checkbox.disabled) {
+              checkbox.checked = user.permissions.custom[permId];
+            }
+          });
+      }
+      }, 100);
+      
+      document.getElementById('addUserForm').dataset.editIndex = index;
+      document.querySelector('#addUserModal .modal-title').textContent = 'تعديل مستخدم';
+      document.getElementById('submitUserBtn').textContent = 'حفظ';
+      // Switch to first tab
+      const firstTab = new bootstrap.Tab(document.getElementById('user-info-tab'));
+      firstTab.show();
+      new bootstrap.Modal(document.getElementById('addUserModal')).show();
+    }
+
+    // Delete user
+    function deleteUser(index) {
+      if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+        users.splice(index, 1);
+        localStorage.setItem('users', JSON.stringify(users));
+        loadUsers();
+        alert('تم حذف المستخدم بنجاح');
+      }
+    }
+
+    // Add event listeners for committee and board member changes
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUsers();
+      
+      // Update permissions when committee changes
+      const committeeSelect = document.getElementById('userCommittee');
+      if (committeeSelect) {
+        committeeSelect.addEventListener('change', function() {
+          const role = document.getElementById('userRole').value;
+          if (role === 'committee_member') {
+            loadPermissionsForRole(role);
+          }
+        });
+      }
+      
+      // Update permissions when isBoardMember checkbox changes
+      const isBoardMemberCheck = document.getElementById('isBoardMember');
+      if (isBoardMemberCheck) {
+        isBoardMemberCheck.addEventListener('change', function() {
+          const role = document.getElementById('userRole').value;
+          if (role === 'committee_member') {
+            loadPermissionsForRole(role);
+          }
+        });
+      }
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

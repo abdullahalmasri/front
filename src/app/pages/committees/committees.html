@@ -1,0 +1,176 @@
+<div class="page-container">
+  <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+    <i class="fas fa-users-cog me-2"></i> {{ translation.t('committees') }}
+  </h2>
+
+  <!-- Statistics -->
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <div class="card stat-card blue">
+        <div class="stat-label">عدد اللجان</div>
+        <div class="stat-value">٤</div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card stat-card green">
+        <div class="stat-label">عدد أعضاء كل لجنة</div>
+        <div class="stat-value">٤ - ٦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub Menu -->
+  <div class="governance-submenu">
+    @for (committee of committees; track committee.id) {
+      <div class="submenu-item" (click)="toggleSection(committee.id)">
+        <div class="submenu-item-header" [class.active]="activeSection === committee.id">
+          <div class="submenu-icon" [ngClass]="committee.color">
+            <i [class]="committee.icon"></i>
+          </div>
+          <span>{{ committee.name }}</span>
+          <i class="fas submenu-arrow" 
+             [class.fa-chevron-up]="activeSection === committee.id" 
+             [class.fa-chevron-down]="activeSection !== committee.id"
+             [id]="committee.id + '-icon'"></i>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Content Sections -->
+  <div class="governance-content">
+    @for (committee of committees; track committee.id) {
+      <div class="section-content" 
+           [id]="committee.id + '-content'" 
+           [class.show]="activeSection === committee.id">
+        <div class="content-card">
+          <h3 [style.color]="getColor(committee.color)" style="margin-bottom: 1.5rem; font-weight: 700;">
+            <i [class]="committee.icon + ' me-2'"></i> {{ committee.name }}
+          </h3>
+          
+          <div class="committee-stats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: var(--bg-color); padding: 1rem; border-radius: 12px; text-align: center;">
+              <div class="muted" style="margin-bottom: 0.5rem;">{{ translation.t('membersCount') }}</div>
+              <div class="accent" style="font-size: 1.5rem;">{{ committee.membersCount }}</div>
+            </div>
+            <div style="background: var(--bg-color); padding: 1rem; border-radius: 12px; text-align: center;">
+              <div class="muted" style="margin-bottom: 0.5rem;">{{ translation.t('committeeChair') }}</div>
+              <div style="font-weight: 600;">{{ committee.chair }}</div>
+            </div>
+            <div style="background: var(--bg-color); padding: 1rem; border-radius: 12px; text-align: center;">
+              <div class="muted" style="margin-bottom: 0.5rem;">{{ translation.t('meetingsCount') }}</div>
+              <div class="accent" style="font-size: 1.5rem;">{{ committee.meetings.length }}</div>
+            </div>
+          </div>
+          
+          <div class="committee-body">
+            <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1.5rem;">
+              <i class="fas fa-calendar-alt"></i> <span>{{ translation.t('meetings') }}</span>
+            </h5>
+            <div class="row g-4">
+              @for (meeting of committee.meetings; track meeting.id) {
+                <div class="col-md-4">
+                  <div class="card meeting-card" (click)="openMeetingDetails(meeting, committee.id)">
+                    <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 1rem;">{{ meeting.title }}</h5>
+                    <p>تاريخ الانعقاد: <span class="meeting-date">{{ meeting.date }} {{ formatTime(meeting.time) }}</span></p>
+                    <p>مكان الانعقاد: <span class="meeting-location">{{ meeting.location }}</span></p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Committee Meeting Details Modal (Full Screen) -->
+<div class="modal fade" id="committeeMeetingDetailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تفاصيل الاجتماع</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Meeting Details -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">تفاصيل الاجتماع</h6>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <p><strong>{{ translation.t('meetingDateLabel') }}</strong>: <span>{{ selectedMeeting?.date }} {{ selectedMeeting?.time ? formatTime(selectedMeeting.time) : '' }}</span></p>
+              </div>
+              <div class="col-md-4">
+                <p><strong>{{ translation.t('meetingLocation') }}</strong>: <span>{{ selectedMeeting?.location }}</span></p>
+              </div>
+              <div class="col-md-4">
+                <p><strong>عدد الحضور</strong>: <span>{{ selectedMeeting?.attendees }}</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting Files Section -->
+        <div class="mb-4">
+          <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">الملفات الداعمة للاجتماع</h6>
+          <div class="row g-4">
+            @for (file of getSupportingFiles(); track file.name) {
+              <div class="col-md-4">
+                <div class="card file-card-with-actions">
+                  <div class="file-card-header">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <span>{{ file.name }}</span>
+                  </div>
+                  <div class="file-actions mt-3">
+                    <button class="btn-action btn-view" (click)="dataService.viewFile(file.name)" [title]="translation.t('view')">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action btn-download" (click)="dataService.downloadFile(file.name)" [title]="translation.t('download')">
+                      <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn-action btn-upload" (click)="dataService.uploadFile('supporting')" [title]="translation.t('upload')">
+                      <i class="fas fa-upload"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Meeting Minutes -->
+        <div class="mb-4">
+          <h6 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;">محضر اللجنة</h6>
+          <div class="row g-4">
+            @for (minute of getMinutes(); track minute.name) {
+              <div class="col-md-4">
+                <div class="card file-card-with-actions">
+                  <div class="file-card-header">
+                    <i class="fas fa-file-pdf file-icon"></i>
+                    <span>{{ minute.name }}</span>
+                  </div>
+                  <div class="file-actions mt-3">
+                    <button class="btn-action btn-view" (click)="dataService.viewFile(minute.name, 'committee_minutes', 'committees')" [title]="translation.t('view')">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action btn-download" (click)="dataService.downloadFile(minute.name)" [title]="translation.t('download')">
+                      <i class="fas fa-download"></i>
+                    </button>
+                    <button class="btn-action btn-upload" (click)="dataService.uploadFile('minutes')" [title]="translation.t('upload')">
+                      <i class="fas fa-upload"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>

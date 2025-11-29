@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحوكمة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #d6e6f5;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 20px 10px;
+            overflow-y: auto;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #104678;
+            font-weight: bold;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            color: #104678;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #104678;
+            color: white !important;
+        }
+
+        /* Main Content */
+        .content {
+            margin-right: 260px;
+            padding: 30px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .content h2 {
+            color: #104678;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* Governance Sections */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 20px;
+            border-right: 5px solid;
+        }
+
+        .section-card.blue { border-color: #104678; }
+        .section-card.green { border-color: #28a745; }
+        .section-card.purple { border-color: #6f42c1; }
+        .section-card.orange { border-color: #fd7e14; }
+
+        .section-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: #f8f9fa;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #104678;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .section-icon.blue { background: #e3f2fd; color: #104678; }
+        .section-icon.green { background: #d4edda; color: #28a745; }
+        .section-icon.purple { background: #e7d9f7; color: #6f42c1; }
+        .section-icon.orange { background: #ffe5d0; color: #fd7e14; }
+
+        .section-content {
+            padding: 20px;
+            display: none;
+            background: #f8f9fa;
+        }
+
+        .section-content.show {
+            display: block;
+        }
+
+        /* Subsections for Policies */
+        .subsection-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .subsection-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            transition: background 0.2s;
+        }
+
+        .subsection-header:hover {
+            background: #f8f9fa;
+        }
+
+        .subsection-header h4 {
+            margin: 0;
+            font-size: 18px;
+            color: #104678;
+            font-weight: bold;
+        }
+
+        .subsection-content {
+            padding: 15px;
+            display: none;
+            background: #f8f9fa;
+        }
+
+        .subsection-content.show {
+            display: block;
+        }
+
+        /* File Management */
+        .file-item {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            font-size: 32px;
+            color: #104678;
+        }
+
+        .file-details h6 {
+            margin: 0;
+            color: #212529;
+            font-weight: bold;
+        }
+
+        .file-details p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-upload {
+            background: #104678;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-upload:hover {
+            background: #0d3a5f;
+        }
+
+        .no-file-box {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #dee2e6;
+        }
+
+        .no-file-box i {
+            font-size: 48px;
+            color: #dee2e6;
+            margin-bottom: 15px;
+        }
+
+        .no-file-box p {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        /* Reports Section */
+        .report-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            margin-bottom: 15px;
+        }
+
+        .report-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #104678;
+        }
+
+        .report-header h5 {
+            margin: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>القائمة الرئيسية</h4>
+        <div class="menu-item">الرئيسية</div>
+        <div class="menu-item">إعدادات الشركة</div>
+        <div class="menu-item active">الحوكمة</div>
+        <div class="menu-item">الجمعية العامة</div>
+        <div class="menu-item">مجلس الإدارة</div>
+        <div class="menu-item">اللجان</div>
+        <div class="menu-item">المراحل الداخلية</div>
+        <div class="menu-item">الالتزام والمخاطر</div>
+        <div class="menu-item">الاستشارات</div>
+        <div class="menu-item">الأنشطة</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h2><i class="fas fa-shield-alt me-2"></i> الحوكمة</h2>
+
+        <!-- الهيكل التنظيمي -->
+        <div class="section-card blue">
+            <div class="section-header" onclick="toggleSection('structure')">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-icon blue">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>الهيكل التنظيمي</h3>
+                </div>
+                <i class="fas fa-chevron-down" id="structure-icon"></i>
+            </div>
+            <div class="section-content" id="structure-content">
+                <div id="structure-file-container">
+                    <div class="file-item">
+                        <div class="file-info">
+                            <i class="fas fa-file-pdf file-icon"></i>
+                            <div class="file-details">
+                                <h6>الهيكل_التنظيمي_2025.pdf</h6>
+                                <p>الحجم: 2.4 MB | التاريخ: 2025-01-15</p>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn-action btn-download" onclick="downloadFile('الهيكل_التنظيمي_2025.pdf')">
+                                <i class="fas fa-download me-1"></i> تحميل
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteStructureFile()">
+                                <i class="fas fa-trash me-1"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn-action btn-upload" onclick="uploadFile('structure')">
+                        <i class="fas fa-upload me-2"></i> استبدال الملف
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- السياسات واللوائح -->
+        <div class="section-card green">
+            <div class="section-header" onclick="toggleSection('policies')">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-icon green">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>السياسات واللوائح</h3>
+                </div>
+                <i class="fas fa-chevron-down" id="policies-icon"></i>
+            </div>
+            <div class="section-content" id="policies-content">
+                
+                <!-- سياسات المجلس -->
+                <div class="subsection-card">
+                    <div class="subsection-header" onclick="toggleSubsection('board-policies')">
+                        <h4>سياسات المجلس</h4>
+                        <i class="fas fa-chevron-down" id="board-policies-icon"></i>
+                    </div>
+                    <div class="subsection-content" id="board-policies-content">
+                        <div id="board-policies-files">
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>سياسة_المجلس_الرئيسية.pdf</h6>
+                                        <p>الحجم: 1.2 MB | التاريخ: 2025-01-10</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-action btn-download" onclick="downloadFile('سياسة_المجلس_الرئيسية.pdf')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-action btn-upload" onclick="uploadFileToList('board-policies-files')">
+                            <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- سياسات اللجان -->
+                <div class="subsection-card">
+                    <div class="subsection-header" onclick="toggleSubsection('committee-policies')">
+                        <h4>سياسات اللجان</h4>
+                        <i class="fas fa-chevron-down" id="committee-policies-icon"></i>
+                    </div>
+                    <div class="subsection-content" id="committee-policies-content">
+                        <div id="committee-policies-files">
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>سياسة_اللجنة_التنفيذية.pdf</h6>
+                                        <p>الحجم: 890 KB | التاريخ: 2025-01-08</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-action btn-download" onclick="downloadFile('سياسة_اللجنة_التنفيذية.pdf')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-action btn-upload" onclick="uploadFileToList('committee-policies-files')">
+                            <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- سياسات داخلية -->
+                <div class="subsection-card">
+                    <div class="subsection-header" onclick="toggleSubsection('internal-policies')">
+                        <h4>سياسات داخلية</h4>
+                        <i class="fas fa-chevron-down" id="internal-policies-icon"></i>
+                    </div>
+                    <div class="subsection-content" id="internal-policies-content">
+                        <div id="internal-policies-files">
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>سياسة_داخلية_عامة.pdf</h6>
+                                        <p>الحجم: 1.5 MB | التاريخ: 2025-01-05</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-action btn-download" onclick="downloadFile('سياسة_داخلية_عامة.pdf')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-action btn-upload" onclick="uploadFileToList('internal-policies-files')">
+                            <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تقرير المجلس -->
+        <div class="section-card purple">
+            <div class="section-header" onclick="toggleSection('reports')">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-icon purple">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>تقرير المجلس</h3>
+                </div>
+                <i class="fas fa-chevron-down" id="reports-icon"></i>
+            </div>
+            <div class="section-content" id="reports-content">
+                
+                <!-- تقرير العام الحالي -->
+                <div class="report-box">
+                    <div class="report-header">
+                        <i class="fas fa-calendar-check"></i>
+                        <h5>تقرير العام الحالي (٢٠٢٥)</h5>
+                    </div>
+                    <div id="current-report-container">
+                        <div class="file-item">
+                            <div class="file-info">
+                                <i class="fas fa-file-pdf file-icon"></i>
+                                <div class="file-details">
+                                    <h6>تقرير_المجلس_2025.pdf</h6>
+                                    <p>الحجم: 3.1 MB | التاريخ: 2025-01-20</p>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2025.pdf')">
+                                    <i class="fas fa-download me-1"></i> تحميل
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteCurrentReport()">
+                                    <i class="fas fa-trash me-1"></i> حذف
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn-action btn-upload" onclick="uploadFile('current-report')">
+                            <i class="fas fa-upload me-2"></i> استبدال التقرير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- التقارير السابقة -->
+                <div class="report-box">
+                    <div class="report-header">
+                        <i class="fas fa-history"></i>
+                        <h5>التقارير السابقة</h5>
+                    </div>
+                    <div id="previous-reports-files">
+                        <div class="file-item">
+                            <div class="file-info">
+                                <i class="fas fa-file-pdf file-icon"></i>
+                                <div class="file-details">
+                                    <h6>تقرير_المجلس_2024.pdf</h6>
+                                    <p>الحجم: 2.8 MB | التاريخ: 2024-12-31</p>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2024.pdf')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-item">
+                            <div class="file-info">
+                                <i class="fas fa-file-pdf file-icon"></i>
+                                <div class="file-details">
+                                    <h6>تقرير_المجلس_2023.pdf</h6>
+                                    <p>الحجم: 2.5 MB | التاريخ: 2023-12-31</p>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2023.pdf')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-action btn-upload" onclick="uploadFileToList('previous-reports-files')">
+                        <i class="fas fa-plus me-2"></i> إضافة تقرير سابق
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- مصفوفة الصلاحيات -->
+        <div class="section-card orange">
+            <div class="section-header" onclick="toggleSection('matrix')">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="section-icon orange">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h3>مصفوفة الصلاحيات</h3>
+                </div>
+                <i class="fas fa-chevron-down" id="matrix-icon"></i>
+            </div>
+            <div class="section-content" id="matrix-content">
+                <div id="matrix-files">
+                    <div class="file-item">
+                        <div class="file-info">
+                            <i class="fas fa-file-pdf file-icon"></i>
+                            <div class="file-details">
+                                <h6>مصفوفة_الصلاحيات_2025.pdf</h6>
+                                <p>الحجم: 1.8 MB | التاريخ: 2025-01-12</p>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn-action btn-download" onclick="downloadFile('مصفوفة_الصلاحيات_2025.pdf')">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-action btn-upload" onclick="uploadFileToList('matrix-files')">
+                    <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const icon = document.getElementById(sectionId + '-icon');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function toggleSubsection(subsectionId) {
+            const content = document.getElementById(subsectionId + '-content');
+            const icon = document.getElementById(subsectionId + '-icon');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function downloadFile(fileName) {
+            alert('جاري تحميل: ' + fileName);
+        }
+
+        function uploadFile(section) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.doc,.docx';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    alert('تم رفع الملف بنجاح: ' + file.name);
+                }
+            };
+            input.click();
+        }
+
+        function uploadFileToList(containerId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.doc,.docx';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const size = (file.size / 1024 / 1024).toFixed(2);
+                    const date = new Date().toISOString().split('T')[0];
+                    
+                    const fileHtml = `
+                        <div class="file-item">
+                            <div class="file-info">
+                                <i class="fas fa-file-pdf file-icon"></i>
+                                <div class="file-details">
+                                    <h6>${file.name}</h6>
+                                    <p>الحجم: ${size} MB | التاريخ: ${date}</p>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-action btn-download" onclick="downloadFile('${file.name}')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const container = document.getElementById(containerId);
+                    container.insertAdjacentHTML('afterbegin', fileHtml);
+                    alert('تم رفع الملف بنجاح: ' + file.name);
+                }
+            };
+            input.click();
+        }
+
+        function deleteFileFromList(button) {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                button.closest('.file-item').remove();
+                alert('تم حذف الملف بنجاح');
+            }
+        }
+
+        function deleteStructureFile() {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                const container = document.getElementById('structure-file-container');
+                container.innerHTML = `
+                    <div class="no-file-box">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>لا يوجد ملف مرفق</p>
+                        <button class="btn-action btn-upload" onclick="uploadFile('structure')">
+                            <i class="fas fa-upload me-2"></i> رفع ملف
+                        </button>
+                    </div>
+                `;
+                alert('تم حذف الملف بنجاح');
+            }
+        }
+
+        function deleteCurrentReport() {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                const container = document.getElementById('current-report-container');
+                container.innerHTML = `
+                    <div class="no-file-box">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>لا يوجد تقرير للعام الحالي</p>
+                        <button class="btn-action btn-upload" onclick="uploadFile('current-report')">
+                            <i class="fas fa-upload me-2"></i> رفع تقرير
+                        </button>
+                    </div>
+                `;
+                alert('تم حذف الملف بنجاح');
+            }
+        }
+    </script>
+
+</body>
+</html>

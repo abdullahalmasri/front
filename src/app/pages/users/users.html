@@ -1,0 +1,161 @@
+<div class="page-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color: var(--primary-blue); font-weight: bold; margin: 0;">المستخدمين</h2>
+    <button class="btn btn-primary btn-sm" (click)="openAddUserModal()">
+      <i class="fas fa-plus"></i> إضافة مستخدم
+    </button>
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label">البحث</label>
+    <input type="text" class="form-control" [(ngModel)]="searchTerm" placeholder="ابحث بالاسم أو البريد الإلكتروني...">
+  </div>
+
+  <!-- Users Table -->
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>البريد الإلكتروني</th>
+            <th>الدور</th>
+            <th>عدد الحصص</th>
+            <th>النسبة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (getFilteredUsers().length === 0) {
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">لا يوجد مستخدمين</td>
+            </tr>
+          } @else {
+            @for (user of getFilteredUsers(); track user.email; let i = $index) {
+              <tr>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ getRoleName(user.role) }}</td>
+                <td>{{ user.shares | number }}</td>
+                <td>{{ getPercentage(user.shares) }}%</td>
+                <td>
+                  <button class="btn btn-sm btn-primary me-2" (click)="editUser(i)" title="تعديل">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteUser(i)" title="حذف">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editIndex >= 0 ? 'تعديل مستخدم' : 'إضافة مستخدم جديد' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm">
+          <!-- Tabs Navigation -->
+          <ul class="nav nav-tabs mb-4" id="userFormTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="user-info-tab" data-bs-toggle="tab" data-bs-target="#user-info" type="button" role="tab" aria-controls="user-info" aria-selected="true">
+                <i class="fas fa-user me-2"></i> معلومات المستخدم
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="permissions-tab" data-bs-toggle="tab" data-bs-target="#permissions" type="button" role="tab" aria-controls="permissions" aria-selected="false">
+                <i class="fas fa-key me-2"></i> الصلاحيات
+              </button>
+            </li>
+          </ul>
+
+          <!-- Tab Content -->
+          <div class="tab-content" id="userFormTabContent">
+            <!-- User Information Tab -->
+            <div class="tab-pane fade show active" id="user-info" role="tabpanel" aria-labelledby="user-info-tab">
+              <div class="mb-3">
+                <label class="form-label">
+                  الاسم الكامل <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" [(ngModel)]="userForm.fullName" name="fullName" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">
+                  البريد الإلكتروني <span class="text-danger">*</span>
+                </label>
+                <input type="email" class="form-control" [(ngModel)]="userForm.email" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">
+                  رقم الهاتف <span class="text-danger">*</span>
+                </label>
+                <input type="tel" class="form-control" [(ngModel)]="userForm.phone" name="phone" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">
+                  الدور <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" [(ngModel)]="userForm.role" name="role" required (change)="updatePermissionsBasedOnRole()">
+                  <option value="">-- اختر الدور --</option>
+                  <option value="board_chairman">رئيس مجلس الإدارة</option>
+                  <option value="ceo">رئيس تنفيذي</option>
+                  <option value="board_member">عضو مجلس إدارة</option>
+                  <option value="committee_member">عضو لجنة</option>
+                  <option value="shareholder">مساهم</option>
+                  <option value="admin">أدمن</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">
+                  عدد الحصص <span class="text-danger">*</span>
+                </label>
+                <input type="number" class="form-control" [(ngModel)]="userForm.shares" name="shares" required min="0">
+              </div>
+              <div class="mb-3" id="committeeSelectionDiv" [style.display]="userForm.role === 'committee_member' ? 'block' : 'none'">
+                <label class="form-label">
+                  اللجنة <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" [(ngModel)]="userForm.committee" name="committee" (change)="updatePermissionsBasedOnRole()">
+                  <option value="">-- اختر اللجنة --</option>
+                  <option value="audit">لجنة المراجعة</option>
+                  <option value="reward">لجنة المكافآت والترشيحات</option>
+                  <option value="invest">لجنة الاستثمار</option>
+                  <option value="exec">اللجنة التنفيذية</option>
+                </select>
+              </div>
+              <div class="mb-3" id="isBoardMemberDiv" [style.display]="userForm.role === 'committee_member' ? 'block' : 'none'">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" [(ngModel)]="userForm.isBoardMember" name="isBoardMember" id="isBoardMember" (change)="updatePermissionsBasedOnRole()">
+                  <label class="form-check-label" for="isBoardMember">
+                    عضو مجلس إدارة أيضاً
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Permissions Tab -->
+            <div class="tab-pane fade" id="permissions" role="tabpanel" aria-labelledby="permissions-tab">
+              <div id="permissionsContent">
+                <!-- Permissions will be loaded based on role -->
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="width: 120px;">إلغاء</button>
+        <button type="button" class="btn btn-primary" (click)="submitUserForm()" style="width: 120px;">{{ editIndex >= 0 ? 'حفظ' : 'إضافة' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شركة النور للتكنولوجيا — لوحة المعلومات</title>
+  <style>
+    :root{
+      --blue:#2563eb;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#111827;}
+    .app{display:flex;min-height:100vh;}
+    /* Sidebar */
+    .sidebar{
+      width:240px;
+      background:var(--card);
+      border-left:1px solid var(--border);
+      position:fixed;
+      right:0;top:0;bottom:0;
+      overflow:auto;
+      padding:16px;
+      box-sizing:border-box;
+    }
+    .sidebar h2{font-weight:700;color:var(--blue);text-align:center;margin:0 0 18px 0;padding-bottom:12px;border-bottom:1px solid var(--border);}
+    .menu-btn{
+      width:100%;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:6px;
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      font-size:14px;
+      color:#374151;
+      transition:background .15s,color .15s;
+      text-align:right;
+    }
+    .menu-btn:hover{background:#f3f4f6;}
+    .menu-btn.active{background:var(--blue);color:#fff;}
+    /* Main */
+    .main{margin-right:240px;flex:1;padding:24px;box-sizing:border-box;}
+    .container{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px;
+      box-shadow:0 1px 2px rgba(15,23,42,0.03);
+    }
+    .header .title{display:flex;gap:12px;align-items:center;}
+    .header .title h1{margin:0;font-size:22px;}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .files-row{display:flex;gap:10px;}
+    .file-btn{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      background:transparent;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .file-btn:disabled{opacity:.5;cursor:not-allowed;}
+    .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px;}
+    .muted{color:var(--muted);font-size:12px;}
+    .accent{color:var(--blue);font-weight:700;}
+    /* Responsive */
+    @media (max-width:920px){
+      .grid3{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:repeat(2,1fr);}
+      .sidebar{width:200px;}
+      .main{margin-right:200px;}
+    }
+    @media (max-width:600px){
+      .sidebar{position:relative;width:100%;border-left:none;border-bottom:1px solid var(--border);right:auto;}
+      .main{margin:0;}
+    }
+    /* small icon circles */
+    .icon{
+      width:34px;height:34px;border-radius:8px;background:#eef2ff;display:inline-flex;align-items:center;justify-content:center;color:var(--blue);
+    }
+  </style>
+</head>
+<body>
+  <div class="app" dir="rtl" lang="ar">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <h2>القائمة الرئيسية</h2>
+      <nav id="menu">
+        <button class="menu-btn active" data-label="الرئيسية">🏠 <span style="flex:1;text-align:right">الرئيسية</span></button>
+        <button class="menu-btn" data-label="إعدادات الشركة">⚙️ <span style="flex:1;text-align:right">إعدادات الشركة</span></button>
+        <button class="menu-btn" data-label="الحوكمة">📊 <span style="flex:1;text-align:right">الحوكمة</span></button>
+        <button class="menu-btn" data-label="الجمعية العمومية">👥 <span style="flex:1;text-align:right">الجمعية العمومية</span></button>
+        <button class="menu-btn" data-label="مجلس الإدارة">🏢 <span style="flex:1;text-align:right">مجلس الإدارة</span></button>
+        <button class="menu-btn" data-label="اللجان">🧩 <span style="flex:1;text-align:right">اللجان</span></button>
+        <button class="menu-btn" data-label="المراجع الداخلية">✅ <span style="flex:1;text-align:right">المراجع الداخلية</span></button>
+        <button class="menu-btn" data-label="الالتزام والمخاطر">⚠️ <span style="flex:1;text-align:right">الالتزام والمخاطر</span></button>
+        <button class="menu-btn" data-label="الاستشارات">💼 <span style="flex:1;text-align:right">الاستشارات</span></button>
+        <button class="menu-btn" data-label="الأنشطة">📈 <span style="flex:1;text-align:right">الأنشطة</span></button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" role="main">
+      <div class="container">
+
+        <!-- Header -->
+        <section class="card header" aria-labelledby="company-title">
+          <div class="title">
+            <div class="icon">🏢</div>
+            <div>
+              <h1 id="company-title">شركة النور للتكنولوجيا</h1>
+              <div class="muted">شركة مساهمة سعودية</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid of Info Cards -->
+        <section class="grid3">
+          <!-- Board & Shareholders -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong>مجلس الإدارة والمساهمون</strong>
+            </div>
+            <div style="border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;">
+                <div class="muted">أعضاء المجلس</div>
+                <div class="accent" id="board-members">7</div>
+              </div>
+              <div class="muted" id="board-years">2023 - 2026</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;">
+                <div class="muted">المساهمون</div>
+                <div class="accent" id="shareholders-count">1,250</div>
+              </div>
+              <div class="muted">نسبة الملكية: <span id="shareholders-percentage">100%</span></div>
+            </div>
+          </div>
+
+          <!-- Capital -->
+          <div class="card">
+            <div style="margin-bottom:8px;"><strong>رأس المال</strong></div>
+            <div style="margin-bottom:8px;">
+              <div class="muted">رأس المال المسجل</div>
+              <div class="accent" id="capital-registered">50,000,000 ريال</div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div class="muted">عدد الأسهم</div>
+              <div id="capital-shares">5,000,000</div>
+            </div>
+            <div>
+              <div class="muted">القيمة الاسمية</div>
+              <div id="capital-value">10 ريال</div>
+            </div>
+          </div>
+
+          <!-- Basic Info -->
+          <div class="card">
+            <div style="margin-bottom:8px;"><strong>بيانات الشركة</strong></div>
+            <div style="margin-bottom:8px;">
+              <div class="muted">السجل التجاري</div>
+              <div id="cr-number">1010123456</div>
+            </div>
+            <div>
+              <div class="muted">تاريخ التأسيس</div>
+              <div id="est-date">15/01/2020</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Files -->
+        <section class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="width:18px">📄</div><strong>ملفات الشركة</strong>
+          </div>
+          <div class="files-row">
+            <button class="file-btn" onclick="downloadFile('السجل التجاري')" id="file-0">السجل التجاري ⤓</button>
+            <button class="file-btn" onclick="downloadFile('عقد التأسيس')" id="file-1">عقد التأسيس ⤓</button>
+            <button class="file-btn" onclick="downloadFile('النظام الأساسي')" id="file-2">النظام الأساسي ⤓</button>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="card">
+          <div style="margin-bottom:8px;"><strong>معلومات التواصل</strong></div>
+          <div class="contact-grid">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div>✉️</div>
+              <a href="mailto:info@alnoor-tech.com" class="accent" id="contact-email">info@alnoor-tech.com</a>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div>📞</div>
+              <a href="tel:+966114567890" id="contact-phone">+966 11 4567890</a>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div>🌐</div>
+              <a href="https://www.alnoor-tech.com" target="_blank" rel="noopener noreferrer" class="accent" id="contact-web">www.alnoor-tech.com</a>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div>📍</div>
+              <span id="contact-address">الرياض، السعودية</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Small interactivity to match TSX behavior
+    const menu = document.getElementById('menu');
+    menu.addEventListener('click', (e) => {
+      const btn = e.target.closest('.menu-btn');
+      if (!btn) return;
+      // remove active
+      Array.from(menu.querySelectorAll('.menu-btn')).forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+    });
+
+    function downloadFile(name) {
+      const btns = Array.from(document.querySelectorAll('.file-btn'));
+      const btn = btns.find(b => b.innerText.includes(name));
+      if (btn) btn.disabled = true;
+      // simulate download
+      setTimeout(() => {
+        alert('تم تحميل ' + name);
+        if (btn) btn.disabled = false;
+      }, 900);
+    }
+
+    // Data already inlined in HTML, but here's an example if you want to programmatically set values:
+    const companyData = {
+      basicInfo: {
+        name: "شركة النور للتكنولوجيا",
+        entity: "شركة مساهمة سعودية",
+        crNumber: "1010123456",
+        establishmentDate: "2020-01-15"
+      },
+      board: {
+        membersCount: 7,
+        startDate: "2023-01-15",
+        endDate: "2026-01-14",
+      },
+      shareholders: {
+        count: 1250,
+        percentage: "100%",
+      },
+      capital: {
+        registered: "50,000,000 ريال",
+        sharesCount: 5000000,
+        shareValue: 10,
+        percentage: "100%",
+      },
+      files: [
+        { name: "السجل التجاري" },
+        { name: "عقد التأسيس" },
+        { name: "النظام الأساسي" }
+      ],
+      contact: {
+        email: "info@alnoor-tech.com",
+        phone: "+966 11 4567890",
+        website: "www.alnoor-tech.com",
+        address: "الرياض، السعودية"
+      },
+    };
+
+    // Example: format date to dd/mm/yyyy (Arabic locale display)
+    function formatDateISO(iso){
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('ar-SA');
+    }
+
+    // Fill dynamic fields (optional)
+    document.getElementById('company-title').textContent = companyData.basicInfo.name;
+    document.querySelector('.header .muted')?.textContent = companyData.basicInfo.entity;
+    document.getElementById('board-members').textContent = companyData.board.membersCount;
+    // board years
+    try{
+      const startY = new Date(companyData.board.startDate).getFullYear();
+      const endY = new Date(companyData.board.endDate).getFullYear();
+      document.getElementById('board-years').textContent = startY + ' - ' + endY;
+    }catch(e){}
+    document.getElementById('shareholders-count').textContent = companyData.shareholders.count.toLocaleString('ar-SA');
+    document.getElementById('shareholders-percentage').textContent = companyData.shareholders.percentage;
+    document.getElementById('capital-registered').textContent = companyData.capital.registered;
+    document.getElementById('capital-shares').textContent = companyData.capital.sharesCount.toLocaleString('ar-SA');
+    document.getElementById('capital-value').textContent = companyData.capital.shareValue + ' ريال';
+    document.getElementById('cr-number').textContent = companyData.basicInfo.crNumber;
+    document.getElementById('est-date').textContent = formatDateISO(companyData.basicInfo.establishmentDate);
+    document.getElementById('contact-email').textContent = companyData.contact.email;
+    document.getElementById('contact-email').href = 'mailto:' + companyData.contact.email;
+    document.getElementById('contact-phone').textContent = companyData.contact.phone;
+    document.getElementById('contact-phone').href = 'tel:' + companyData.contact.phone.replace(/\s+/g,'');
+    document.getElementById('contact-web').textContent = companyData.contact.website;
+    document.getElementById('contact-web').href = 'https://' + companyData.contact.website.replace(/^https?:\/\//,'');
+    document.getElementById('contact-address').textContent = companyData.contact.address;
+  </script>
+</body>
+</html>

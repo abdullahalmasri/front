@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلس الإدارة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #d6e6f5;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 20px 10px;
+            overflow-y: auto;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #104678;
+            font-weight: bold;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            color: #104678;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #104678;
+            color: white !important;
+        }
+
+        /* Main Content */
+        .content {
+            margin-right: 260px;
+            padding: 30px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .content h2 {
+            color: #104678;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* Statistics Cards */
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .stat-card.blue { border-color: #104678; }
+        .stat-card.green { border-color: #28a745; }
+        .stat-card.purple { border-color: #6f42c1; }
+        .stat-card.orange { border-color: #fd7e14; }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue { background: #e3f2fd; color: #104678; }
+        .stat-icon.green { background: #d4edda; color: #28a745; }
+        .stat-icon.purple { background: #e7d9f7; color: #6f42c1; }
+        .stat-icon.orange { background: #ffe5d0; color: #fd7e14; }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #104678;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* Meetings Section */
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            background: #104678;
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: #0d3a5f;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            padding: 20px;
+            display: none;
+        }
+
+        .section-content.show {
+            display: block;
+        }
+
+        .meeting-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .meeting-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+            transition: background 0.2s;
+        }
+
+        .meeting-header:hover {
+            background: #e9ecef;
+        }
+
+        .meeting-number {
+            width: 45px;
+            height: 45px;
+            background: #104678;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .meeting-body {
+            padding: 20px;
+            display: none;
+            background: #f8f9fa;
+        }
+
+        .meeting-body.show {
+            display: block;
+        }
+
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .info-box label {
+            display: block;
+            color: #6c757d;
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .info-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .file-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            font-size: 32px;
+            color: #104678;
+        }
+
+        .file-details h6 {
+            margin: 0;
+            color: #212529;
+            font-weight: bold;
+        }
+
+        .file-details p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+        }
+
+        .btn-upload {
+            background: #104678;
+            color: white;
+        }
+
+        .btn-upload:hover {
+            background: #0d3a5f;
+        }
+
+        .decisions-section {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .decisions-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 5px 0;
+        }
+
+        .decisions-header h6 {
+            margin: 0;
+            color: #104678;
+            font-weight: bold;
+        }
+
+        .decisions-list {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .decisions-list.show {
+            display: block;
+        }
+
+        .decision-item {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #28a745;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .decision-icon {
+            font-size: 20px;
+            color: #28a745;
+            margin-top: 2px;
+        }
+
+        .decision-content h6 {
+            margin: 0 0 5px 0;
+            color: #212529;
+            font-weight: bold;
+        }
+
+        .decision-content p {
+            margin: 0;
+            font-size: 14px;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>القائمة الرئيسية</h4>
+        <div class="menu-item">الرئيسية</div>
+        <div class="menu-item">إعدادات الشركة</div>
+        <div class="menu-item">الحوكمة</div>
+        <div class="menu-item">الجمعية العامة</div>
+        <div class="menu-item active">مجلس الإدارة</div>
+        <div class="menu-item">اللجان</div>
+        <div class="menu-item">المراحل الداخلية</div>
+        <div class="menu-item">الالتزام والمخاطر</div>
+        <div class="menu-item">الاستشارات</div>
+        <div class="menu-item">الأنشطة</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h2><i class="fas fa-users me-2"></i> مجلس الإدارة</h2>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card blue">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">عدد الاجتماعات</div>
+                            <div class="stat-value">٨</div>
+                        </div>
+                        <div class="stat-icon blue">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card green">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">عدد أعضاء المجلس</div>
+                            <div class="stat-value">٥</div>
+                        </div>
+                        <div class="stat-icon green">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card purple">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">تاريخ بداية الدورة</div>
+                            <div class="stat-value" style="font-size: 20px;">٧ أكتوبر ٢٠٢٣</div>
+                        </div>
+                        <div class="stat-icon purple">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card orange">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="stat-label">تاريخ نهاية الدورة</div>
+                            <div class="stat-value">-</div>
+                        </div>
+                        <div class="stat-icon orange">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meetings Section -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection('meetings')">
+                <h3>
+                    <i class="fas fa-calendar-alt"></i>
+                    الاجتماعات
+                </h3>
+                <i class="fas fa-chevron-down" id="meetings-icon"></i>
+            </div>
+            <div class="section-content" id="meetings-content">
+                
+                <!-- Meeting 1 -->
+                <div class="meeting-item">
+                    <div class="meeting-header" onclick="toggleMeeting('meeting1')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="meeting-number">١</div>
+                            <h5 class="mb-0">الاجتماع الأول</h5>
+                        </div>
+                        <i class="fas fa-chevron-down" id="meeting1-icon"></i>
+                    </div>
+                    <div class="meeting-body" id="meeting1-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>تاريخ الانعقاد</label>
+                                    <input type="date" value="2023-10-15">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>مكان الانعقاد</label>
+                                    <input type="text" value="قاعة الاجتماعات الرئيسية">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="mb-2" style="color: #104678; font-weight: bold;">محضر المجلس</label>
+                            <div class="file-box">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>محضر_الاجتماع_الاول.pdf</h6>
+                                        <p>الحجم: 1.2 MB</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn-action btn-download" onclick="downloadFile('محضر_الاجتماع_الاول.pdf')">
+                                        <i class="fas fa-download me-1"></i> تحميل
+                                    </button>
+                                    <button class="btn-action btn-upload" onclick="uploadFile()">
+                                        <i class="fas fa-upload me-1"></i> رفع
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="decisions-section">
+                            <div class="decisions-header" onclick="toggleDecisions('meeting1')">
+                                <h6>قرارات المجلس</h6>
+                                <i class="fas fa-chevron-down" id="meeting1-decisions-icon"></i>
+                            </div>
+                            <div class="decisions-list" id="meeting1-decisions">
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ١</h6>
+                                        <p>الموافقة على الميزانية السنوية للعام ٢٠٢٤</p>
+                                    </div>
+                                </div>
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ٢</h6>
+                                        <p>تعيين مدقق حسابات خارجي</p>
+                                    </div>
+                                </div>
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ٣</h6>
+                                        <p>الموافقة على تشكيل لجنة المراجعة</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meeting 2 -->
+                <div class="meeting-item">
+                    <div class="meeting-header" onclick="toggleMeeting('meeting2')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="meeting-number">٢</div>
+                            <h5 class="mb-0">الاجتماع الثاني</h5>
+                        </div>
+                        <i class="fas fa-chevron-down" id="meeting2-icon"></i>
+                    </div>
+                    <div class="meeting-body" id="meeting2-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>تاريخ الانعقاد</label>
+                                    <input type="date" value="2023-11-20">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>مكان الانعقاد</label>
+                                    <input type="text" value="قاعة الاجتماعات الرئيسية">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="mb-2" style="color: #104678; font-weight: bold;">محضر المجلس</label>
+                            <div class="file-box">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>محضر_الاجتماع_الثاني.pdf</h6>
+                                        <p>الحجم: 1.5 MB</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn-action btn-download" onclick="downloadFile('محضر_الاجتماع_الثاني.pdf')">
+                                        <i class="fas fa-download me-1"></i> تحميل
+                                    </button>
+                                    <button class="btn-action btn-upload" onclick="uploadFile()">
+                                        <i class="fas fa-upload me-1"></i> رفع
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="decisions-section">
+                            <div class="decisions-header" onclick="toggleDecisions('meeting2')">
+                                <h6>قرارات المجلس</h6>
+                                <i class="fas fa-chevron-down" id="meeting2-decisions-icon"></i>
+                            </div>
+                            <div class="decisions-list" id="meeting2-decisions">
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ١</h6>
+                                        <p>الموافقة على خطة التوسع الاستراتيجية</p>
+                                    </div>
+                                </div>
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ٢</h6>
+                                        <p>تعديل اللائحة الداخلية للمجلس</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meeting 3 -->
+                <div class="meeting-item">
+                    <div class="meeting-header" onclick="toggleMeeting('meeting3')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="meeting-number">٣</div>
+                            <h5 class="mb-0">الاجتماع الثالث</h5>
+                        </div>
+                        <i class="fas fa-chevron-down" id="meeting3-icon"></i>
+                    </div>
+                    <div class="meeting-body" id="meeting3-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>تاريخ الانعقاد</label>
+                                    <input type="date" value="2024-01-15">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-box">
+                                    <label>مكان الانعقاد</label>
+                                    <input type="text" value="قاعة المؤتمرات - الفرع الرئيسي">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="mb-2" style="color: #104678; font-weight: bold;">محضر المجلس</label>
+                            <div class="file-box">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>محضر_الاجتماع_الثالث.pdf</h6>
+                                        <p>الحجم: 1.8 MB</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn-action btn-download" onclick="downloadFile('محضر_الاجتماع_الثالث.pdf')">
+                                        <i class="fas fa-download me-1"></i> تحميل
+                                    </button>
+                                    <button class="btn-action btn-upload" onclick="uploadFile()">
+                                        <i class="fas fa-upload me-1"></i> رفع
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="decisions-section">
+                            <div class="decisions-header" onclick="toggleDecisions('meeting3')">
+                                <h6>قرارات المجلس</h6>
+                                <i class="fas fa-chevron-down" id="meeting3-decisions-icon"></i>
+                            </div>
+                            <div class="decisions-list" id="meeting3-decisions">
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ١</h6>
+                                        <p>الموافقة على تعيين المدير التنفيذي الجديد</p>
+                                    </div>
+                                </div>
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ٢</h6>
+                                        <p>اعتماد برنامج التحول الرقمي</p>
+                                    </div>
+                                </div>
+                                <div class="decision-item">
+                                    <i class="fas fa-check-circle decision-icon"></i>
+                                    <div class="decision-content">
+                                        <h6>القرار رقم ٣</h6>
+                                        <p>الموافقة على سياسة الاستدامة البيئية</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId + '-content');
+            const icon = document.getElementById(sectionId + '-icon');
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.style.display = 'block';
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function toggleMeeting(meetingId) {
+            const body = document.getElementById(meetingId + '-body');
+            const icon = document.getElementById(meetingId + '-icon');
+            
+            if (body.classList.contains('show')) {
+                body.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                body.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function toggleDecisions(meetingId) {
+            const list = document.getElementById(meetingId + '-decisions');
+            const icon = document.getElementById(meetingId + '-decisions-icon');
+            
+            if (list.classList.contains('show')) {
+                list.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                list.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        function downloadFile(fileName) {
+            alert('جاري تحميل: ' + fileName);
+        }
+
+        function uploadFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.doc,.docx';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    alert('تم رفع الملف بنجاح: ' + file.name);
+                }
+            };
+            input.click();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجمعية العامة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div style="display: flex; align-items: center;">
+        <img src="logo1.jpg" alt="Logo" class="header-logo" />
+        <h1>شركة أسس الانظمة الجديدة</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+          <div class="user-details">
+            <p class="user-name">أحمد محمد السالم</p>
+            <p class="user-number">+966 50 123 4567</p>
+          </div>
+        </div>
+        <a href="#">الإعدادات</a>
+        <a href="login.html">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4>القائمة الرئيسية</h4>
+      <nav>
+        <a href="الرئيسية.html" class="menu-item">🏠 الرئيسية</a>
+        <a href="#" class="menu-item">⚙️ إعدادات الشركة</a>
+        <a href="الحوكمة.html" class="menu-item">📊 الحوكمة</a>
+        <a href="الجمعية العامة.html" class="menu-item active">👥 الجمعية العمومية</a>
+        <a href="مجلس الادارة.html" class="menu-item">🏢 مجلس الإدارة</a>
+        <a href="اللجان.html" class="menu-item">🧩 اللجان</a>
+        <a href="#" class="menu-item">✅ المراجع الداخلية</a>
+        <a href="#" class="menu-item">⚠️ الالتزام والمخاطر</a>
+        <a href="#" class="menu-item">💼 الاستشارات</a>
+        <a href="#" class="menu-item">📈 الأنشطة</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-container">
+        <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">الجمعية العامة</h2>
+
+        <!-- Search & Filters -->
+        <div class="card mb-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">البحث باسم الجمعية</label>
+              <input type="text" class="form-control" placeholder="اكتب اسم الجمعية..." />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">تاريخ الانعقاد</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">حالة الجمعية</label>
+              <select class="form-select">
+                <option value="">-- اختر الحالة --</option>
+                <option value="upcoming">قادمة</option>
+                <option value="active">مباشرة</option>
+                <option value="finished">منتهية</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Associations Boxes -->
+        <div class="row g-4" id="associationCards">
+          <!-- Direct -->
+          <div class="col-md-4">
+            <div class="card association-card" data-date="2025-03-01">
+              <h5 style="color: var(--primary-blue); font-weight: bold;">جمعية مباشرة</h5>
+              <p>نوع الجمعية: عادية</p>
+              <p>بداية التصويت: 2025-02-25</p>
+              <p>نهاية التصويت: 2025-02-28</p>
+              <span class="status active">مباشرة</span>
+            </div>
+          </div>
+          <!-- Finished -->
+          <div class="col-md-4">
+            <div class="card association-card" data-date="2024-11-18">
+              <h5 style="color: var(--primary-blue); font-weight: bold;">جمعية منتهية</h5>
+              <p>نوع الجمعية: غير عادية</p>
+              <p>بداية التصويت: 2024-11-10</p>
+              <p>نهاية التصويت: 2024-11-15</p>
+              <span class="status finished">منتهية</span>
+            </div>
+          </div>
+          <!-- Upcoming -->
+          <div class="col-md-4">
+            <div class="card association-card" data-date="2025-06-20">
+              <h5 style="color: var(--primary-blue); font-weight: bold;">جمعية قادمة</h5>
+              <p>نوع الجمعية: عادية</p>
+              <p>بداية التصويت: 2025-06-15</p>
+              <p>نهاية التصويت: 2025-06-18</p>
+              <span class="status upcoming">قادمة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Section -->
+        <div id="detailsSection" class="mt-4" style="display:none;">
+          <h4 style="color: var(--primary-blue); margin-bottom: 20px;">تفاصيل الجمعية</h4>
+          <div class="card mb-4">
+            <p><strong>تاريخ الانعقاد:</strong> <span id="dDate"></span></p>
+            <p><strong>عدد المساهمين الحاضرين:</strong> <span id="dMembers">120</span></p>
+            <p><strong>نسبة الحضور:</strong> <span id="dPercent">78%</span></p>
+            <p><strong>عدد الأسهم الحاضرة:</strong> <span id="dShares">4,500,000</span></p>
+          </div>
+
+          <!-- Files Section -->
+          <h4 style="color: var(--primary-blue); margin-bottom: 20px;">ملفات الجمعية</h4>
+          <div class="row g-4 mt-2">
+            <div class="col-md-3">
+              <div class="file-card" data-file="invite">دعوة الجمعية</div>
+            </div>
+            <div class="col-md-3">
+              <div class="file-card" data-file="count">محضر الفرز</div>
+            </div>
+            <div class="col-md-3">
+              <div class="file-card" data-file="attendance">محضر الحضور</div>
+            </div>
+            <div class="col-md-3">
+              <div class="file-card" data-file="votes">بطاقات التصويت</div>
+            </div>
+          </div>
+
+          <!-- File Viewer -->
+          <div id="fileViewer" style="display:none;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 شركة أسس الانظمة الجديدة. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Handle click on association cards
+    document.querySelectorAll('.association-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const date = card.getAttribute('data-date');
+        document.getElementById('dDate').innerText = date;
+        document.getElementById('detailsSection').style.display = 'block';
+        document.getElementById('fileViewer').style.display = 'none';
+      });
+    });
+
+    // Handle file clicks
+    document.querySelectorAll('.file-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-file');
+        let content = '';
+        if(type === 'invite') content = '<h5>دعوة الجمعية</h5><p>خطاب الدعوة الرسمي من رئيس اللجان...</p>';
+        if(type === 'count') content = '<h5>محضر الفرز</h5><p>قائمة البنود ونسبة موافقة المساهمين...</p>';
+        if(type === 'attendance') content = '<h5>محضر الحضور</h5><p>أسماء المساهمين والأرقام الوطنية ونسب المساهمة...</p>';
+        if(type === 'votes') content = '<h5>بطاقات التصويت</h5><p>جميع البطاقات موقعة بطريقة إلكترونية...</p>';
+        document.getElementById('fileViewer').style.display = 'block';
+        document.getElementById('fileViewer').innerHTML = content;
+      });
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

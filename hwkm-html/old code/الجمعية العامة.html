@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجمعية العامة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #f8f9fa;
+      font-family: 'Tahoma', sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: #104678; 
+      position: fixed;
+      top: 0;
+      right: 0;
+      padding: 20px 10px;
+      overflow-y: auto;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+      color: white;
+    }
+
+    .sidebar h4 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .menu-item {
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+      color: #fff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .menu-item:hover, .active {
+      background: #1a5dbf;
+    }
+
+    /* Main Content */
+    .content {
+      margin-right: 300px;
+      padding: 40px;
+    }
+
+    .content h2 {
+      color: #104678;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    /* Association Cards */
+    .association-card {
+      border-radius: 15px;
+      cursor: pointer;
+      color: #104678;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .association-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .association-card h5 {
+      font-weight: bold;
+      color: #104678;
+    }
+
+    .association-card .status {
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: white;
+      display: inline-block;
+    }
+
+    .status.active { background: #28a745; }
+    .status.finished { background: #dc3545; }
+    .status.upcoming { background: #ffc107; color: #333; }
+
+    /* File Cards */
+    .file-card {
+      cursor: pointer;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #104678;
+    }
+
+    .file-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    #fileViewer {
+      background: #ffffff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4>القائمة الرئيسية</h4>
+    <div class="menu-item">الرئيسية</div>
+    <div class="menu-item">إعدادات الشركة</div>
+    <div class="menu-item">الحوكمة</div>
+    <div class="menu-item active">الجمعية العامة</div>
+    <div class="menu-item">مجلس الإدارة</div>
+    <div class="menu-item">اللجان</div>
+    <div class="menu-item">المراحل الداخلية</div>
+    <div class="menu-item">الالتزام والمخاطر</div>
+    <div class="menu-item">الاستشارات</div>
+    <div class="menu-item">الأنشطة</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h2>الجمعية العامة</h2>
+
+    <!-- Search & Filters -->
+    <div class="card p-3 mb-4" style="border-radius:15px;">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">البحث باسم الجمعية</label>
+          <input type="text" class="form-control" placeholder="اكتب اسم الجمعية..." />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">تاريخ الانعقاد</label>
+          <input type="date" class="form-control" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">حالة الجمعية</label>
+          <select class="form-select">
+            <option value="">-- اختر الحالة --</option>
+            <option value="upcoming">قادمة</option>
+            <option value="active">مباشرة</option>
+            <option value="finished">منتهية</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Associations Boxes -->
+    <div class="row g-4" id="associationCards">
+      <!-- Direct -->
+      <div class="col-md-4">
+        <div class="card association-card p-3" data-date="2025-03-01">
+          <h5>جمعية مباشرة</h5>
+          <p>نوع الجمعية: عادية</p>
+          <p>بداية التصويت: 2025-02-25</p>
+          <p>نهاية التصويت: 2025-02-28</p>
+          <span class="status active">مباشرة</span>
+        </div>
+      </div>
+      <!-- Finished -->
+      <div class="col-md-4">
+        <div class="card association-card p-3" data-date="2024-11-18">
+          <h5>جمعية منتهية</h5>
+          <p>نوع الجمعية: غير عادية</p>
+          <p>بداية التصويت: 2024-11-10</p>
+          <p>نهاية التصويت: 2024-11-15</p>
+          <span class="status finished">منتهية</span>
+        </div>
+      </div>
+      <!-- Upcoming -->
+      <div class="col-md-4">
+        <div class="card association-card p-3" data-date="2025-06-20">
+          <h5>جمعية قادمة</h5>
+          <p>نوع الجمعية: عادية</p>
+          <p>بداية التصويت: 2025-06-15</p>
+          <p>نهاية التصويت: 2025-06-18</p>
+          <span class="status upcoming">قادمة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div id="detailsSection" class="mt-4" style="display:none;">
+      <h4 style="color:#104678;">تفاصيل الجمعية</h4>
+      <div class="card p-3 mb-4" style="border-radius:15px;">
+        <p><strong>تاريخ الانعقاد:</strong> <span id="dDate"></span></p>
+        <p><strong>عدد المساهمين الحاضرين:</strong> <span id="dMembers">120</span></p>
+        <p><strong>نسبة الحضور:</strong> <span id="dPercent">78%</span></p>
+        <p><strong>عدد الأسهم الحاضرة:</strong> <span id="dShares">4,500,000</span></p>
+      </div>
+
+      <!-- Files Section -->
+      <h4 style="color:#104678;">ملفات الجمعية</h4>
+      <div class="row g-4 mt-2">
+        <div class="col-md-3"><div class="file-card" data-file="invite">دعوة الجمعية</div></div>
+        <div class="col-md-3"><div class="file-card" data-file="count">محضر الفرز</div></div>
+        <div class="col-md-3"><div class="file-card" data-file="attendance">محضر الحضور</div></div>
+        <div class="col-md-3"><div class="file-card" data-file="votes">بطاقات التصويت</div></div>
+      </div>
+
+      <!-- File Viewer -->
+      <div id="fileViewer" style="display:none;"></div>
+
+    </div>
+
+  </div>
+
+<script>
+  // Handle click on association cards
+  document.querySelectorAll('.association-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const date = card.getAttribute('data-date');
+      document.getElementById('dDate').innerText = date;
+      document.getElementById('detailsSection').style.display = 'block';
+      document.getElementById('fileViewer').style.display = 'none';
+    });
+  });
+
+  // Handle file clicks
+  document.querySelectorAll('.file-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-file');
+      let content = '';
+      if(type === 'invite') content = '<div id="fileViewer" class="mt-4"><h5>دعوة الجمعية</h5><p>خطاب الدعوة الرسمي من رئيس اللجان...</p></div>';
+      if(type === 'count') content = '<div id="fileViewer" class="mt-4"><h5>محضر الفرز</h5><p>قائمة البنود ونسبة موافقة المساهمين...</p></div>';
+      if(type === 'attendance') content = '<div id="fileViewer" class="mt-4"><h5>محضر الحضور</h5><p>أسماء المساهمين والأرقام الوطنية ونسب المساهمة...</p></div>';
+      if(type === 'votes') content = '<div id="fileViewer" class="mt-4"><h5>بطاقات التصويت</h5><p>جميع البطاقات موقعة بطريقة إلكترونية...</p></div>';
+      document.getElementById('fileViewer').style.display = 'block';
+      document.getElementById('fileViewer').innerHTML = content;
+    });
+  });
+</script>
+
+</body>
+</html>

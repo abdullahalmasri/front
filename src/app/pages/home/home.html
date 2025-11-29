@@ -1,0 +1,141 @@
+<div class="page-container">
+  <!-- Header Card -->
+  <section class="card">
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <div class="icon">🏢</div>
+      <div>
+        <h1 id="company-title" style="margin: 0; color: var(--primary-blue); font-size: 22px;">{{ companyData.basicInfo.name }}</h1>
+        <div class="muted">{{ companyData.basicInfo.entity }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid of Info Cards -->
+  <section class="grid3">
+    <!-- Board -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <strong>{{ translation.t('boardOfDirectors') }}</strong>
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <div class="muted">{{ translation.t('membersCount') }}</div>
+          <div class="accent">{{ companyData.board.membersCount }}</div>
+        </div>
+        <div class="muted" style="margin-top: 8px; font-size: 0.85rem;">
+          <span>{{ translation.t('boardStartDate') }}</span>: <span>{{ boardStartYear }}</span>
+          <br>
+          <span>{{ translation.t('boardEndDate') }}</span>: <span>{{ boardEndYear }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shareholders -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <strong>المساهمون</strong>
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between;">
+          <div class="muted">عدد المساهمين</div>
+          <div class="accent">{{ companyData.shareholders.count | number }}</div>
+        </div>
+        <div class="muted">نسبة الملكية: <span>{{ companyData.shareholders.percentage }}</span></div>
+      </div>
+    </div>
+
+    <!-- Capital -->
+    <div class="card">
+      <div style="margin-bottom: 8px;"><strong>رأس المال</strong></div>
+      <div style="margin-bottom: 8px;">
+        <div class="muted">رأس المال المسجل</div>
+        <div class="accent">{{ companyData.capital.registered }}</div>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <div class="muted">عدد الأسهم</div>
+        <div>{{ companyData.capital.sharesCount | number }}</div>
+      </div>
+      <div>
+        <div class="muted">القيمة الاسمية للسهم</div>
+        <div>{{ companyData.capital.shareValue }} ريال</div>
+      </div>
+    </div>
+
+    <!-- Basic Info -->
+    <div class="card">
+      <div style="margin-bottom: 8px;"><strong>بيانات الشركة</strong></div>
+      <div style="margin-bottom: 8px;">
+        <div class="muted">السجل التجاري</div>
+        <div>{{ companyData.basicInfo.crNumber }}</div>
+      </div>
+      <div>
+        <div class="muted">تاريخ التأسيس</div>
+        <div>{{ formatDate(companyData.basicInfo.establishmentDate) }}</div>
+      </div>
+    </div>
+
+    <!-- Files -->
+    <div class="card files-card-span-2">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <div style="width: 18px">📄</div>
+        <strong>{{ translation.t('companyFiles') }}</strong>
+      </div>
+      <div class="files-list" id="home-files-list">
+        @if (files.length === 0) {
+          <div style="text-align: center; padding: 1.5rem; color: var(--text-secondary);">
+            <i class="fas fa-file-pdf" style="font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.5;"></i>
+            <p style="margin-bottom: 1rem;">لا توجد ملفات مرفوعة</p>
+            <button class="btn-action btn-upload" (click)="dataService.uploadFileToList('home-files-list', 'company-files')">
+              <i class="fas fa-upload me-2"></i> رفع ملف
+            </button>
+          </div>
+        } @else {
+          @for (file of files; track file.name) {
+            <div class="file-item-row">
+              <div class="file-info">
+                <i class="fas fa-file-pdf file-icon"></i>
+                <span>{{ file.name }}</span>
+              </div>
+              <div class="file-actions">
+                <button class="btn-action btn-view" (click)="viewFile(file.name)" [title]="translation.t('view')">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn-action btn-edit" (click)="editFile(file.name)" [title]="translation.t('edit')">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+          }
+          <div style="margin-top: 1rem;">
+            <button class="btn-action btn-upload" (click)="dataService.uploadFileToList('home-files-list', 'company-files')">
+              <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="card">
+    <div style="margin-bottom: 8px;"><strong>معلومات التواصل</strong></div>
+    <div class="contact-grid">
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div>✉️</div>
+        <a [href]="'mailto:' + companyData.contact.email" class="accent">{{ companyData.contact.email }}</a>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div>📞</div>
+        <a [href]="'tel:' + companyData.contact.phone.replace(/\s+/g,'')">{{ companyData.contact.phone }}</a>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div>🌐</div>
+        <a [href]="'https://' + companyData.contact.website" target="_blank" rel="noopener noreferrer" class="accent">{{ companyData.contact.website }}</a>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div>📍</div>
+        <span>{{ companyData.contact.address }}</span>
+      </div>
+    </div>
+  </section>
+</div>

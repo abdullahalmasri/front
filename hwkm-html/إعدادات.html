@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="settings">الإعدادات</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div style="display: flex; align-items: center;">
+        <img src="logo1.jpg" alt="Logo" class="header-logo" />
+        <h1>شركة أسس الانظمة الجديدة</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+          <div class="user-details">
+            <p class="user-name">أحمد محمد السالم</p>
+            <p class="user-number">+966 50 123 4567</p>
+          </div>
+        </div>
+        <a href="إعدادات.html" data-i18n="settings">الإعدادات</a>
+        <a href="login.html" data-i18n="logout">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4 data-i18n="mainMenu">القائمة الرئيسية</h4>
+      <nav>
+        <a href="الرئيسية.html" class="menu-item"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a>
+        <a href="إعدادات الشركة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="companySettings">الشركات</span></a>
+        <a href="المستخدمين.html" class="menu-item"><i class="fas fa-user-friends"></i> <span>المستخدمين</span></a>
+        <a href="الحوكمة.html" class="menu-item"><i class="fas fa-shield-alt"></i> <span data-i18n="governance">الحوكمة</span></a>
+        <a href="الجمعية العامة.html" class="menu-item"><i class="fas fa-users"></i> <span data-i18n="generalAssembly">الجمعية العمومية</span></a>
+        <a href="مجلس الادارة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span></a>
+        <a href="اللجان.html" class="menu-item"><i class="fas fa-layer-group"></i> <span data-i18n="committees">اللجان</span></a>
+        <a href="المراجع الداخلية.html" class="menu-item"><i class="fas fa-check-circle"></i> <span data-i18n="internalAudit">المراجع الداخلية</span></a>
+        <a href="الالتزام والمخاطر.html" class="menu-item"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="complianceRisks">الالتزام والمخاطر</span></a>
+        <a href="الاستشارات.html" class="menu-item"><i class="fas fa-briefcase"></i> <span data-i18n="consultations">الاستشارات</span></a>
+        <a href="إعدادات.html" class="menu-item active"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-container">
+        <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;" data-i18n="settings">الإعدادات</h2>
+
+        <!-- Language Settings -->
+        <div class="card mb-4">
+          <h5 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 20px;" data-i18n="language">اللغة</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" data-i18n="language">اللغة</label>
+              <select class="form-select" id="languageSelect" onchange="changeLanguage(this.value)">
+                <option value="ar" data-i18n-value="arabic">العربية</option>
+                <option value="en" data-i18n-value="english">English</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 شركة أسس الانظمة الجديدة. <span data-i18n="copyright">جميع الحقوق محفوظة</span>.</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script>
+    // Set current language in select
+    document.addEventListener('DOMContentLoaded', function() {
+      const lang = localStorage.getItem('language') || 'ar';
+      document.getElementById('languageSelect').value = lang;
+    });
+
+    function changeLanguage(lang) {
+      setLanguage(lang);
+      // Update select value
+      document.getElementById('languageSelect').value = lang;
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

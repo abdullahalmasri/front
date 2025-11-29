@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>شاشة التوقيع - BoltSign</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--accent:#0b74ff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;background:linear-gradient(180deg,var(--bg),#eef4ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:760px;max-width:96%;display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(12,31,62,0.06)}
+
+    /* Left: document preview placeholder */
+    .doc{min-height:360px;border-radius:10px;padding:14px;background:linear-gradient(180deg,#fff,#fcfdff);border:1px solid #eef6ff}
+    .doc h3{margin:0 0 8px}
+    .doc .meta{color:var(--muted);font-size:13px}
+
+    /* Right: signature area */
+    .sign-area{display:flex;flex-direction:column;gap:12px}
+    .sign-area h2{margin:0}
+    .signature-pad{border:1px dashed #e6eefc;border-radius:10px;padding:10px;display:flex;flex-direction:column;height:220px;background:#fff}
+    canvas{flex:1;width:100%;border-radius:6px}
+    .controls{display:flex;gap:8px;margin-top:10px}
+    .btn{padding:10px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid #e6eefc;color:var(--accent)}
+    .methods{display:flex;gap:8px}
+    .method{flex:1;padding:8px;border-radius:8px;border:1px solid #eef2ff;text-align:center;cursor:pointer}
+    .method.active{box-shadow:0 6px 18px rgba(11,116,255,0.08);border-color:var(--accent)}
+    .small{font-size:13px;color:var(--muted)}
+    .decision-item{margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #eef2ff}
+    .decision-title{font-weight:600;margin-bottom:8px;color:#1e293b;font-size:14px}
+    .decision-options{display:flex;gap:8px}
+    .vote-option{flex:1;padding:8px;border-radius:6px;border:1px solid #eef2ff;text-align:center;cursor:pointer;font-size:12px;transition:all 0.2s}
+    .vote-option:hover{background:#f1f5f9}
+    .vote-option.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+    .vote-option.approve.active{background:#10b981;border-color:#10b981}
+    .vote-option.reject.active{background:#ef4444;border-color:#ef4444}
+    .vote-option.abstain.active{background:#f59e0b;border-color:#f59e0b}
+
+    @media (max-width:840px){.wrap{grid-template-columns:1fr}.signature-pad{height:180px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card doc">
+      <h3 id="docTitle">المستند</h3>
+      <div class="meta" id="docMeta">جارٍ التحميل...</div>
+      <div id="docContent" style="margin-top:16px;padding:12px;background:#f8fafc;border-radius:8px;min-height:200px;">
+        <p style="margin-top:12px;color:var(--muted)">هذه المساحة لعرض جزء من المستند أو ملخص النقاط الأساسية قبل التوقيع.</p>
+      </div>
+      
+      <!-- Voting options (only for voting cards) - moved to left side -->
+      <div id="votingOptions" style="display:none;margin-top:20px;">
+        <div class="small" style="margin-bottom:12px;font-weight:600;color:#1e293b;">يرجى التصويت على جميع القرارات:</div>
+        <div id="decisionsList" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- Decisions will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+
+    <div class="card sign-area">
+      <h2>التوقيع الإلكتروني</h2>
+      
+      <div class="small">اختر طريقة التوثيق:</div>
+      <div class="methods" id="methods">
+        <div class="method active" data-method="manual">توقيع يدوي</div>
+        <div class="method" data-method="otp">رمز مؤقت (OTP)</div>
+        <div class="method" data-method="nafath">نفاذ</div>
+      </div>
+
+      <div class="signature-pad" id="padWrap">
+        <canvas id="sigPad"></canvas>
+        <div class="controls">
+          <button class="btn ghost" id="clearBtn">مسح</button>
+          <button class="btn" id="fillBtn">توقيع تجريبي</button>
+          <button class="btn primary" id="confirmBtn">وقّع الآن</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="small">الحالة: <strong id="statusText">بانتظار التوقيع</strong></div>
+        <button class="btn ghost" id="auditBtn">عرض سجل التدقيق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const fileName = decodeURIComponent(urlParams.get('file') || '');
+    const docType = urlParams.get('type') || '';
+    const context = urlParams.get('context') || '';
+    const returnUrl = decodeURIComponent(urlParams.get('returnUrl') || 'الرئيسية.html');
+
+    // Document titles based on type
+    const docTitles = {
+      'voting_card': 'بطاقة التصويت',
+      'board_minutes': 'محضر مجلس الإدارة',
+      'committee_minutes': 'محضر اللجنة'
+    };
+
+    // Document descriptions
+    const docDescriptions = {
+      'voting_card': 'بطاقة التصويت - يرجى اختيار موافقة أو رفض أو امتناع ثم التوقيع',
+      'board_minutes': 'محضر اجتماع مجلس الإدارة - يرجى مراجعة المحضر والموافقة عليه ثم التوقيع',
+      'committee_minutes': 'محضر اجتماع اللجنة - يرجى مراجعة المحضر والموافقة عليه ثم التوقيع'
+    };
+
+    // Sample decisions data (in real app, this would come from the server)
+    const sampleDecisions = [
+      { id: 1, title: 'قرار ١: الموافقة على التقرير المالي للعام 2024' },
+      { id: 2, title: 'قرار ٢: انتخاب أعضاء مجلس الإدارة الجدد' },
+      { id: 3, title: 'قرار ٣: الموافقة على توزيع الأرباح' },
+      { id: 4, title: 'قرار ٤: تعديل النظام الأساسي للشركة' }
+    ];
+    
+    // Store votes for all decisions
+    let votes = {};
+    
+    // Update document info
+    if (fileName) {
+      document.getElementById('docTitle').textContent = docTitles[docType] || fileName;
+      document.getElementById('docMeta').textContent = `الملف: ${fileName}`;
+      document.getElementById('docContent').innerHTML = `<p style="color:var(--muted);line-height:1.6;">${docDescriptions[docType] || 'يرجى مراجعة المستند والتوقيع عليه.'}</p>`;
+      
+      // Show voting options for voting cards
+      if (docType === 'voting_card') {
+        document.getElementById('votingOptions').style.display = 'block';
+        
+        // Load decisions (in real app, load from server based on assembly)
+        const decisionsList = document.getElementById('decisionsList');
+        sampleDecisions.forEach(decision => {
+          const decisionDiv = document.createElement('div');
+          decisionDiv.className = 'decision-item';
+          decisionDiv.innerHTML = `
+            <div class="decision-title">${decision.title}</div>
+            <div class="decision-options">
+              <div class="vote-option approve" data-decision-id="${decision.id}" data-vote="approve">موافق</div>
+              <div class="vote-option reject" data-decision-id="${decision.id}" data-vote="reject">غير موافق</div>
+              <div class="vote-option abstain" data-decision-id="${decision.id}" data-vote="abstain">امتنع</div>
+            </div>
+          `;
+          decisionsList.appendChild(decisionDiv);
+          
+          // Initialize vote as null
+          votes[decision.id] = null;
+        });
+        
+        // Add click handlers for vote options
+        decisionsList.querySelectorAll('.vote-option').forEach(option => {
+          option.addEventListener('click', () => {
+            const decisionId = parseInt(option.dataset.decisionId);
+            const vote = option.dataset.vote;
+            
+            // Remove active from all options in this decision
+            option.parentElement.querySelectorAll('.vote-option').forEach(opt => {
+              opt.classList.remove('active');
+            });
+            
+            // Add active to clicked option
+            option.classList.add('active');
+            
+            // Store vote
+            votes[decisionId] = vote;
+          });
+        });
+      }
+    }
+
+    const canvas = document.getElementById('sigPad');
+    const ctx = canvas.getContext('2d');
+    let drawing=false, lastX=0,lastY=0;
+    function resize(){
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * ratio;
+      canvas.height = canvas.clientHeight * ratio;
+      ctx.scale(ratio,ratio);
+      ctx.lineWidth = 2.6; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle='#0b74ff';
+    }
+    window.addEventListener('resize',resize); setTimeout(resize,50);
+    function getPos(e){const r=canvas.getBoundingClientRect(); if(e.touches) return [e.touches[0].clientX-r.left, e.touches[0].clientY-r.top]; return [e.clientX-r.left,e.clientY-r.top]}
+    function start(e){drawing=true; [lastX,lastY]=getPos(e)}
+    function end(){drawing=false}
+    function draw(e){if(!drawing) return; const [x,y]=getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(x,y); ctx.stroke(); [lastX,lastY]=[x,y];}
+    canvas.addEventListener('mousedown',start); canvas.addEventListener('touchstart',start);
+    canvas.addEventListener('mousemove',draw); canvas.addEventListener('touchmove',draw,{passive:false});
+    canvas.addEventListener('mouseup',end); canvas.addEventListener('mouseleave',end); canvas.addEventListener('touchend',end);
+
+    document.getElementById('clearBtn').addEventListener('click',()=>{ctx.clearRect(0,0,canvas.width,canvas.height); document.getElementById('statusText').innerText='بانتظار التوقيع'});
+    document.getElementById('fillBtn').addEventListener('click',()=>{ctx.font='36px serif';ctx.fillStyle='#0b74ff';ctx.fillText('محمد',20,90); document.getElementById('statusText').innerText='توقيع تجريبي'});
+
+    // methods
+    const methods = document.getElementById('methods');
+    methods.querySelectorAll('.method').forEach(m=>m.addEventListener('click',()=>{methods.querySelectorAll('.method').forEach(x=>x.classList.remove('active')); m.classList.add('active')}));
+
+    document.getElementById('confirmBtn').addEventListener('click',()=>{
+      // Check if all decisions are voted for voting cards
+      if (docType === 'voting_card') {
+        const allVoted = Object.values(votes).every(vote => vote !== null);
+        if (!allVoted) {
+          alert('يرجى التصويت على جميع القرارات قبل التوقيع');
+          return;
+        }
+      }
+      
+      const method = methods.querySelector('.method.active').dataset.method;
+      document.getElementById('statusText').innerText='قيد المعالجة...';
+      
+      // Get signature as image
+      const signatureData = canvas.toDataURL('image/png');
+      
+      setTimeout(()=>{
+        document.getElementById('statusText').innerText='تم التوقيع ('+method+')';
+        
+        // Save signature to localStorage
+        const signatureRecord = {
+          fileName: fileName,
+          docType: docType,
+          context: context,
+          signature: signatureData,
+          method: method,
+          votes: docType === 'voting_card' ? votes : null, // Store all votes for voting cards
+          decisions: docType === 'voting_card' ? sampleDecisions : null, // Store decisions info
+          user: 'أحمد محمد السالم', // Get from user session
+          timestamp: new Date().toISOString(),
+          signed: true
+        };
+        
+        // Store in localStorage with file name as key
+        const storageKey = `signature_${fileName}_${context}`;
+        localStorage.setItem(storageKey, JSON.stringify(signatureRecord));
+        
+        // Also store in a list for easy retrieval
+        let signaturesList = JSON.parse(localStorage.getItem('signatures_list') || '[]');
+        signaturesList.push({
+          key: storageKey,
+          fileName: fileName,
+          docType: docType,
+          context: context,
+          timestamp: signatureRecord.timestamp
+        });
+        localStorage.setItem('signatures_list', JSON.stringify(signaturesList));
+        
+        // Create audit
+        window._audit = {
+          user: signatureRecord.user,
+          method: method,
+          fileName: fileName,
+          docType: docType,
+          context: context,
+          ts: signatureRecord.timestamp
+        };
+        
+        // Redirect back after 1.5 seconds
+        setTimeout(() => {
+          window.location.href = returnUrl;
+        }, 1500);
+      },900);
+    });
+
+    document.getElementById('auditBtn').addEventListener('click',()=>{ 
+      if(window._audit) {
+        alert(JSON.stringify(window._audit,null,2));
+      } else {
+        alert('لا يوجد سجلات بعد');
+      }
+    });
+  </script>
+</body>
+</html>

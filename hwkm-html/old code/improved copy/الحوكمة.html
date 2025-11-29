@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحوكمة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center;">
+                <img src="logo1.jpg" alt="Logo" class="header-logo" />
+                <h1>شركة أسس الانظمة الجديدة</h1>
+            </div>
+            <div class="header-actions">
+                <div class="user-info">
+                    <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+                    <div class="user-details">
+                        <p class="user-name">أحمد محمد السالم</p>
+                        <p class="user-number">+966 50 123 4567</p>
+                    </div>
+                </div>
+                <a href="#">الإعدادات</a>
+                <a href="login.html">تسجيل الخروج</a>
+            </div>
+        </div>
+    </header>
+
+    <div style="display: flex;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h4>القائمة الرئيسية</h4>
+            <nav>
+                <a href="الرئيسية.html" class="menu-item">🏠 الرئيسية</a>
+                <a href="#" class="menu-item">⚙️ إعدادات الشركة</a>
+                <a href="الحوكمة.html" class="menu-item active">📊 الحوكمة</a>
+                <a href="الجمعية العامة.html" class="menu-item">👥 الجمعية العمومية</a>
+                <a href="مجلس الادارة.html" class="menu-item">🏢 مجلس الإدارة</a>
+                <a href="اللجان.html" class="menu-item">🧩 اللجان</a>
+                <a href="#" class="menu-item">✅ المراجع الداخلية</a>
+                <a href="#" class="menu-item">⚠️ الالتزام والمخاطر</a>
+                <a href="#" class="menu-item">💼 الاستشارات</a>
+                <a href="#" class="menu-item">📈 الأنشطة</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-container">
+                <h2 style="color: var(--primary-blue); font-weight: bold; margin-bottom: 25px;">
+                    <i class="fas fa-shield-alt me-2"></i> الحوكمة
+                </h2>
+
+                <!-- الهيكل التنظيمي -->
+                <div class="card section-card blue">
+                    <div class="section-header" onclick="toggleSection('structure')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-icon blue">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h3>الهيكل التنظيمي</h3>
+                        </div>
+                        <i class="fas fa-chevron-down" id="structure-icon"></i>
+                    </div>
+                    <div class="section-content" id="structure-content">
+                        <div id="structure-file-container">
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>الهيكل_التنظيمي_2025.pdf</h6>
+                                        <p>الحجم: 2.4 MB | التاريخ: 2025-01-15</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-action btn-download" onclick="downloadFile('الهيكل_التنظيمي_2025.pdf')">
+                                        <i class="fas fa-download me-1"></i> تحميل
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteStructureFile()">
+                                        <i class="fas fa-trash me-1"></i> حذف
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn-action btn-upload" onclick="uploadFile('structure')">
+                                <i class="fas fa-upload me-2"></i> استبدال الملف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- السياسات واللوائح -->
+                <div class="card section-card green">
+                    <div class="section-header" onclick="toggleSection('policies')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-icon green">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>السياسات واللوائح</h3>
+                        </div>
+                        <i class="fas fa-chevron-down" id="policies-icon"></i>
+                    </div>
+                    <div class="section-content" id="policies-content">
+                        
+                        <!-- سياسات المجلس -->
+                        <div class="subsection-card">
+                            <div class="subsection-header" onclick="toggleSubsection('board-policies')">
+                                <h4>سياسات المجلس</h4>
+                                <i class="fas fa-chevron-down" id="board-policies-icon"></i>
+                            </div>
+                            <div class="subsection-content" id="board-policies-content">
+                                <div id="board-policies-files">
+                                    <div class="file-item">
+                                        <div class="file-info">
+                                            <i class="fas fa-file-pdf file-icon"></i>
+                                            <div class="file-details">
+                                                <h6>سياسة_المجلس_الرئيسية.pdf</h6>
+                                                <p>الحجم: 1.2 MB | التاريخ: 2025-01-10</p>
+                                            </div>
+                                        </div>
+                                        <div class="file-actions">
+                                            <button class="btn-action btn-download" onclick="downloadFile('سياسة_المجلس_الرئيسية.pdf')">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn-action btn-upload" onclick="uploadFileToList('board-policies-files')">
+                                    <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- سياسات اللجان -->
+                        <div class="subsection-card">
+                            <div class="subsection-header" onclick="toggleSubsection('committee-policies')">
+                                <h4>سياسات اللجان</h4>
+                                <i class="fas fa-chevron-down" id="committee-policies-icon"></i>
+                            </div>
+                            <div class="subsection-content" id="committee-policies-content">
+                                <div id="committee-policies-files">
+                                    <div class="file-item">
+                                        <div class="file-info">
+                                            <i class="fas fa-file-pdf file-icon"></i>
+                                            <div class="file-details">
+                                                <h6>سياسة_اللجنة_التنفيذية.pdf</h6>
+                                                <p>الحجم: 890 KB | التاريخ: 2025-01-08</p>
+                                            </div>
+                                        </div>
+                                        <div class="file-actions">
+                                            <button class="btn-action btn-download" onclick="downloadFile('سياسة_اللجنة_التنفيذية.pdf')">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn-action btn-upload" onclick="uploadFileToList('committee-policies-files')">
+                                    <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- سياسات داخلية -->
+                        <div class="subsection-card">
+                            <div class="subsection-header" onclick="toggleSubsection('internal-policies')">
+                                <h4>سياسات داخلية</h4>
+                                <i class="fas fa-chevron-down" id="internal-policies-icon"></i>
+                            </div>
+                            <div class="subsection-content" id="internal-policies-content">
+                                <div id="internal-policies-files">
+                                    <div class="file-item">
+                                        <div class="file-info">
+                                            <i class="fas fa-file-pdf file-icon"></i>
+                                            <div class="file-details">
+                                                <h6>سياسة_داخلية_عامة.pdf</h6>
+                                                <p>الحجم: 1.5 MB | التاريخ: 2025-01-05</p>
+                                            </div>
+                                        </div>
+                                        <div class="file-actions">
+                                            <button class="btn-action btn-download" onclick="downloadFile('سياسة_داخلية_عامة.pdf')">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn-action btn-upload" onclick="uploadFileToList('internal-policies-files')">
+                                    <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- تقرير المجلس -->
+                <div class="card section-card purple">
+                    <div class="section-header" onclick="toggleSection('reports')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-icon purple">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>تقرير المجلس</h3>
+                        </div>
+                        <i class="fas fa-chevron-down" id="reports-icon"></i>
+                    </div>
+                    <div class="section-content" id="reports-content">
+                        
+                        <!-- تقرير العام الحالي -->
+                        <div class="report-box">
+                            <div class="report-header">
+                                <i class="fas fa-calendar-check"></i>
+                                <h5>تقرير العام الحالي (٢٠٢٥)</h5>
+                            </div>
+                            <div id="current-report-container">
+                                <div class="file-item">
+                                    <div class="file-info">
+                                        <i class="fas fa-file-pdf file-icon"></i>
+                                        <div class="file-details">
+                                            <h6>تقرير_المجلس_2025.pdf</h6>
+                                            <p>الحجم: 3.1 MB | التاريخ: 2025-01-20</p>
+                                        </div>
+                                    </div>
+                                    <div class="file-actions">
+                                        <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2025.pdf')">
+                                            <i class="fas fa-download me-1"></i> تحميل
+                                        </button>
+                                        <button class="btn-action btn-delete" onclick="deleteCurrentReport()">
+                                            <i class="fas fa-trash me-1"></i> حذف
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="btn-action btn-upload" onclick="uploadFile('current-report')">
+                                    <i class="fas fa-upload me-2"></i> استبدال التقرير
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- التقارير السابقة -->
+                        <div class="report-box">
+                            <div class="report-header">
+                                <i class="fas fa-history"></i>
+                                <h5>التقارير السابقة</h5>
+                            </div>
+                            <div id="previous-reports-files">
+                                <div class="file-item">
+                                    <div class="file-info">
+                                        <i class="fas fa-file-pdf file-icon"></i>
+                                        <div class="file-details">
+                                            <h6>تقرير_المجلس_2024.pdf</h6>
+                                            <p>الحجم: 2.8 MB | التاريخ: 2024-12-31</p>
+                                        </div>
+                                    </div>
+                                    <div class="file-actions">
+                                        <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2024.pdf')">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="file-item">
+                                    <div class="file-info">
+                                        <i class="fas fa-file-pdf file-icon"></i>
+                                        <div class="file-details">
+                                            <h6>تقرير_المجلس_2023.pdf</h6>
+                                            <p>الحجم: 2.5 MB | التاريخ: 2023-12-31</p>
+                                        </div>
+                                    </div>
+                                    <div class="file-actions">
+                                        <button class="btn-action btn-download" onclick="downloadFile('تقرير_المجلس_2023.pdf')">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-action btn-upload" onclick="uploadFileToList('previous-reports-files')">
+                                <i class="fas fa-plus me-2"></i> إضافة تقرير سابق
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- مصفوفة الصلاحيات -->
+                <div class="card section-card orange">
+                    <div class="section-header" onclick="toggleSection('matrix')">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="section-icon orange">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <h3>مصفوفة الصلاحيات</h3>
+                        </div>
+                        <i class="fas fa-chevron-down" id="matrix-icon"></i>
+                    </div>
+                    <div class="section-content" id="matrix-content">
+                        <div id="matrix-files">
+                            <div class="file-item">
+                                <div class="file-info">
+                                    <i class="fas fa-file-pdf file-icon"></i>
+                                    <div class="file-details">
+                                        <h6>مصفوفة_الصلاحيات_2025.pdf</h6>
+                                        <p>الحجم: 1.8 MB | التاريخ: 2025-01-12</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="btn-action btn-download" onclick="downloadFile('مصفوفة_الصلاحيات_2025.pdf')">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteFileFromList(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-action btn-upload" onclick="uploadFileToList('matrix-files')">
+                            <i class="fas fa-plus me-2"></i> إضافة ملف جديد
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 شركة أسس الانظمة الجديدة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

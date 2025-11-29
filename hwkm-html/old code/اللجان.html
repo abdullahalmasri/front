@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اللجان</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body { margin:0; background:#fff; font-family:'Tahoma', sans-serif; }
+.sidebar { width:260px; height:100vh; background:#d6e6f5; position:fixed; right:0; top:0; padding:20px 10px; overflow-y:auto; box-shadow:-2px 0 5px rgba(0,0,0,0.06); }
+.sidebar h4{ text-align:center; color:#104678; font-weight:bold; margin-bottom:20px; }
+.menu-item{ padding:12px; margin-bottom:10px; border-radius:10px; cursor:pointer; color:#104678; font-weight:bold; transition: .15s; }
+.menu-item:hover, .menu-item.active{ background:#104678; color:#fff !important; }
+
+.content{ margin-right:260px; padding:30px; background:#f8f9fa; min-height:100vh; }
+.content h2 { color:#104678; margin-bottom:20px; }
+
+.stat-card{ background:white; border-radius:15px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-right:5px solid; }
+.stat-card.blue{ border-color:#104678; }
+.stat-card.green{ border-color:#28a745; }
+.stat-label{ color:#6c757d; font-size:14px; }
+.stat-value{ font-size:28px; font-weight:bold; color:#104678; }
+
+.committee-card{ background:white; border-radius:15px; padding-bottom:10px; margin-bottom:20px; box-shadow:0 2px 10px rgba(0,0,0,0.08); border-right:5px solid #104678; }
+.committee-header{ background:linear-gradient(135deg,#104678,#1a5a8f); color:white; padding:18px; border-radius:8px 8px 0 0; }
+.committee-header h3{ display:flex; gap:10px; align-items:center; margin:0; font-size:20px; }
+
+.committee-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+.committee-stat-item{ background:rgba(255,255,255,0.12); padding:10px; border-radius:8px; text-align:center; font-size:14px; }
+
+.meetings-section{ background:#f8f9fa; padding:15px; border-radius:10px; margin-top:15px; }
+.meetings-header{ background:white; padding:12px; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.meetings-header h5{ margin:0; color:#104678; font-weight:bold; display:flex; gap:8px; align-items:center; }
+
+.meetings-list{ display:none; }
+.meetings-list.show{ display:block; }
+
+.meeting-item{ border:2px solid #e9ecef; border-radius:10px; margin-top:12px; overflow:hidden; }
+.meeting-item-header{ background:#f8f9fa; padding:14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+.meeting-number{ width:45px; height:45px; background:#104678; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+
+.meeting-item-body{ display:none; padding:18px; background:white; }
+.meeting-item-body.show{ display:block; }
+
+.info-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.info-box{ background:#f8f9fa; border:1px solid #dee2e6; padding:12px; border-radius:8px; }
+.info-box label{ font-size:13px; font-weight:bold; color:#6c757d; display:block; margin-bottom:8px; }
+.info-box input{ width:100%; padding:8px; border-radius:6px; border:1px solid #ced4da; }
+
+.file-box{ background:linear-gradient(135deg,#e3f2fd,#f3e5f5); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; }
+.file-info{ display:flex; gap:12px; align-items:center; }
+.file-icon{ font-size:28px; color:#104678; }
+.btn-action{ padding:8px 14px; border:none; border-radius:6px; cursor:pointer; font-size:14px; }
+.btn-download{ background:#28a745; color:#fff; }
+.btn-upload{ background:#104678; color:#fff; }
+
+@media (max-width: 768px) {
+  .sidebar { position:relative; width:100%; height:auto; }
+  .content { margin-right:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h4>القائمة الرئيسية</h4>
+    <div class="menu-item">الرئيسية</div>
+    <div class="menu-item">إعدادات الشركة</div>
+    <div class="menu-item">الحوكمة</div>
+    <div class="menu-item">الجمعية العامة</div>
+    <div class="menu-item">مجلس الإدارة</div>
+    <div class="menu-item active">اللجان</div>
+    <div class="menu-item">المراحل الداخلية</div>
+    <div class="menu-item">الالتزام والمخاطر</div>
+    <div class="menu-item">الاستشارات</div>
+    <div class="menu-item">الأنشطة</div>
+</div>
+
+<div class="content">
+    <h2><i class="fas fa-users-cog me-2"></i> اللجان</h2>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="stat-card blue">
+                <div class="stat-label">عدد اللجان</div>
+                <div class="stat-value">٤</div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="stat-card green">
+                <div class="stat-label">عدد أعضاء كل لجنة</div>
+                <div class="stat-value">٤ - ٦</div>
+            </div>
+        </div>
+    </div>
+
+<!-- Committee blocks -->
+<div class="committee-card" id="audit-card">
+  <div class="committee-header">
+    <h3><i class="fas fa-search-dollar"></i> لجنة المراجعة</h3>
+    <div class="committee-stats">
+      <div class="committee-stat-item"><div class="label">عدد الأعضاء</div><div class="value">5</div></div>
+      <div class="committee-stat-item"><div class="label">رئيس اللجنة</div><div class="value" style="font-size:14px;">أحمد محمد السالم</div></div>
+      <div class="committee-stat-item"><div class="label">عدد الاجتماعات</div><div class="value">2</div></div>
+    </div>
+  </div>
+
+  <div class="committee-body">
+    <div class="meetings-section">
+      <div class="meetings-header" onclick="toggleMeetings('audit')">
+        <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+        <i class="fas fa-chevron-down" id="audit-meetings-icon"></i>
+      </div>
+
+      <div class="meetings-list" id="audit-meetings-list">
+        <!-- Meeting 1 -->
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('audit-m1')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">١</div><h6>الاجتماع الأول</h6></div>
+            <i class="fas fa-chevron-down" id="audit-m1-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="audit-m1-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+
+            <label style="color:#104678; font-weight:bold; display:block; margin-bottom:8px;">محضر اللجنة</label>
+            <div class="file-box">
+              <div class="file-info">
+                <i class="fas fa-file-pdf file-icon"></i>
+                <div class="file-details"><h6>محضر_اجتماع_1.pdf</h6><p>الحجم: —</p></div>
+              </div>
+              <div>
+                <button class="btn-action btn-download" onclick="downloadFile('محضر_اجتماع_1.pdf')"><i class="fas fa-download"></i> تحميل</button>
+                <button class="btn-action btn-upload" onclick="uploadFile()"><i class="fas fa-upload"></i> رفع</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meeting 2 -->
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('audit-m2')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">٢</div><h6>الاجتماع الثاني</h6></div>
+            <i class="fas fa-chevron-down" id="audit-m2-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="audit-m2-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+
+            <label style="color:#104678; font-weight:bold; display:block; margin-bottom:8px;">محضر اللجنة</label>
+            <div class="file-box">
+              <div class="file-info">
+                <i class="fas fa-file-pdf file-icon"></i>
+                <div class="file-details"><h6>محضر_اجتماع_2.pdf</h6><p>الحجم: —</p></div>
+              </div>
+              <div>
+                <button class="btn-action btn-download" onclick="downloadFile('محضر_اجتماع_2.pdf')"><i class="fas fa-download"></i> تحميل</button>
+                <button class="btn-action btn-upload" onclick="uploadFile()"><i class="fas fa-upload"></i> رفع</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- reward, invest, exec blocks follow same structure -->
+<div class="committee-card" id="reward-card">
+  <div class="committee-header">
+    <h3><i class="fas fa-award"></i> لجنة المكافآت والترشيحات</h3>
+    <div class="committee-stats">
+      <div class="committee-stat-item"><div class="label">عدد الأعضاء</div><div class="value">4</div></div>
+      <div class="committee-stat-item"><div class="label">رئيس اللجنة</div><div class="value" style="font-size:14px;">سارة أحمد الخالدي</div></div>
+      <div class="committee-stat-item"><div class="label">عدد الاجتماعات</div><div class="value">2</div></div>
+    </div>
+  </div>
+
+  <div class="committee-body">
+    <div class="meetings-section">
+      <div class="meetings-header" onclick="toggleMeetings('reward')">
+        <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+        <i class="fas fa-chevron-down" id="reward-meetings-icon"></i>
+      </div>
+
+      <div class="meetings-list" id="reward-meetings-list">
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('reward-m1')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">١</div><h6>الاجتماع الأول</h6></div>
+            <i class="fas fa-chevron-down" id="reward-m1-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="reward-m1-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('reward-m2')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">٢</div><h6>الاجتماع الثاني</h6></div>
+            <i class="fas fa-chevron-down" id="reward-m2-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="reward-m2-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="committee-card" id="invest-card">
+  <div class="committee-header">
+    <h3><i class="fas fa-chart-line"></i> لجنة الاستثمار</h3>
+    <div class="committee-stats">
+      <div class="committee-stat-item"><div class="label">عدد الأعضاء</div><div class="value">5</div></div>
+      <div class="committee-stat-item"><div class="label">رئيس اللجنة</div><div class="value" style="font-size:14px;">مراد العلي</div></div>
+      <div class="committee-stat-item"><div class="label">عدد الاجتماعات</div><div class="value">2</div></div>
+    </div>
+  </div>
+
+  <div class="committee-body">
+    <div class="meetings-section">
+      <div class="meetings-header" onclick="toggleMeetings('invest')">
+        <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+        <i class="fas fa-chevron-down" id="invest-meetings-icon"></i>
+      </div>
+
+      <div class="meetings-list" id="invest-meetings-list">
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('invest-m1')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">١</div><h6>الاجتماع الأول</h6></div>
+            <i class="fas fa-chevron-down" id="invest-m1-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="invest-m1-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('invest-m2')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">٢</div><h6>الاجتماع الثاني</h6></div>
+            <i class="fas fa-chevron-down" id="invest-m2-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="invest-m2-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="committee-card" id="exec-card">
+  <div class="committee-header">
+    <h3><i class="fas fa-briefcase"></i> اللجنة التنفيذية</h3>
+    <div class="committee-stats">
+      <div class="committee-stat-item"><div class="label">عدد الأعضاء</div><div class="value">6</div></div>
+      <div class="committee-stat-item"><div class="label">رئيس اللجنة</div><div class="value" style="font-size:14px;">خالد عبدالله النعيمي</div></div>
+      <div class="committee-stat-item"><div class="label">عدد الاجتماعات</div><div class="value">2</div></div>
+    </div>
+  </div>
+
+  <div class="committee-body">
+    <div class="meetings-section">
+      <div class="meetings-header" onclick="toggleMeetings('exec')">
+        <h5><i class="fas fa-calendar-alt"></i> الاجتماعات</h5>
+        <i class="fas fa-chevron-down" id="exec-meetings-icon"></i>
+      </div>
+
+      <div class="meetings-list" id="exec-meetings-list">
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('exec-m1')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">١</div><h6>الاجتماع الأول</h6></div>
+            <i class="fas fa-chevron-down" id="exec-m1-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="exec-m1-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meeting-item">
+          <div class="meeting-item-header" onclick="toggleMeetingDetails('exec-m2')">
+            <div class="d-flex align-items-center gap-3"><div class="meeting-number">٢</div><h6>الاجتماع الثاني</h6></div>
+            <i class="fas fa-chevron-down" id="exec-m2-icon"></i>
+          </div>
+          <div class="meeting-item-body" id="exec-m2-body">
+            <div class="info-row">
+              <div class="info-box"><label>تاريخ الانعقاد</label><input type="date" value=""></div>
+              <div class="info-box"><label>عدد الحضور</label><input type="number" value=""></div>
+              <div class="info-box"><label>مكان الانعقاد</label><input type="text" value=""></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggleMeetings(id){
+  const list = document.getElementById(id+"-meetings-list");
+  const icon = document.getElementById(id+"-meetings-icon");
+  if(!list || !icon) return;
+  list.classList.toggle("show");
+  icon.classList.toggle("fa-chevron-up");
+  icon.classList.toggle("fa-chevron-down");
+}
+
+function toggleMeetingDetails(id){
+  const body = document.getElementById(id+"-body");
+  const icon = document.getElementById(id+"-icon");
+  if(!body || !icon) return;
+  body.classList.toggle("show");
+  icon.classList.toggle("fa-chevron-up");
+  icon.classList.toggle("fa-chevron-down");
+}
+
+function downloadFile(name){
+  alert('جاري تحميل: ' + name);
+}
+
+function uploadFile(){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.pdf,.doc,.docx';
+  input.onchange = function(e){
+    const file = e.target.files[0];
+    if(file) alert('تم رفع الملف بنجاح: ' + file.name);
+  };
+  input.click();
+}
+</script>
+
+</body>
+</html>

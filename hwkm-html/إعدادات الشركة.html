@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="companySettings">الشركات</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/i18n.js"></script>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div style="display: flex; align-items: center;">
+        <img src="logo1.jpg" alt="Logo" class="header-logo" />
+        <h1>شركة أسس الانظمة الجديدة</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <img src="pngtree-user-profile-avatar-png-image_10211467.png" alt="User Avatar" class="user-avatar" />
+          <div class="user-details">
+            <p class="user-name">أحمد محمد السالم</p>
+            <p class="user-number">+966 50 123 4567</p>
+          </div>
+        </div>
+        <a href="إعدادات.html" data-i18n="settings">الإعدادات</a>
+        <a href="login.html" data-i18n="logout">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4 data-i18n="mainMenu">القائمة الرئيسية</h4>
+      <nav>
+        <a href="الرئيسية.html" class="menu-item"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a>
+        <a href="إعدادات الشركة.html" class="menu-item active"><i class="fas fa-building"></i> <span data-i18n="companySettings">الشركات</span></a>
+        <a href="المستخدمين.html" class="menu-item"><i class="fas fa-user-friends"></i> <span>المستخدمين</span></a>
+        <a href="الحوكمة.html" class="menu-item"><i class="fas fa-shield-alt"></i> <span data-i18n="governance">الحوكمة</span></a>
+        <a href="الجمعية العامة.html" class="menu-item"><i class="fas fa-users"></i> <span data-i18n="generalAssembly">الجمعية العمومية</span></a>
+        <a href="مجلس الادارة.html" class="menu-item"><i class="fas fa-building"></i> <span data-i18n="boardOfDirectors">مجلس الإدارة</span></a>
+        <a href="اللجان.html" class="menu-item"><i class="fas fa-layer-group"></i> <span data-i18n="committees">اللجان</span></a>
+        <a href="المراجع الداخلية.html" class="menu-item"><i class="fas fa-check-circle"></i> <span data-i18n="internalAudit">المراجع الداخلية</span></a>
+        <a href="الالتزام والمخاطر.html" class="menu-item"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="complianceRisks">الالتزام والمخاطر</span></a>
+        <a href="الاستشارات.html" class="menu-item"><i class="fas fa-briefcase"></i> <span data-i18n="consultations">الاستشارات</span></a>
+        <a href="إعدادات.html" class="menu-item"><i class="fas fa-cog"></i> <span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 style="color: var(--primary-blue); font-weight: bold; margin: 0;" data-i18n="companySettings">الشركات</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddCompanyModal()">
+            <i class="fas fa-plus"></i> <span data-i18n="addNewCompany">إضافة شركة</span>
+          </button>
+        </div>
+
+        <!-- Companies List Section -->
+        <div class="card mb-4">
+          <!-- Search Bar -->
+          <div class="mb-3">
+            <label class="form-label" data-i18n="searchCompanies">البحث في الشركات</label>
+            <input type="text" class="form-control" id="companySearchInput" data-i18n-placeholder="searchCompaniesPlaceholder" placeholder="ابحث بالاسم أو رقم السجل التجاري..." onkeyup="filterCompanies()">
+          </div>
+
+          <!-- Companies Table -->
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th data-i18n="companyNameAr">الاسم عربي</th>
+                  <th data-i18n="companyNameEn">الاسم انجليزي</th>
+                  <th data-i18n="commercialRegisterNumber">رقم السجل التجاري</th>
+                  <th data-i18n="capital">رأس المال</th>
+                  <th data-i18n="actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="companiesTableBody">
+                <!-- Companies will be populated here -->
+              </tbody>
+            </table>
+            <div id="noCompaniesMessage" class="text-center text-muted py-4" style="display: none;" data-i18n="noCompaniesFound">لا توجد شركات</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Add Company Modal -->
+    <div class="modal fade" id="addCompanyModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" data-i18n="addNewCompany">إضافة شركة جديدة</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="addCompanyForm">
+              <!-- Company Basic Information -->
+              <h6 class="mb-3" style="color: var(--primary-blue); font-weight: bold;">معلومات الشركة الأساسية</h6>
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="companyNameAr">الاسم عربي</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="companyNameAr" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="companyNameEn">الاسم انجليزي</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="companyNameEn" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="commercialRegisterNumber">رقم السجل التجاري</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="commercialRegisterNumber" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="sharesCount">عدد الأسهم</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="number" class="form-control" id="sharesCount" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="shareholdersCount">عدد المساهمين</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="number" class="form-control" id="shareholdersCount" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="capital">رأس المال</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="number" step="0.01" class="form-control" id="capital" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="nominalShareValue">القيمة الاسمية للسهم</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="number" step="0.01" class="form-control" id="nominalShareValue" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="paidValue">القيمة المدفوعة</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="number" step="0.01" class="form-control" id="paidValue" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">
+                  <span data-i18n="companyAddress">عنوان الشركة الرئيسي</span> <span class="text-danger">*</span>
+                </label>
+                <textarea class="form-control" id="companyAddress" rows="2" required></textarea>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="companyLogo">شعار الشركة</span> <span class="text-muted">(<span data-i18n="optional">اختياري</span>)</span>
+                  </label>
+                  <input type="file" class="form-control" id="companyLogo" accept="image/*">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="companyStamp">ختم الشركة</span> <span class="text-muted">(<span data-i18n="optional">اختياري</span>)</span>
+                  </label>
+                  <input type="file" class="form-control" id="companyStamp" accept="image/*">
+                </div>
+              </div>
+
+              <!-- Company Administrator -->
+              <h6 class="mb-3 mt-4" style="color: var(--primary-blue); font-weight: bold;" data-i18n="companyAdministrator">مسؤول الشركة</h6>
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="administratorEmail">البريد الالكتروني لمسؤول الشركة</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="email" class="form-control" id="administratorEmail" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="administratorPhone">رقم الهاتف لمسؤول الشركة</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="tel" class="form-control" id="administratorPhone" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="administratorName">اسم مسؤول الشركة</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="administratorName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="administratorId">رقم الهوية لمسؤول الشركة</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="administratorId" required>
+                </div>
+              </div>
+
+              <!-- Shareholder Relations -->
+              <h6 class="mb-3 mt-4" style="color: var(--primary-blue); font-weight: bold;" data-i18n="shareholderRelations">علاقات المساهمين</h6>
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="shareholderRelationsPhone">رقم جوال علاقات المساهمين</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="tel" class="form-control" id="shareholderRelationsPhone" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span data-i18n="shareholderRelationsEmail">البريد الالكتروني لعلاقات المساهمين</span> <span class="text-danger">*</span>
+                  </label>
+                  <input type="email" class="form-control" id="shareholderRelationsEmail" required>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="cancel" style="width: 120px;">إلغاء</button>
+            <button type="button" class="btn btn-primary" onclick="submitCompanyForm()" data-i18n="submit" style="width: 120px;">إرسال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 شركة أسس الانظمة الجديدة. <span data-i18n="copyright">جميع الحقوق محفوظة</span>.</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Companies data (stored in localStorage)
+    let companies = JSON.parse(localStorage.getItem('companies')) || [];
+    
+    // Initialize with sample data if empty
+    if (companies.length === 0) {
+      companies = [
+        {
+          nameAr: 'شركة أسس الانظمة الجديدة',
+          nameEn: 'Asas New Systems Company',
+          commercialRegisterNumber: '1010123456',
+          sharesCount: 5000000,
+          shareholdersCount: 150,
+          capital: 50000000,
+          nominalShareValue: 10,
+          paidValue: 10,
+          address: 'الرياض، المملكة العربية السعودية، حي العليا، شارع الملك فهد',
+          logo: null,
+          stamp: null,
+          administrator: {
+            email: 'admin@asas.com',
+            phone: '+966501234567',
+            name: 'أحمد محمد السالم',
+            id: '1234567890'
+          },
+          shareholderRelations: {
+            phone: '+966502345678',
+            email: 'relations@asas.com'
+          }
+        },
+        {
+          nameAr: 'شركة التقنية المتقدمة',
+          nameEn: 'Advanced Technology Company',
+          commercialRegisterNumber: '1010234567',
+          sharesCount: 3000000,
+          shareholdersCount: 100,
+          capital: 30000000,
+          nominalShareValue: 10,
+          paidValue: 10,
+          address: 'جدة، المملكة العربية السعودية، حي الزهراء، شارع التحلية',
+          logo: null,
+          stamp: null,
+          administrator: {
+            email: 'admin@atc.com',
+            phone: '+966503456789',
+            name: 'محمد علي الأحمد',
+            id: '0987654321'
+          },
+          shareholderRelations: {
+            phone: '+966504567890',
+            email: 'relations@atc.com'
+          }
+        },
+        {
+          nameAr: 'شركة الاستثمار الرقمي',
+          nameEn: 'Digital Investment Company',
+          commercialRegisterNumber: '1010345678',
+          sharesCount: 2000000,
+          shareholdersCount: 75,
+          capital: 20000000,
+          nominalShareValue: 10,
+          paidValue: 10,
+          address: 'الدمام، المملكة العربية السعودية، حي الفيصلية، شارع الأمير سلطان',
+          logo: null,
+          stamp: null,
+          administrator: {
+            email: 'admin@dic.com',
+            phone: '+966505678901',
+            name: 'خالد عبدالله النعيمي',
+            id: '1122334455'
+          },
+          shareholderRelations: {
+            phone: '+966506789012',
+            email: 'relations@dic.com'
+          }
+        }
+      ];
+      localStorage.setItem('companies', JSON.stringify(companies));
+    }
+
+    // Set current language in select
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCompanies();
+    });
+
+    // Load and display companies
+    function loadCompanies() {
+      const tbody = document.getElementById('companiesTableBody');
+      const noCompaniesMsg = document.getElementById('noCompaniesMessage');
+      
+      if (companies.length === 0) {
+        tbody.innerHTML = '';
+        noCompaniesMsg.style.display = 'block';
+        return;
+      }
+
+      noCompaniesMsg.style.display = 'none';
+      tbody.innerHTML = companies.map((company, index) => `
+        <tr>
+          <td>${company.nameAr}</td>
+          <td>${company.nameEn}</td>
+          <td>${company.commercialRegisterNumber}</td>
+          <td>${company.capital.toLocaleString()}</td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" onclick="editCompany(${index})" data-i18n-title="edit" title="تعديل">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCompany(${index})" data-i18n-title="delete" title="حذف">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Filter companies
+    function filterCompanies() {
+      const searchTerm = document.getElementById('companySearchInput').value.toLowerCase();
+      const tbody = document.getElementById('companiesTableBody');
+      const noCompaniesMsg = document.getElementById('noCompaniesMessage');
+      
+      const filtered = companies.filter(company => 
+        company.nameAr.toLowerCase().includes(searchTerm) ||
+        company.nameEn.toLowerCase().includes(searchTerm) ||
+        company.commercialRegisterNumber.toLowerCase().includes(searchTerm)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        noCompaniesMsg.style.display = 'block';
+        return;
+      }
+
+      noCompaniesMsg.style.display = 'none';
+      tbody.innerHTML = filtered.map((company, index) => {
+        const originalIndex = companies.findIndex(c => c.commercialRegisterNumber === company.commercialRegisterNumber);
+        return `
+          <tr>
+            <td>${company.nameAr}</td>
+            <td>${company.nameEn}</td>
+            <td>${company.commercialRegisterNumber}</td>
+            <td>${company.capital.toLocaleString()}</td>
+            <td>
+              <button class="btn btn-sm btn-primary me-2" onclick="editCompany(${originalIndex})" data-i18n-title="edit" title="تعديل">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCompany(${originalIndex})" data-i18n-title="delete" title="حذف">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Open add company modal
+    function openAddCompanyModal() {
+      document.getElementById('addCompanyForm').reset();
+      document.getElementById('addCompanyForm').dataset.editIndex = '';
+      document.querySelector('#addCompanyModal .modal-title').textContent = t('addNewCompany');
+      new bootstrap.Modal(document.getElementById('addCompanyModal')).show();
+    }
+
+    // Submit company form
+    function submitCompanyForm() {
+      const form = document.getElementById('addCompanyForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const companyData = {
+        nameAr: document.getElementById('companyNameAr').value,
+        nameEn: document.getElementById('companyNameEn').value,
+        commercialRegisterNumber: document.getElementById('commercialRegisterNumber').value,
+        sharesCount: parseInt(document.getElementById('sharesCount').value),
+        shareholdersCount: parseInt(document.getElementById('shareholdersCount').value),
+        capital: parseFloat(document.getElementById('capital').value),
+        nominalShareValue: parseFloat(document.getElementById('nominalShareValue').value),
+        paidValue: parseFloat(document.getElementById('paidValue').value),
+        address: document.getElementById('companyAddress').value,
+        logo: document.getElementById('companyLogo').files[0] ? URL.createObjectURL(document.getElementById('companyLogo').files[0]) : null,
+        stamp: document.getElementById('companyStamp').files[0] ? URL.createObjectURL(document.getElementById('companyStamp').files[0]) : null,
+        administrator: {
+          email: document.getElementById('administratorEmail').value,
+          phone: document.getElementById('administratorPhone').value,
+          name: document.getElementById('administratorName').value,
+          id: document.getElementById('administratorId').value || null
+        },
+        shareholderRelations: {
+          phone: document.getElementById('shareholderRelationsPhone').value,
+          email: document.getElementById('shareholderRelationsEmail').value
+        }
+      };
+
+      const editIndex = form.dataset.editIndex;
+      if (editIndex !== '') {
+        companies[parseInt(editIndex)] = companyData;
+      } else {
+        companies.push(companyData);
+      }
+
+      localStorage.setItem('companies', JSON.stringify(companies));
+      loadCompanies();
+      bootstrap.Modal.getInstance(document.getElementById('addCompanyModal')).hide();
+      alert(editIndex !== '' ? 'تم تحديث الشركة بنجاح' : 'تم إضافة الشركة بنجاح');
+    }
+
+    // Edit company
+    function editCompany(index) {
+      const company = companies[index];
+      document.getElementById('companyNameAr').value = company.nameAr;
+      document.getElementById('companyNameEn').value = company.nameEn;
+      document.getElementById('commercialRegisterNumber').value = company.commercialRegisterNumber;
+      document.getElementById('sharesCount').value = company.sharesCount;
+      document.getElementById('shareholdersCount').value = company.shareholdersCount;
+      document.getElementById('capital').value = company.capital;
+      document.getElementById('nominalShareValue').value = company.nominalShareValue;
+      document.getElementById('paidValue').value = company.paidValue;
+      document.getElementById('companyAddress').value = company.address;
+      document.getElementById('administratorEmail').value = company.administrator.email;
+      document.getElementById('administratorPhone').value = company.administrator.phone;
+      document.getElementById('administratorName').value = company.administrator.name;
+      document.getElementById('administratorId').value = company.administrator.id || '';
+      document.getElementById('shareholderRelationsPhone').value = company.shareholderRelations.phone;
+      document.getElementById('shareholderRelationsEmail').value = company.shareholderRelations.email;
+      
+      document.getElementById('addCompanyForm').dataset.editIndex = index;
+      document.querySelector('#addCompanyModal .modal-title').textContent = 'تعديل الشركة';
+      new bootstrap.Modal(document.getElementById('addCompanyModal')).show();
+    }
+
+    // Delete company
+    function deleteCompany(index) {
+      if (confirm('هل أنت متأكد من حذف هذه الشركة؟')) {
+        companies.splice(index, 1);
+        localStorage.setItem('companies', JSON.stringify(companies));
+        loadCompanies();
+        alert('تم حذف الشركة بنجاح');
+      }
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
